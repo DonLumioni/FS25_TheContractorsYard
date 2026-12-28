@@ -1,5 +1,5 @@
 -- A building that can be bought with furniture. The pieces come from the separate mod
--- The Contractors Furniture (FS25_TheContractorOffice.zip). Without that mod the building
+-- The Contractors Furniture. Without that mod the building
 -- works just the same, but only the choice "Empty" is offered.
 -- When it is bought furnished, the pieces listed in its XML are placed inside as
 -- ordinary items of the same farm. When it is sold, the pieces that still stand where
@@ -7,13 +7,15 @@
 PlaceableYardFurnished = {}
 PlaceableYardFurnished.DELAY = 1000 -- ms, so that the ground is level and the office stands still first
 PlaceableYardFurnished.REACH = 0.1  -- m, how far a piece may be from its place and still count as unmoved
-PlaceableYardFurnished.MOD = "FS25_TheContractorOffice"
+PlaceableYardFurnished.MODS = { "FS25_TheContractorsFurniture", "FS25_TheContractorOffice" }  -- the name now, and until 0.1.22.0
 PlaceableYardFurnished.FURNISHED = 1  -- the first choice under customise
 
 -- The Furniture mod's folder, or nil while that mod is not switched on.
 function PlaceableYardFurnished.getFurnitureDirectory()
-    if g_modIsLoaded[PlaceableYardFurnished.MOD] then
-        return g_modNameToDirectory[PlaceableYardFurnished.MOD]
+    for _, name in ipairs(PlaceableYardFurnished.MODS) do
+        if g_modIsLoaded[name] then
+            return g_modNameToDirectory[name]
+        end
     end
     return nil
 end

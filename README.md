@@ -34,12 +34,12 @@ Download `FS25_TheContractorsYard.zip` from the [releases page](https://github.c
 - **Your logo and company name** over the door, from The Contractor by Ozz. Without that mod you get a generic badge and your farm's name.
 
 ## Works with
-- [The Contractors Furniture](https://github.com/DonLumioni/FS25_TheContractorsOffice): optional.
+- [The Contractors Furniture](https://github.com/DonLumioni/FS25_TheContractorsFurniture): optional.
 - [The Contractor Wardrobe](https://github.com/DonLumioni/FS25_TheContractorsWardrobe): optional workwear.
 - The Contractor by Ozz: optional.
 
 ## If you used the offices in The Contractor Office
-These are the same buildings, moved here. The ones you already placed still belong to that mod, so keep it switched on. They don't turn into Yard buildings. Back up your save before you update.
+These are the same buildings, moved here. The ones you already placed still belong to that mod, now The Contractors Furniture, so keep it switched on. They don't turn into Yard buildings. Back up your save before you update.
 
 ## Good to know
 - The four yard buildings level the ground under them, so choose the spot first.
@@ -56,7 +56,7 @@ The pictures are computer renders of the mod's models, not in-game screenshots. 
 
 ## Source
 
-`source/` has the mod's scripts and XML files, `designs.py` with the size of every building, `yard.py`, which puts the mod together from a finished copy of The Contractors Furniture, and the checks. The scripts that make the models are in [that mod's repository](https://github.com/DonLumioni/FS25_TheContractorsOffice). The converted models are only in the release zip.
+`source/` has the mod's scripts and XML files, `designs.py` with the size of every building, `yard.py`, which puts the mod together from a finished copy of The Contractors Furniture, and the checks. The scripts that make the models are in [that mod's repository](https://github.com/DonLumioni/FS25_TheContractorsFurniture). The converted models are only in the release zip.
 
 ## Assets and licensing
 

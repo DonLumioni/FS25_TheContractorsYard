@@ -55,16 +55,18 @@ for n in ("Logo", "Award"): put(f"scripts/PlaceableYard{n}.lua", ours(rd(f"scrip
 
 lua = ours(rd("scripts/PlaceableOfficeFurnished.lua"))
 lua = lua[lua.index("PlaceableYardFurnished = {}"):]
-lua = ("-- A building that can be bought with furniture. The pieces come from the separate mod\n-- The Contractors Furniture (FS25_TheContractorOffice.zip). Without that mod the building\n-- works just the same, but only the choice \"Empty\" is offered.\n"
+lua = ("-- A building that can be bought with furniture. The pieces come from the separate mod\n-- The Contractors Furniture. Without that mod the building\n-- works just the same, but only the choice \"Empty\" is offered.\n"
        "-- When it is bought furnished, the pieces listed in its XML are placed inside as\n-- ordinary items of the same farm. When it is sold, the pieces that still stand where\n-- they came go with it.\n" + lua)
 lua = one(lua, "-- m, how far a piece may be from its place and still count as unmoved\n", """-- m, how far a piece may be from its place and still count as unmoved
-PlaceableYardFurnished.MOD = "FS25_TheContractorOffice"
+PlaceableYardFurnished.MODS = { "FS25_TheContractorsFurniture", "FS25_TheContractorOffice" }  -- the name now, and until 0.1.22.0
 PlaceableYardFurnished.FURNISHED = 1  -- the first choice under customise
 
 -- The Furniture mod's folder, or nil while that mod is not switched on.
 function PlaceableYardFurnished.getFurnitureDirectory()
-    if g_modIsLoaded[PlaceableYardFurnished.MOD] then
-        return g_modNameToDirectory[PlaceableYardFurnished.MOD]
+    for _, name in ipairs(PlaceableYardFurnished.MODS) do
+        if g_modIsLoaded[name] then
+            return g_modNameToDirectory[name]
+        end
     end
     return nil
 end

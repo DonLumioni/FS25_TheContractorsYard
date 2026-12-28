@@ -1,10 +1,10 @@
 """Runs PlaceableYardFurnished.lua in a stand-in game: buying, loading a save, a piece that fails, selling."""
 import math, re, sys, xml.dom.minidom as md; from lupa import LuaRuntime
 MOD = sys.argv[1]
-def game(key, turn=0., saved=False, server=True, broken=(), choice=1, other=True):
+def game(key, turn=0., saved=False, server=True, broken=(), choice=1, other=True, name='FS25_TheContractorsFurniture'):
     L = LuaRuntime(unpack_returned_tuples=True); g = L.globals(); e = [(i.getAttribute("filename"), i.getAttribute("translation"), float(i.getAttribute("turn"))) for i in md.parse(f"{MOD}/xml/{key}.xml").getElementsByTagName("item")]
-    g.ITEMS = L.table_from([L.table_from(dict(filename=a, translation=b, turn=c)) for a, b, c in e]); g.TURN = turn; g.SAVED, g.SERVER, g.CHOICE, g.OTHER = saved, server, choice, other; g.BROKEN = L.table_from({b: True for b in broken})
-    L.execute('''g_modIsLoaded={FS25_TheContractorOffice=OTHER} g_modNameToDirectory={FS25_TheContractorOffice="furn/"} PlaceableConfigurationItem={} Class=function(a,b) return setmetatable(a,{__index=b}) end
+    g.ITEMS = L.table_from([L.table_from(dict(filename=a, translation=b, turn=c)) for a, b, c in e]); g.TURN = turn; g.SAVED, g.SERVER, g.CHOICE, g.OTHER, g.NAME = saved, server, choice, other, name; g.BROKEN = L.table_from({b: True for b in broken})
+    L.execute('''g_modIsLoaded={[NAME]=OTHER} g_modNameToDirectory={[NAME]="furn/"} PlaceableConfigurationItem={} Class=function(a,b) return setmetatable(a,{__index=b}) end
 timers={} warnings={} loads=0 busy=0 most=0 Logging={warning=function(f,...) table.insert(warnings,string.format(f,...)) end}
 Timer={createOneshot=function(ms,f) table.insert(timers,{ms,f}) end} Utils={getFilename=function(f,d) return d..f, true end} MathUtil={getYRotationFromDirection=function(x,z) return math.atan(x,z) end}
 if math.atan(1,1)~=math.atan(1,1) or math.atan(1,-1)<2 then MathUtil.getYRotationFromDirection=function(x,z) return math.atan2(x,z) end end
@@ -34,4 +34,5 @@ L, e = game("officeSmall", broken=("furn/xml/plant.xml",)); L.execute("run()"); 
 L, e = game("officeSmall"); L.execute("office.ev.onDelete(office) run()"); assert L.globals().loads == 0
 for kw in (dict(choice=2), dict(other=False), dict(other=None)):
     L, e = game("officeSmall", **kw); L.execute("run() office.ev.onSell(office) run()"); assert L.globals().loads == 0 and len(L.globals().placeables) == 1, kw
+L, e = game("officeSmall", name="FS25_TheContractorOffice"); L.execute("run()"); assert L.globals().loads == len(e)   # the Furniture mod under its old name
 print("yard furniture ok: bought furnished, bought empty, without the Furniture mod, loaded, sold")
