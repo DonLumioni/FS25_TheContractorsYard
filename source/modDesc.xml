@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modDesc descVersion="116">
+    <author>DonLumioni</author>
+    <version>0.1.0.0</version>
+    <title><en>The Contractors Yard</en></title>
+    <description><en>Buildings for a contractor's yard: offices, a chill-out building and rooms to stand inside a shed. Works on its own. With The Contractors Furniture the buildings can come furnished, and with The Contractor by Ozz they show your own logo and company name.</en></description>
+    <iconFilename>icon.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <storeItems>
+        <storeItem xmlFilename="xml/officeBuilding.xml"/>
+        <storeItem xmlFilename="xml/officeMedium.xml"/>
+        <storeItem xmlFilename="xml/officeSmall.xml"/>
+        <storeItem xmlFilename="xml/chillOut.xml"/>
+        <storeItem xmlFilename="xml/shedOfficeSmall.xml"/>
+        <storeItem xmlFilename="xml/shedOfficeLarge.xml"/>
+        <storeItem xmlFilename="xml/shedBootRoom.xml"/>
+        <storeItem xmlFilename="xml/openOfficeMedium.xml"/>
+        <storeItem xmlFilename="xml/openOfficeLarge.xml"/>
+        <storeItem xmlFilename="xml/openChill.xml"/>
+    </storeItems>
+    <constructionCategories>
+        <tab categoryName="buildings" name="contractorsYard" title="The Contractors Yard"/>
+    </constructionCategories>
+    <placeableSpecializations>
+        <specialization name="yardColour" className="PlaceableYardColour" filename="scripts/PlaceableYardColour.lua"/>
+        <specialization name="yardLogo" className="PlaceableYardLogo" filename="scripts/PlaceableYardLogo.lua"/>
+        <specialization name="yardAward" className="PlaceableYardAward" filename="scripts/PlaceableYardAward.lua"/>
+        <specialization name="yardFurnished" className="PlaceableYardFurnished" filename="scripts/PlaceableYardFurnished.lua"/>
+    </placeableSpecializations>
+    <placeableTypes>
+        <type name="officeBuilding" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/></type>
+        <type name="yardFurnished" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/></type>
+    </placeableTypes>
+</modDesc>
