@@ -102,8 +102,8 @@ put("scripts/PlaceableYardFurnished.lua", lua)
 spec = lambda n: f'        <specialization name="yard{n}" className="PlaceableYard{n}" filename="scripts/PlaceableYard{n}.lua"/>\n'
 kind = lambda n, s: f'        <type name="{n}" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">' + "".join(f'<specialization name="yard{q}"/>' for q in s) + "</type>\n"
 put("modDesc.xml", '<?xml version="1.0" encoding="utf-8"?>\n<modDesc descVersion="116">\n    <author>DonLumioni</author>\n    <version>' + VERSION + '</version>\n    <title><en>The Contractors Yard</en></title>\n'
-    "    <description><en>Buildings for a contractor's yard: offices, a chill-out building and rooms to stand inside a shed. Works on its own. With The Contractors Furniture the buildings can come furnished, and with The Contractor by Ozz they show your own logo and company name.</en></description>\n"
+    "    <description><en>Buildings for a contractor's yard: offices, a chill-out building and rooms to stand inside a shed. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name.</en></description>\n"
     '    <iconFilename>icon.dds</iconFilename>\n    <multiplayer supported="true"/>\n    <storeItems>\n' + "".join(f'        <storeItem xmlFilename="xml/{k}.xml"/>\n' for k in SHOP) +
     '    </storeItems>\n    <constructionCategories>\n        <tab categoryName="buildings" name="contractorsYard" title="The Contractors Yard"/>\n    </constructionCategories>\n    <placeableSpecializations>\n' +
     "".join(map(spec, ("Colour", "Logo", "Award", "Furnished"))) + "    </placeableSpecializations>\n    <placeableTypes>\n" + kind("officeBuilding", ("Colour", "Logo", "Award")) + kind("yardFurnished", ("Colour", "Logo", "Award", "Furnished")) +
-    "    </placeableTypes>\n</modDesc>\n")
+    "    </placeableTypes>\n    <dependencies>\n        <dependency>FS25_TheContractorsFurniture</dependency>\n    </dependencies>\n</modDesc>\n")
