@@ -35,4 +35,18 @@ L, e = game("officeSmall"); L.execute("office.ev.onDelete(office) run()"); asser
 for kw in (dict(choice=2), dict(other=False), dict(other=None)):
     L, e = game("officeSmall", **kw); L.execute("run() office.ev.onSell(office) run()"); assert L.globals().loads == 0 and len(L.globals().placeables) == 1, kw
 L, e = game("officeSmall", name="FS25_TheContractorOffice"); L.execute("run()"); assert L.globals().loads == len(e)   # the Furniture mod under its old name
-print("yard furniture ok: bought furnished, bought empty, without the Furniture mod, loaded, sold")
+# bought with one layout, saved, loaded with another layout in the mod, then sold: nothing it came with may stay
+SAVE = '''function newfile() local d={} local f={d=d} for _,k in ipairs({"String","Float","Bool"}) do f["set"..k]=function(_,key,v) assert(v~=nil,key) d[key]=v end f["get"..k]=function(_,key) return d[key] end end return f end'''
+def places(p): return sorted((q.configFileName, round(q.rootNode[1], 2), round(q.rootNode[2], 2), round(q.rootNode[3], 2)) for q in p.values() if q.configFileName != "office")
+for key in ("headOffice", "stoneFarmhouse", "chillOut"):
+    L, e = game(key, .7); g = L.globals(); L.execute(SAVE + " run() file=newfile() PlaceableYardFurnished.saveToXMLFile(office,file,'k')"); first = places(g.placeables); assert len(first) == len(e)
+    L.execute("""local new={} for i,q in ipairs(ITEMS) do new[i]={filename=q.filename,translation=i%2==0 and q.translation or "50 0 50",turn=0} end
+    function again(f,other) office.ev.onDelete(office) office.isLoadedFromSavegame=true office.yardForShow=nil office.yardSavedPlaces=nil g_modIsLoaded[NAME]=other ITEMS=new office.ev.onLoad(office) PlaceableYardFurnished.loadFromXMLFile(office,f,"k") office.ev.onFinalizePlacement(office) timers={} end
+    again(file,true) local copy=newfile() PlaceableYardFurnished.saveToXMLFile(office,copy,"k") for k,v in pairs(file.d) do assert(copy.d[k]==v,k) end for k in pairs(copy.d) do assert(file.d[k]~=nil,k) end
+    again(file,false) assert(office.yardFurniture==nil) copy=newfile() PlaceableYardFurnished.saveToXMLFile(office,copy,"k") for k,v in pairs(file.d) do assert(copy.d[k]==v,k) end    -- the Furniture mod was off for a while
+    again(copy,true)"""); assert places(g.placeables) == first
+    L.execute("placeables[3].rootNode[1]=placeables[3].rootNode[1]+2 office.ev.onSell(office) office.ev.onDelete(office) run()"); assert len(places(g.placeables)) == 1, (key, places(g.placeables))   # only the one that was moved
+    L, e = game(key); g = L.globals(); L.execute(SAVE + " run() PlaceableYardFurnished.loadFromXMLFile(office,newfile(),'k') office.ev.onSell(office) office.ev.onDelete(office) run()"); assert not places(g.placeables)   # a savegame from before the list was kept
+    L, e = game(key); g = L.globals(); L.execute("for i=1,8 do local t=table.remove(timers,1) t[2]() end office.ev.onSell(office) office.ev.onDelete(office) run()"); assert not places(g.placeables) and g.loads < len(e)   # sold while the furniture is still arriving
+L, e = game("chillOut", choice=2); L.execute(SAVE + " file=newfile() PlaceableYardFurnished.saveToXMLFile(office,file,'k') assert(next(file.d)==nil)")
+print("yard furniture ok: nothing left behind after a new layout, bought furnished, bought empty, without the Furniture mod, loaded, sold")
