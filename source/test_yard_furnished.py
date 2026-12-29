@@ -18,12 +18,12 @@ PlaceableLoadingData={new=function() local d={} for _,k in ipairs({"StoreItem","
 SpecializationUtil={registerFunction=function(t,n,f) t[n]=f end,registerEventListener=function(t,n,c) t.ev=t.ev or {} t.ev[n]=c[n] end}''')
     L.execute(open(f"{MOD}/scripts/PlaceableYardFurnished.lua").read())
     L.execute('''office={isServer=SERVER,isLoadedFromSavegame=SAVED,rootNode={100,50,200},baseDirectory="yard/",configurations={yardFurniture=CHOICE},configFileName="office",getOwnerFarmId=function() return 3 end,
-xmlFile={iterate=function(_,k,f) for i=1,#ITEMS do f(i,k.."("..(i-1)..")") end end,getValue=function(_,k) local i,a=k:match("%((%d+)%)#(%a+)$") return ITEMS[i+1][a] end}}
+xmlFile={iterate=function(_,k,f) for i=1,#ITEMS do f(i,k.."("..(i-1)..")") end end,getValue=function(_,k) local i,a=k:match("%((%d+)%)#(%a+)$") if i==nil then return 2 end return ITEMS[i+1][a] end}}
 PlaceableYardFurnished.registerFunctions(office) PlaceableYardFurnished.registerEventListeners(office)
 PlaceableYardFurnished.registerXMLPaths({register=function() end},"placeable") table.insert(placeables,office)
 function run() while #timers>0 do local t=table.remove(timers,1) t[2]() end end office.ev.onLoad(office) office.ev.onFinalizePlacement(office)''')
     return L, e
-for key in ("officeMedium", "officeSmall", "shedOfficeSmall", "shedOfficeLarge", "openOfficeMedium", "openOfficeLarge", "chillOut", "openChill", "shedBootRoom"):
+for key in ("headOffice", "stoneFarmhouse", "officeMedium", "officeSmall", "shedOfficeSmall", "shedOfficeLarge", "openOfficeMedium", "openOfficeLarge", "chillOut", "openChill", "shedBootRoom"):
     L, e = game(key, .7); L.execute("run()"); g = L.globals(); P = [p for p in g.placeables.values() if p.configFileName != "office"]; assert len(P) == len(e) and g.most == 1 and not len(g.warnings)
     for p, (f, t, r) in zip(P, e):
         x, y, z = map(float, t.split()); w = p.rootNode; assert p.configFileName == "furn/" + f and p.farm == 3 and abs(w[1] - (100 + math.cos(.7) * x + math.sin(.7) * z)) < 1e-6 and abs(w[3] - (200 - math.sin(.7) * x + math.cos(.7) * z)) < 1e-6

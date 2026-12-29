@@ -1,10 +1,10 @@
 # The Contractors Yard (FS25)
 
-Buildings for a contracting business in Farming Simulator 25 (PC), with your own company name over the door. Publisher: DonLumioni.
+Buildings for a contracting business in Farming Simulator 25 (PC), with your own company name at the entrance. Publisher: DonLumioni.
 
-**Version 0.1.0.0, in development.**
+**Version 0.3.3.0, in development.** Two main offices and a chill-out building.
 
-![Offices, with furniture from The Contractors Furniture](docs/11_furnished_offices.jpg)
+![Modern head office](docs/21_modern_head_office.jpg)
 
 ## Install
 
@@ -12,28 +12,30 @@ Download `FS25_TheContractorsYard.zip` from the [releases page](https://github.c
 
 **You also need [The Contractors Furniture](https://github.com/DonLumioni/FS25_TheContractorsFurniture/releases), 0.1.22.0 or later.** Put it in the same folder and switch on both mods. The Furniture mod works without the Yard.
 
-![The ten buildings](docs/buildings.png)
-
 ## The buildings
-**For the yard**
-- Large office, 14 x 10 m: boardroom and staff room. €85,000
-- Medium office, 12 x 8 m: boardroom, staff kitchen and toilet. €62,000
-- Small office, 8 x 6 m: with a toilet. €36,000
-- Chill-out building, 11 x 8 m: a pipe through the roof for a log burner. €70,000
 
-**For inside a workshop or large shed**
-- Small office, 5 x 3.6 m. €7,000
-- Large office, 8 x 4.6 m: staff room behind glass. €12,000
-- Boot room, 5 x 3.6 m. €6,000
-- Medium open-plan office, 8 x 5 m. €9,000
-- Large open-plan office, 12 x 6 m. €14,000
-- Open chill-out area, 10 x 6 m. €12,000
+### Modern head office, 24 x 12 m
+Reception, operations office, boardroom, manager's office, staff canteen, boot room and two toilets, all on one floor behind a covered entrance.
+- €198,500 furnished, €175,000 empty
+- Cladding: green, anthracite or galvanised grey
+- Base of the walls: red brick, buff brick or natural stone
+- Timber at the entrance: larch or black
+
+### Stone farmhouse office, 18.6 x 8 m
+An old two-storey farmhouse with an arched extension: main office with a fireplace, manager's office, kitchen, boot room and toilet, and a games room up the stairs.
+- €127,000 furnished, €110,000 empty
+
+### Chill-out building, 11 x 8 m
+One room for the breaks, with space for a pool table and sofas, and a pipe through the roof for a log burner.
+- €75,500 furnished, €70,000 empty
+- Seven outside walls: red or buff brick, larch, black timber, white or cream render, natural stone
 
 ## What they do
-- **Empty or furnished.** The prices above are for empty buildings. Choose Furnished under customise to have the furniture put in for you. The pieces are yours to move or sell. The large office comes empty only.
-- **Seven outside walls** for the four yard buildings: red or buff brick, larch, black timber, white or cream render, natural stone.
-- **Doors that open**, and a light switch by the door. The porch lamps come on in the evening.
-- **Your logo and company name** over the door, from The Contractor by Ozz. Without that mod you get a generic badge and your farm's name.
+- **Furnished or empty.** Buildings come furnished unless you choose Empty under customise. The pieces are yours to move or sell.
+- **Doors that open**, and light switches in the rooms. The prompt says which light it is. The outside lamps come on in the evening.
+- **Your logo and company name** at the entrance, from The Contractor by Ozz. Without that mod you get a generic badge and your farm's name.
+- **A place to change clothes** at the lockers in the boot rooms of both offices, and seats for your staff with The Contractor.
+- **On the map**, each building has its own green icon.
 
 ## Works with
 - [The Contractors Furniture](https://github.com/DonLumioni/FS25_TheContractorsFurniture), 0.1.22.0 or later: **required**.
@@ -41,24 +43,27 @@ Download `FS25_TheContractorsYard.zip` from the [releases page](https://github.c
 - The Contractor by Ozz: optional.
 
 ## If you used the offices in The Contractor Office
-These are the same buildings, moved here. The ones you already placed still belong to that mod, now The Contractors Furniture, so keep it switched on. They don't turn into Yard buildings. Back up your save before you update.
+Offices, chill-out areas and boot rooms you already placed belong to that mod, now The Contractors Furniture. They stay as long as you keep it switched on, and they don't turn into Yard buildings. The chill-out building is back here as a new building to buy. The other nine aren't on sale for now, so don't sell one you want to keep. Back up your save before you update.
 
 ## Good to know
-- The four yard buildings level the ground under them, so choose the spot first.
+- The buildings level the ground under them, so choose the spot first.
 - Selling a furnished building also takes the furniture you haven't moved.
+- More buildings will follow, one set at a time.
 - Multiplayer hasn't been tested yet.
 
-![Offices for inside a shed](docs/12_offices_for_a_shed.jpg)
-
-![Open-plan office](docs/13_open_plan_office.jpg)
+![Stone farmhouse office](docs/23_stone_farmhouse.jpg)
 
 ![Chill-out building](docs/14_chill_out_building.jpg)
+
+![Part of the modern head office from above](docs/22_modern_head_office_inside.jpg)
+
+![Games room in the farmhouse](docs/24_farmhouse_games_room.jpg)
 
 The pictures are computer renders of the mod's models, not in-game screenshots. The furniture in them comes from The Contractors Furniture.
 
 ## Source
 
-`source/` has the mod's scripts and XML files, `designs.py` with the size of every building, `yard.py`, which puts the mod together from a finished copy of The Contractors Furniture, and the checks. The scripts that make the models are in [that mod's repository](https://github.com/DonLumioni/FS25_TheContractorsFurniture). The converted models are only in the release zip.
+`source/` has the mod's scripts and XML files. `source/head-offices/` has the scripts that build the two main offices, and the checks. `designs.py`, `yard.py` and `test_split.py` made and checked 0.1.0.0, the version with the ten earlier buildings. Those are still in the mod for saves that have one, but only the chill-out building is in the shop. The converted models are only in the release zip.
 
 ## Assets and licensing
 
@@ -66,4 +71,11 @@ The models are generated by our own scripts. No third-party mod assets are inclu
 
 ## Version history
 
-- 0.1.0.0: first version, with the ten buildings that were in The Contractor Office. Needs The Contractors Furniture.
+Versions before 0.3.3.0 were for testing and weren't released.
+
+- 0.3.3.0: farmhouse: the TV in the games room is on the back wall, prompts from one floor no longer reach the other, and only the lockers in the boot room open the wardrobe.
+- 0.3.2.0: green map icon for the buildings, light prompts name the room, doors can be opened from a little further away, one wardrobe per boot room. Of the ten earlier buildings, only the chill-out building stays in the shop.
+- 0.3.1.0: modern head office: two larger toilets in place of three small rooms. The prompt for each door is at that door. More space around the coffee tables.
+- 0.3.0.0: added the modern head office, with a choice of colours.
+- 0.2.0.0: added the stone farmhouse office.
+- 0.1.0.0: the ten buildings that were in The Contractor Office. Needs The Contractors Furniture.

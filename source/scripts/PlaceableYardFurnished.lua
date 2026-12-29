@@ -8,6 +8,9 @@ PlaceableYardFurnished = {}
 PlaceableYardFurnished.DELAY = 1000 -- ms, so that the ground is level and the office stands still first
 PlaceableYardFurnished.REACH = 0.1  -- m, how far a piece may be from its place and still count as unmoved
 PlaceableYardFurnished.MODS = { "FS25_TheContractorsFurniture", "FS25_TheContractorOffice" }  -- the name now, and until 0.1.22.0
+PlaceableYardFurnished.WAIT = 2000  -- ms between two looks for the pieces that are only for show
+PlaceableYardFurnished.TRIES = 150
+PlaceableYardFurnished.FLOOR = 1.5  -- m, a player further above or below is on another floor
 PlaceableYardFurnished.FURNISHED = 1  -- the first choice under customise
 
 -- The Furniture mod's folder, or nil while that mod is not switched on.
@@ -42,9 +45,11 @@ end
 
 function PlaceableYardFurnished.registerXMLPaths(schema, basePath)
     local key = basePath .. ".yardFurniture.item(?)"
+    schema:register(XMLValueType.INT, basePath .. ".yardFurniture#storeys", "Floors with furniture, 1 if it is not given")
     schema:register(XMLValueType.STRING, key .. "#filename", "XML file of the piece, in the Furniture mod")
     schema:register(XMLValueType.STRING, key .. "#translation", "x y z in metres, from the middle of the office")
     schema:register(XMLValueType.FLOAT, key .. "#turn", "Turn in degrees")
+    schema:register(XMLValueType.BOOL, key .. "#forShow", "A wardrobe that is only for show: no prompt and no marker")
 end
 
 function PlaceableYardFurnished.registerFunctions(placeableType)
@@ -71,11 +76,12 @@ function PlaceableYardFurnished:onLoad(savegame)
         local x, y, z = string.match(self.xmlFile:getValue(key .. "#translation") or "", "^(%S+) (%S+) (%S+)$")
         if name ~= nil and tonumber(x) ~= nil and tonumber(y) ~= nil and tonumber(z) ~= nil then
             local filename = Utils.getFilename(name, directory)
-            table.insert(pieces, { filename = filename, x = tonumber(x), y = tonumber(y), z = tonumber(z), turn = math.rad(self.xmlFile:getValue(key .. "#turn") or 0) })
+            table.insert(pieces, { filename = filename, x = tonumber(x), y = tonumber(y), z = tonumber(z), turn = math.rad(self.xmlFile:getValue(key .. "#turn") or 0), forShow = self.xmlFile:getValue(key .. "#forShow") })
         else
             Logging.warning("The Contractors Yard: furniture '%s' is not complete", key)
         end
     end)
+    self.yardStoreys = self.xmlFile:getValue("placeable.yardFurniture#storeys") or 1
     self.yardFurniture = pieces
 end
 
@@ -85,6 +91,7 @@ end
 
 -- Only a new office gets its furniture. One from a savegame has its pieces in that savegame.
 function PlaceableYardFurnished:onFinalizePlacement()
+    PlaceableYardFurnished.watchForShow(self, PlaceableYardFurnished.TRIES)
     if not self.isServer or self.isLoadedFromSavegame or self.isPreplaced or self.yardFurniture == nil then
         return
     end
@@ -95,13 +102,106 @@ function PlaceableYardFurnished:onFinalizePlacement()
     end)
 end
 
+-- The piece of this list that still stands where it came, or nil.
+function PlaceableYardFurnished.findPiece(piece, farmId)
+    local reach = PlaceableYardFurnished.REACH
+    for _, placeable in ipairs(g_currentMission.placeableSystem.placeables) do
+        if placeable.rootNode ~= nil and placeable.configFileName == piece.filename and placeable:getOwnerFarmId() == farmId then
+            local x, y, z = getWorldTranslation(placeable.rootNode)
+            if math.abs(x - piece.x) < reach and math.abs(y - piece.y) < 1 and math.abs(z - piece.z) < reach then
+                return placeable
+            end
+        end
+    end
+    return nil
+end
+
+-- Takes the prompt and the floating marker off one wardrobe. Only this one piece: the same
+-- piece bought in the shop works as ever.
+function PlaceableYardFurnished.makeForShow(placeable)
+    local wardrobe = placeable.spec_wardrobe
+    if wardrobe ~= nil and wardrobe.wardrobeTrigger ~= nil then
+        g_currentMission.activatableObjectsSystem:removeActivatable(wardrobe.activatable)
+        removeTrigger(wardrobe.wardrobeTrigger)
+        wardrobe.wardrobeTrigger = nil
+    end
+    local markers = placeable.spec_triggerMarkers
+    if markers ~= nil and markers.triggerMarkers ~= nil then
+        for _, marker in ipairs(markers.triggerMarkers) do
+            local parent = getParent(marker.node)
+            if parent ~= placeable.rootNode then
+                setVisibility(parent, false)
+            end
+        end
+    end
+end
+
+-- The TV, the cooker and the fire measure how far the player is on the plan. In a house with
+-- two floors their prompts would come through the ceiling, and push away those of the doors.
+function PlaceableYardFurnished.keepToFloor(placeable)
+    for _, name in ipairs({ "officeTv", "officeBrew", "officeFire" }) do
+        local switch = placeable[name] ~= nil and placeable[name].switch or nil
+        if switch ~= nil and switch.getPlayerDistance ~= nil and not switch.yardKeepsToFloor then
+            local getPlayerDistance = switch.getPlayerDistance
+            switch.yardKeepsToFloor = true
+            switch.getPlayerDistance = function(self)
+                local player = g_localPlayer
+                if player ~= nil and player.rootNode ~= nil and placeable.rootNode ~= nil then
+                    local _, py = getWorldTranslation(player.rootNode)
+                    local _, y = getWorldTranslation(placeable.rootNode)
+                    if math.abs(py - y) > PlaceableYardFurnished.FLOOR then
+                        return math.huge
+                    end
+                end
+                return getPlayerDistance(self)
+            end
+        end
+    end
+end
+
+-- The pieces arrive after the building, bought or from a savegame, on every player's
+-- computer, so look a few times until all are found.
+function PlaceableYardFurnished.watchForShow(building, tries)
+    local done = building.yardForShow or {}
+    building.yardForShow = done
+    local missing = false
+    for _, piece in ipairs(building.yardFurniture or {}) do
+        missing = missing or ((piece.forShow or building.yardStoreys == 2) and not done[piece])
+    end
+    if not missing or tries <= 0 then
+        return
+    end
+    Timer.createOneshot(PlaceableYardFurnished.WAIT, function()
+        if building.yardFurniture == nil or building.rootNode == nil then
+            return
+        end
+        local farmId = building:getOwnerFarmId()
+        for index, place in ipairs(building:getOfficeFurniture()) do
+            local piece = building.yardFurniture[index]
+            if (piece.forShow or building.yardStoreys == 2) and not done[piece] then
+                local placeable = PlaceableYardFurnished.findPiece(place, farmId)
+                if placeable ~= nil then
+                    if piece.forShow then
+                        PlaceableYardFurnished.makeForShow(placeable)
+                    end
+                    if building.yardStoreys == 2 then
+                        PlaceableYardFurnished.keepToFloor(placeable)
+                    end
+                    done[piece] = true
+                end
+            end
+        end
+        PlaceableYardFurnished.watchForShow(building, tries - 1)
+    end)
+end
+
 -- Where each piece belongs in the world.
 function PlaceableYardFurnished:getOfficeFurniture()
     local list = {}
     for _, piece in ipairs(self.yardFurniture or {}) do
         local x, y, z = localToWorld(self.rootNode, piece.x, piece.y, piece.z)
         local dx, _, dz = localDirectionToWorld(self.rootNode, math.sin(piece.turn), 0, math.cos(piece.turn))
-        table.insert(list, { filename = piece.filename, x = x, y = y, z = z, turn = MathUtil.getYRotationFromDirection(dx, dz) })
+        table.insert(list, { filename = piece.filename, x = x, y = y, z = z, turn = MathUtil.getYRotationFromDirection(dx, dz), forShow = piece.forShow })
     end
     return list
 end

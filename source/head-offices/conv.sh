@@ -1,0 +1,2 @@
+D=$(realpath $1); shift; cd /home/user/w/cv; W=$(ls /usr/lib/wine/wine64 2>/dev/null || which wine64)
+for k in "$@"; do env -i PATH=/usr/bin:/bin HOME=$PWD WINEPREFIX=$PWD/pfx WINEDEBUG=-all timeout 100 $W i3dConverter.exe -in "Z:$D/i3d/$k.i3d" -out "Z:$D/i3d/$k.i3d" -gamePath "Z:/home/user/w/cv/game/" > log_$k.txt 2>&1; echo "$k exit $? shapes $(stat -c %s $D/i3d/$k.i3d.shapes 2>/dev/null)"; tail -5 log_$k.txt; done

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<placeable type="yardFurnished">
+    <storeData>
+        <name>Modern head office</name>
+        <functions><function>A modern head office, 24 x 12 m: reception, operations office, boardroom, manager's office, staff canteen, boot room and two toilets. Customise: with its furniture or empty, and the colours of the cladding, base and entrance.</function></functions>
+        <image>images/headOffice.dds</image>
+        <price>175000</price>
+        <dailyUpkeep>28</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>misc</category>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
+    </storeData>
+    <yardFurnitureConfigurations title="Furniture">
+        <yardFurnitureConfiguration name="Furnished" price="23500" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
+    </yardFurnitureConfigurations>
+    <yardCladdingConfigurations title="Cladding">
+        <yardCladdingConfiguration name="Green" color="0.0152 0.0446 0.0254" saveId="yardCladding1" isDefault="true"/>
+        <yardCladdingConfiguration name="Anthracite" color="0.0303 0.0370 0.0430" saveId="yardCladding2"/>
+        <yardCladdingConfiguration name="Galvanised grey" color="0.3993 0.4259 0.4423" saveId="yardCladding3"/>
+    </yardCladdingConfigurations>
+    <yardBaseConfigurations title="Base of the walls">
+        <yardBaseConfiguration name="Red brick" color="0.3112 0.0658 0.0303" saveId="yardBase1" isDefault="true"/>
+        <yardBaseConfiguration name="Buff brick" color="0.5605 0.3787 0.1768" saveId="yardBase2"/>
+        <yardBaseConfiguration name="Natural stone" color="0.3787 0.3297 0.2428" saveId="yardBase3"/>
+    </yardBaseConfigurations>
+    <yardTimberConfigurations title="Timber at the entrance">
+        <yardTimberConfiguration name="Larch" color="0.5234 0.2195 0.0658" saveId="yardTimber1" isDefault="true"/>
+        <yardTimberConfiguration name="Black timber" color="0.0210 0.0199 0.0189" saveId="yardTimber2"/>
+    </yardTimberConfigurations>
+    <yardColour>
+        <face node="clad" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="yardDoorPaint" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="bootYardDoorPaint" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="base" kind="yardBase" hasNormal="true" pictures="yardWalls_1 yardWalls_2 yardWalls_7"/>
+        <face node="timber" kind="yardTimber" hasNormal="true" pictures="yardWalls_3 yardWalls_4"/>
+    </yardColour>
+    <base>
+        <filename>i3d/headOffice.i3d</filename>
+        <canBeDeleted>true</canBeDeleted>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas><testArea startNode="testHouseStart" endNode="testHouseEnd"/><testArea startNode="testPorchStart" endNode="testPorchEnd"/></testAreas>
+    </placement>
+    <clearAreas><clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight"/></clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="5" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas><levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete"/></levelAreas>
+    </leveling>
+    <indoorAreas><indoorArea startNode="indoorStart" widthNode="indoorWidth" heightNode="indoorHeight"/></indoorAreas>
+    <tipOcclusionUpdateAreas><tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd"/></tipOcclusionUpdateAreas>
+    <ai><updateAreas><updateArea startNode="updateStart" endNode="updateEnd"/></updateAreas></ai>
+    <lights>
+        <group triggerNode="receptionLights"/>
+        <group triggerNode="operationsLights"/>
+        <group triggerNode="roomsLights"/>
+        <group triggerNode="staffLights"/>
+        <group activateTime="18:00" deactivateTime="07:00"/>
+        <realLights>
+            <low>
+                <light node="lowLight1" groupIndex="1"/>
+                <light node="lowLight2" groupIndex="1"/>
+                <light node="lowLight3" groupIndex="2"/>
+                <light node="lowLight4" groupIndex="3"/>
+                <light node="lowLight5" groupIndex="3"/>
+                <light node="lowLight6" groupIndex="4"/>
+                <light node="lowLight7" groupIndex="4"/>
+                <light node="lowLight8" groupIndex="5"/>
+                <light node="glowLow1" groupIndex="1"/>
+                <light node="glowLow2" groupIndex="2"/>
+                <light node="glowLow3" groupIndex="3"/>
+                <light node="glowLow4" groupIndex="4"/>
+                <light node="glowLow5" groupIndex="5"/>
+            </low>
+            <high>
+                <light node="light1" groupIndex="1"/>
+                <light node="light2" groupIndex="1"/>
+                <light node="light3" groupIndex="1"/>
+                <light node="light4" groupIndex="1"/>
+                <light node="light5" groupIndex="1"/>
+                <light node="light6" groupIndex="2"/>
+                <light node="light7" groupIndex="2"/>
+                <light node="light8" groupIndex="2"/>
+                <light node="light9" groupIndex="3"/>
+                <light node="light10" groupIndex="3"/>
+                <light node="light11" groupIndex="4"/>
+                <light node="light12" groupIndex="4"/>
+                <light node="light13" groupIndex="5"/>
+                <light node="light14" groupIndex="5"/>
+                <light node="light15" groupIndex="5"/>
+                <light node="light16" groupIndex="5"/>
+                <light node="light17" groupIndex="5"/>
+                <light node="light18" groupIndex="5"/>
+                <light node="glow1" groupIndex="1"/>
+                <light node="glow2" groupIndex="2"/>
+                <light node="glow3" groupIndex="3"/>
+                <light node="glow4" groupIndex="4"/>
+                <light node="glow5" groupIndex="5"/>
+            </high>
+        </realLights>
+    </lights>
+    <animatedObjects>
+        <animatedObject saveId="headFront">
+            <animation duration="1.2"><part node="frontLeft"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 88 0"/></part><part node="frontRight"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -88 0"/></part></animation>
+            <controls triggerNode="frontTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headYardDoor">
+            <animation duration="1.2"><part node="yardDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -88 0"/></part></animation>
+            <controls triggerNode="yardDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headBootYardDoor">
+            <animation duration="1.2"><part node="bootYardDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 88 0"/></part></animation>
+            <controls triggerNode="bootYardDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headBootDoor">
+            <animation duration="1.2"><part node="bootDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <controls triggerNode="bootDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headCanteenDoor">
+            <animation duration="1.2"><part node="canteenDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="canteenDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headCanteenBootDoor">
+            <animation duration="1.2"><part node="canteenBootDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <controls triggerNode="canteenBootDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headPassageDoor">
+            <animation duration="1.2"><part node="passageDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <controls triggerNode="passageDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headToiletOneDoor">
+            <animation duration="1.2"><part node="toiletOneDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="toiletOneDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headToiletTwoDoor">
+            <animation duration="1.2"><part node="toiletTwoDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="toiletTwoDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headOperationsBackDoor">
+            <animation duration="1.2"><part node="operationsBackDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="operationsBackDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headOperationsDoor">
+            <animation duration="1.2"><part node="operationsDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="operationsDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headManagerDoor">
+            <animation duration="1.2"><part node="managerDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="managerDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="headBoardroomDoor">
+            <animation duration="1.2"><part node="boardroomDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <controls triggerNode="boardroomDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+    </animatedObjects>
+    <yardPrompts lights="reception|operations office|boardroom and manager's office|canteen and boot room"/>
+    <yardLogo root="itemRoot">
+        <face shape="generic" show="generic" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
+        <face shape="logo" show="player" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
+    </yardLogo>
+    <yardAward root="itemRoot" translation="-3 3.355 8.433" rotation="0 0 0">
+        <line text="{firm}" height="0.018" size="0.3400" width="4.6" materialNode="signWhite"/>
+    </yardAward>
+    <yardFurniture>
+        <item filename="xml/trophies.xml" translation="-3.2 0.01 0.32" turn="0"/>
+        <item filename="xml/sofaThree.xml" translation="-5.42 0.01 3.55" turn="90"/>
+        <item filename="xml/coffeeTable.xml" translation="-4.1 0.01 3.55" turn="90"/>
+        <item filename="xml/financeDesk.xml" translation="-1.5 0.01 3.6" turn="90"/>
+        <item filename="xml/officeChair.xml" translation="-0.62 0.01 3.6" turn="-90"/>
+        <item filename="xml/plant.xml" translation="-5.5 0.01 5.3" turn="0"/>
+        <item filename="xml/plant.xml" translation="-0.45 0.01 5.3" turn="0"/>
+        <item filename="xml/computerDesk.xml" translation="3 0.01 4.07" turn="0"/>
+        <item filename="xml/officeChair.xml" translation="3 0.01 5.02" turn="180"/>
+        <item filename="xml/computerDesk.xml" translation="3 0.01 3.13" turn="180"/>
+        <item filename="xml/officeChair.xml" translation="3 0.01 2.18" turn="0"/>
+        <item filename="xml/computerDesk.xml" translation="3.2 0.01 -2.93" turn="0"/>
+        <item filename="xml/officeChair.xml" translation="3.2 0.01 -1.98" turn="180"/>
+        <item filename="xml/computerDesk.xml" translation="3.2 0.01 -3.87" turn="180"/>
+        <item filename="xml/officeChair.xml" translation="3.2 0.01 -4.82" turn="0"/>
+        <item filename="xml/jobBoard.xml" translation="0.06 0.01 -3.6" turn="90"/>
+        <item filename="xml/keyCabinet.xml" translation="0.06 0.01 -2.25" turn="90"/>
+        <item filename="xml/printer.xml" translation="5.6 0.01 -5.2" turn="-90"/>
+        <item filename="xml/waterCooler.xml" translation="5.7 0.01 -4.3" turn="-90"/>
+        <item filename="xml/plant.xml" translation="5.55 0.01 5.3" turn="0"/>
+        <item filename="xml/plant.xml" translation="0.45 0.01 5.3" turn="0"/>
+        <item filename="xml/tableBoardroomSet.xml" translation="9.1 0.01 3" turn="0"/>
+        <item filename="xml/meetingChair.xml" translation="7.9 0.01 1.77" turn="0"/>
+        <item filename="xml/meetingChair.xml" translation="9.1 0.01 1.77" turn="0"/>
+        <item filename="xml/meetingChair.xml" translation="10.3 0.01 1.77" turn="0"/>
+        <item filename="xml/meetingChair.xml" translation="7.9 0.01 4.23" turn="180"/>
+        <item filename="xml/meetingChair.xml" translation="9.1 0.01 4.23" turn="180"/>
+        <item filename="xml/meetingChair.xml" translation="10.3 0.01 4.23" turn="180"/>
+        <item filename="xml/wallTv.xml" translation="9.1 0.01 0.06" turn="0"/>
+        <item filename="xml/coffeeStation.xml" translation="11.1 0.01 0.4" turn="0"/>
+        <item filename="xml/plant.xml" translation="11.3 0.01 5.3" turn="0"/>
+        <item filename="xml/computerDesk.xml" translation="9.7 0.01 -3.3" turn="90"/>
+        <item filename="xml/officeChair.xml" translation="10.65 0.01 -3.3" turn="-90"/>
+        <item filename="xml/meetingChair.xml" translation="8.6 0.01 -2.8" turn="90"/>
+        <item filename="xml/meetingChair.xml" translation="8.6 0.01 -3.8" turn="90"/>
+        <item filename="xml/sofaTwo.xml" translation="9.2 0.01 -0.58" turn="180"/>
+        <item filename="xml/bookcase.xml" translation="11 0.01 -0.32" turn="180"/>
+        <item filename="xml/plant.xml" translation="6.5 0.01 -5.3" turn="0"/>
+        <item filename="xml/fridgeCream.xml" translation="-11.3 0.01 0.4" turn="0"/>
+        <item filename="xml/kitchenDrawers.xml" translation="-10.45 0.01 0.4" turn="0"/>
+        <item filename="xml/butlerSink.xml" translation="-9.52 0.01 0.4" turn="0"/>
+        <item filename="xml/rangeCooker.xml" translation="-8.5 0.01 0.4" turn="0"/>
+        <item filename="xml/diningTable.xml" translation="-10.2 0.01 3.4" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-10.52 0.01 2.9" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-9.88 0.01 2.9" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-10.52 0.01 3.9" turn="180"/>
+        <item filename="xml/diningChair.xml" translation="-9.88 0.01 3.9" turn="180"/>
+        <item filename="xml/diningTable.xml" translation="-8 0.01 3.4" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-8.32 0.01 2.9" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-7.68 0.01 2.9" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="-8.32 0.01 3.9" turn="180"/>
+        <item filename="xml/diningChair.xml" translation="-7.68 0.01 3.9" turn="180"/>
+        <item filename="xml/noticeboard.xml" translation="-6.06 0.01 3.4" turn="-90"/>
+        <item filename="xml/lockers.xml" translation="-10.8 0.01 -5.42" turn="0" forShow="true"/>
+        <item filename="xml/lockers.xml" translation="-9.35 0.01 -5.42" turn="0"/>
+        <item filename="xml/lockers.xml" translation="-7.9 0.01 -5.42" turn="0" forShow="true"/>
+        <item filename="xml/butlerSink.xml" translation="-10.9 0.01 -0.42" turn="180"/>
+        <item filename="xml/coatStand.xml" translation="-9.6 0.01 -0.42" turn="180" forShow="true"/>
+        <item filename="xml/coatStand.xml" translation="-8.8 0.01 -0.42" turn="180" forShow="true"/>
+        <item filename="xml/firstAid.xml" translation="-6.06 0.01 -3" turn="-90"/>
+        <item filename="xml/toiletPan.xml" translation="-4.5 0.01 -5.35" turn="0"/>
+        <item filename="xml/washbasin.xml" translation="-3.34 0.01 -3.9" turn="-90"/>
+        <item filename="xml/plant.xml" translation="-5.55 0.01 -5.3" turn="0"/>
+        <item filename="xml/toiletPan.xml" translation="-1.5 0.01 -5.35" turn="0"/>
+        <item filename="xml/washbasin.xml" translation="-0.34 0.01 -3.9" turn="-90"/>
+        <item filename="xml/plant.xml" translation="-2.55 0.01 -5.3" turn="0"/>
+    </yardFurniture>
+    <i3dMappings>
+        <i3dMapping id="itemRoot" node="0>"/>
+        <i3dMapping id="signWhite" node="0>0|12"/>
+        <i3dMapping id="frontLeft" node="0>4"/>
+        <i3dMapping id="frontRight" node="0>5"/>
+        <i3dMapping id="yardDoor" node="0>6"/>
+        <i3dMapping id="bootYardDoor" node="0>7"/>
+        <i3dMapping id="bootDoor" node="0>8"/>
+        <i3dMapping id="canteenDoor" node="0>9"/>
+        <i3dMapping id="canteenBootDoor" node="0>10"/>
+        <i3dMapping id="passageDoor" node="0>11"/>
+        <i3dMapping id="toiletOneDoor" node="0>12"/>
+        <i3dMapping id="toiletTwoDoor" node="0>13"/>
+        <i3dMapping id="operationsBackDoor" node="0>14"/>
+        <i3dMapping id="operationsDoor" node="0>15"/>
+        <i3dMapping id="managerDoor" node="0>16"/>
+        <i3dMapping id="boardroomDoor" node="0>17"/>
+        <i3dMapping id="yardDoorTrigger" node="0>18"/>
+        <i3dMapping id="bootYardDoorTrigger" node="0>19"/>
+        <i3dMapping id="bootDoorTrigger" node="0>20"/>
+        <i3dMapping id="canteenDoorTrigger" node="0>21"/>
+        <i3dMapping id="canteenBootDoorTrigger" node="0>22"/>
+        <i3dMapping id="passageDoorTrigger" node="0>23"/>
+        <i3dMapping id="toiletOneDoorTrigger" node="0>24"/>
+        <i3dMapping id="toiletTwoDoorTrigger" node="0>25"/>
+        <i3dMapping id="operationsBackDoorTrigger" node="0>26"/>
+        <i3dMapping id="operationsDoorTrigger" node="0>27"/>
+        <i3dMapping id="managerDoorTrigger" node="0>28"/>
+        <i3dMapping id="boardroomDoorTrigger" node="0>29"/>
+        <i3dMapping id="frontTrigger" node="0>30"/>
+        <i3dMapping id="receptionLights" node="0>31"/>
+        <i3dMapping id="operationsLights" node="0>32"/>
+        <i3dMapping id="roomsLights" node="0>33"/>
+        <i3dMapping id="staffLights" node="0>34"/>
+        <i3dMapping id="levelStart" node="0>35"/>
+        <i3dMapping id="clearStart" node="0>36"/>
+        <i3dMapping id="indoorStart" node="0>37"/>
+        <i3dMapping id="testHouseStart" node="0>38"/>
+        <i3dMapping id="testPorchStart" node="0>39"/>
+        <i3dMapping id="updateStart" node="0>40"/>
+        <i3dMapping id="levelWidth" node="0>35|0"/>
+        <i3dMapping id="levelHeight" node="0>35|1"/>
+        <i3dMapping id="clearWidth" node="0>36|0"/>
+        <i3dMapping id="clearHeight" node="0>36|1"/>
+        <i3dMapping id="indoorWidth" node="0>37|0"/>
+        <i3dMapping id="indoorHeight" node="0>37|1"/>
+        <i3dMapping id="clad" node="0>0|1"/>
+        <i3dMapping id="base" node="0>0|0"/>
+        <i3dMapping id="timber" node="0>0|11"/>
+        <i3dMapping id="yardDoorPaint" node="0>6|0"/>
+        <i3dMapping id="bootYardDoorPaint" node="0>7|0"/>
+        <i3dMapping id="testHouseEnd" node="0>38|0"/>
+        <i3dMapping id="testPorchEnd" node="0>39|0"/>
+        <i3dMapping id="updateEnd" node="0>40|0"/>
+        <i3dMapping id="light1" node="0>41|0"/>
+        <i3dMapping id="light2" node="0>41|1"/>
+        <i3dMapping id="light3" node="0>41|2"/>
+        <i3dMapping id="light4" node="0>41|3"/>
+        <i3dMapping id="light5" node="0>41|4"/>
+        <i3dMapping id="light6" node="0>41|5"/>
+        <i3dMapping id="light7" node="0>41|6"/>
+        <i3dMapping id="light8" node="0>41|7"/>
+        <i3dMapping id="light9" node="0>41|8"/>
+        <i3dMapping id="light10" node="0>41|9"/>
+        <i3dMapping id="light11" node="0>41|10"/>
+        <i3dMapping id="light12" node="0>41|11"/>
+        <i3dMapping id="light13" node="0>41|12"/>
+        <i3dMapping id="light14" node="0>41|13"/>
+        <i3dMapping id="light15" node="0>41|14"/>
+        <i3dMapping id="light16" node="0>41|15"/>
+        <i3dMapping id="light17" node="0>41|16"/>
+        <i3dMapping id="light18" node="0>41|17"/>
+        <i3dMapping id="lowLight1" node="0>41|18"/>
+        <i3dMapping id="lowLight2" node="0>41|19"/>
+        <i3dMapping id="lowLight3" node="0>41|20"/>
+        <i3dMapping id="lowLight4" node="0>41|21"/>
+        <i3dMapping id="lowLight5" node="0>41|22"/>
+        <i3dMapping id="lowLight6" node="0>41|23"/>
+        <i3dMapping id="lowLight7" node="0>41|24"/>
+        <i3dMapping id="lowLight8" node="0>41|25"/>
+        <i3dMapping id="glow1" node="0>42|0"/>
+        <i3dMapping id="glow2" node="0>42|1"/>
+        <i3dMapping id="glow3" node="0>42|2"/>
+        <i3dMapping id="glow4" node="0>42|3"/>
+        <i3dMapping id="glow5" node="0>42|4"/>
+        <i3dMapping id="glowLow1" node="0>42|5"/>
+        <i3dMapping id="glowLow2" node="0>42|6"/>
+        <i3dMapping id="glowLow3" node="0>42|7"/>
+        <i3dMapping id="glowLow4" node="0>42|8"/>
+        <i3dMapping id="glowLow5" node="0>42|9"/>
+    </i3dMappings>
+</placeable>

@@ -12,7 +12,7 @@
         <species>PLACEABLE</species>
         <category>misc</category>
         <canBeSold>true</canBeSold>
-        <showInStore>true</showInStore>
+        <showInStore>false</showInStore>
         <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
     </storeData>
     <yardWallsConfigurations title="Outside walls">
