@@ -21,7 +21,7 @@ ROOMS = [  # name, x0, x1, z0, z1, open to the roof
  ("Passage", -5.94, -.06, -1.60, -.06, 0), ("Toilet", -5.94, -3.06, -ZI, -1.72, 0), ("Toilet", -2.94, -.06, -ZI, -1.72, 0),
  ("Operations office", .06, 5.94, -ZI, ZI, 1), ("Boardroom", 6.06, XI, .06, ZI, 0), ("Manager's office", 6.06, XI, -ZI, -.06, 0)]
 FURN = [("trophies", -3.2, .32, 0), ("sofaThree", -5.42, 3.55, 90), ("coffeeTable", -4.10, 3.55, 90), ("financeDesk", -1.50, 3.6, 90), ("officeChair", -.62, 3.6, -90), ("plant", -5.5, 5.3, 0), ("plant", -.45, 5.3, 0),
- ("computerDesk", 3, 4.07, 0), ("officeChair", 3, 5.02, 180), ("computerDesk", 3, 3.13, 180), ("officeChair", 3, 2.18, 0), ("computerDesk", 3.2, -2.93, 0), ("officeChair", 3.2, -1.98, 180), ("computerDesk", 3.2, -3.87, 180), ("officeChair", 3.2, -4.82, 0),
+ ("sofaThree", 3, 4.95, 180), ("coffeeTable", 3, 3.55, 0), ("sofaTwo", 3, 2.2, 0), ("computerDesk", 3.2, -2.93, 0), ("officeChair", 3.2, -1.98, 180), ("financeDesk", 3.2, -3.84, 180), ("officeChair", 3.2, -4.82, 0),
  ("jobBoard", .06, -3.6, 90), ("keyCabinet", .06, -2.25, 90), ("printer", 5.6, -5.2, -90), ("waterCooler", 5.7, -4.3, -90), ("plant", 5.55, 5.3, 0), ("plant", .45, 5.3, 0),
  ("tableBoardroomSet", 9.1, 3.0, 0), *[("meetingChair", x, 1.77, 0) for x in (7.9, 9.1, 10.3)], *[("meetingChair", x, 4.23, 180) for x in (7.9, 9.1, 10.3)], ("wallTv", 9.1, .06, 0), ("coffeeStation", 11.1, .40, 0), ("plant", 11.3, 5.3, 0),
  ("computerDesk", 9.7, -3.3, 90), ("officeChair", 10.65, -3.3, -90), ("meetingChair", 8.6, -2.8, 90), ("meetingChair", 8.6, -3.8, 90), ("sofaTwo", 9.2, -.58, 180), ("bookcase", 11.0, -.32, 180), ("plant", 6.5, -5.3, 0),

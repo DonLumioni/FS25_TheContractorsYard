@@ -16,7 +16,7 @@
         <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
     </storeData>
     <yardFurnitureConfigurations title="Furniture">
-        <yardFurnitureConfiguration name="Furnished" price="23500" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Furnished" price="21500" saveId="yardFurnished" isDefault="true"/>
         <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
     </yardFurnitureConfigurations>
     <yardCladdingConfigurations title="Cladding">
@@ -173,13 +173,12 @@
         <item filename="xml/officeChair.xml" translation="-0.62 0.01 3.6" turn="-90"/>
         <item filename="xml/plant.xml" translation="-5.5 0.01 5.3" turn="0"/>
         <item filename="xml/plant.xml" translation="-0.45 0.01 5.3" turn="0"/>
-        <item filename="xml/computerDesk.xml" translation="3 0.01 4.07" turn="0"/>
-        <item filename="xml/officeChair.xml" translation="3 0.01 5.02" turn="180"/>
-        <item filename="xml/computerDesk.xml" translation="3 0.01 3.13" turn="180"/>
-        <item filename="xml/officeChair.xml" translation="3 0.01 2.18" turn="0"/>
+        <item filename="xml/sofaThree.xml" translation="3 0.01 4.95" turn="180"/>
+        <item filename="xml/coffeeTable.xml" translation="3 0.01 3.55" turn="0"/>
+        <item filename="xml/sofaTwo.xml" translation="3 0.01 2.2" turn="0"/>
         <item filename="xml/computerDesk.xml" translation="3.2 0.01 -2.93" turn="0"/>
         <item filename="xml/officeChair.xml" translation="3.2 0.01 -1.98" turn="180"/>
-        <item filename="xml/computerDesk.xml" translation="3.2 0.01 -3.87" turn="180"/>
+        <item filename="xml/financeDesk.xml" translation="3.2 0.01 -3.84" turn="180"/>
         <item filename="xml/officeChair.xml" translation="3.2 0.01 -4.82" turn="0"/>
         <item filename="xml/jobBoard.xml" translation="0.06 0.01 -3.6" turn="90"/>
         <item filename="xml/keyCabinet.xml" translation="0.06 0.01 -2.25" turn="90"/>
