@@ -1,0 +1,6 @@
+# finished mods and tools stay out of the repository
+*.zip
+*.exe
+*.i3d.shapes
+furn.pkl
+__pycache__/
