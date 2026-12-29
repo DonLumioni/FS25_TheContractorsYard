@@ -5,7 +5,7 @@ YARD, FURNITURE = (os.path.abspath(p) + "/" for p in sys.argv[1:3]); HERE = os.p
 import numpy as np, bpy, shapes
 from PIL import Image
 g = shapes.load(); P = {k: g[k] for k in "TH HW DX DOOR ARCHES STAIR FURN UPFURN HEARTH CAN M GAMEDOORS LIGHTS PICS".split()}
-KEY, VERSION, PRICE = "stoneFarmhouse", "0.3.3.0", 110000
+KEY, VERSION, PRICE = "stoneFarmhouse", "0.3.4.0", 110000
 j = lambda v: " ".join(f"{x:.4f}".rstrip("0").rstrip(".") if abs(x) > 5e-5 else "0" for x in v); lin = lambda c: " ".join(f"{(v / 255) ** 2.2:.4f}" for v in c)
 
 # ---------- what everything is made of ----------

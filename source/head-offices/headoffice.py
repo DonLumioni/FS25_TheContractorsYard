@@ -5,7 +5,7 @@ YARD, FURNITURE = (os.path.abspath(p) + "/" for p in sys.argv[1:3]); HERE = os.p
 import numpy as np, bpy, shapes
 from PIL import Image
 g = shapes.load_modern(); P = {k: g[k] for k in "W L TH EAVES FURN CAN M GAMEDOORS PICS".split()}
-KEY, VERSION, PRICE = "headOffice", "0.3.3.0", 175000
+KEY, VERSION, PRICE = "headOffice", "0.3.4.0", 175000
 j = lambda v: " ".join(f"{x:.4f}".rstrip("0").rstrip(".") if abs(x) > 5e-5 else "0" for x in v); lin = lambda c: " ".join(f"{(v / 255) ** 2.2:.4f}" for v in c)
 
 # ---------- what everything is made of ----------

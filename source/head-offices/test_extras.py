@@ -32,6 +32,21 @@ PlaceableYardFurnished.watchForShow({},150) assert(#timers==0)
 tv=piece("t",40) tv.rootNode[2]=3 tv.officeTv={switch={getPlayerDistance=function() return 1.2 end}} g_localPlayer={rootNode={40,.9,1}}
 b.yardForShow=nil b.yardStoreys=2 b.yardFurniture={{filename="t",x=40,y=3,z=0,turn=0}} PlaceableYardFurnished.watchForShow(b,150) tick() local w=tv.officeTv.switch assert(#timers==0 and w:getPlayerDistance()==math.huge and tv.spec_wardrobe.wardrobeTrigger)
 g_localPlayer.rootNode[2]=0 assert(w:getPlayerDistance()==math.huge) g_localPlayer.rootNode[2]=3 assert(w:getPlayerDistance()==1.2) g_localPlayer.rootNode[2]=3.9 assert(w:getPlayerDistance()==1.2)''')
+# staff upstairs, with The Contractor's own functions (second argument: its folder): silent on the floor below, as ever on their own floor and in other houses
+T = sys.argv[2]; cut = lambda f, n: re.search(r"^function " + re.escape(n) + r"\(.*?^end$", open(f"{T}/src/{f}").read(), re.S | re.M).group(0)
+ex("""MathUtil.vector2Length=function(a,b) return math.sqrt(a*a+b*b) end getTC=function() return {} end isShown=function() return true end TCYardTalk={TALK_DISTANCE=2.5} TCYardFarmers={figures={}} TCFarmerYardSpots={isYardSpot=function() return false end}
+TCYardTalkWorld={} TCStandingSpotActivatable={ACTIVATE_DISTANCE=2} PlaceableTCStandingSpot={isSpot=function(p) return p.sofa end,getStandPose=function(p) return p.rootNode[1],p.rootNode[2],p.rootNode[3] end} TCIdleStaff={figures={},isFarmStaff=function() return true end} g_currentMission.getFarmId=function() return 1 end""")
+ex(cut("util/TCYardTalkWorld.lua", "TCYardTalkWorld.findNearest")); ex(cut("util/TCStandingSpotActivatable.lua", "TCStandingSpotActivatable.getOwnSpotNear"))
+ex("""FS25_TheContractor={TCYardTalkWorld=TCYardTalkWorld,TCStandingSpotActivatable=TCStandingSpotActivatable,TCIdleStaff=TCIdleStaff}
+up=piece("s",60) up.rootNode[2]=3 up.sofa=true down=piece("s",62) down.sofa=true far=piece("s",80) far.rootNode[2]=3 far.sofa=true
+local function sit(p,x) return {person=p,spot={x=x or p.rootNode[1],z=0,placeable=p}} end TCIdleStaff.figures={a=sit(up),b=sit(down),c=sit(far),d=sit(setmetatable({},{__index=up}),60.6)}
+who=function(x) local t,d=TCYardTalkWorld.findNearest(x,0) return t and t.personId,d end seat=function(x) return TCStandingSpotActivatable.getOwnSpotNear(x,0) end
+g_localPlayer={rootNode={60,0,0}} assert(who(60)=="a" and seat(60)==up)            -- the fault of 0.3.3.0
+local all,system=TCIdleStaff.figures,g_currentMission.placeableSystem
+b.yardForShow=nil b.yardStoreys=2 b.yardFurniture={{filename="s",x=60,y=3,z=0,turn=0},{filename="s",x=62,y=0,z=0,turn=0}} PlaceableYardFurnished.watchForShow(b,150) tick() PlaceableYardFurnished.keepStaffToFloor()
+assert(who(60)=="b" and select(2,who(60))==2 and seat(60)==down and who(59)==nil and seat(59)==nil and who(80)=="c" and seat(80)==far)
+g_localPlayer.rootNode[2]=3 assert(who(60)=="a" and who(60.7)=="d" and seat(60)==up and who(62)=="d" and seat(63.5)==nil)
+assert(TCIdleStaff.figures==all and g_currentMission.placeableSystem==system) FS25_TheContractor=nil PlaceableYardFurnished.keepStaffToFloor()""")
 m = open(f"{Y}/modDesc.xml").read(); md.parseString(m); import glob, os
 shown = [os.path.basename(p)[:-4] for p in glob.glob(f"{Y}/xml/*.xml") if "<showInStore>true<" in open(p).read()]; assert sorted(shown) == ["chillOut", "headOffice", "stoneFarmhouse"], shown
 for f in re.findall(r'filename="(scripts/[^"]+)"', m): assert os.path.exists(f"{Y}/{f}"), f

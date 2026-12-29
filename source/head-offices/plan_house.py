@@ -18,10 +18,10 @@ ROOMS = [("Main office", -2.94, 4.24, -3.2, 3.2, 1), ("Manager's office", 4.36, 
  ("Kitchen", -9.14, -5.74, -3.7, .64, 0), ("Boot room", -5.62, -3.24, -3.7, .64, 0)]
 STAIR = dict(x0=-4.95, x1=-8.20, z0=.78, z1=1.64, n=14, top=3.0)   # rises to the left from the hall, landing at the end wall
 UPROOM = ("Games room", -9.14, -3.24, -3.7, 3.7)
-UPFURN = [("poolTable", -6.2, -1.45, 0), ("cueStand", -3.50, -3.2, -90), ("wallTv", -6.05, -3.70, 0), ("sofaThree", -5.6, 3.15, 180), ("coffeeTable", -3.95, 3.08, 90), ("plant", -8.75, 3.35, 0)]
+UPFURN = [("poolTable", -6.2, -1.45, 0), ("cueStand", -3.50, -3.2, -90), ("wallTv", -3.24, 0.0, -90), ("wallPictures", -9.14, .1, 90), ("sofaThree", -5.6, 3.15, 180), ("coffeeTable", -3.95, 3.08, 90), ("plant", -8.75, 3.35, 0)]
 HEARTH = dict(x=-2.20, wall=-2.94, half=1.06, open=.88, head=1.75)
-FURN = [("logBurner", -2.48, 0, 90), ("sofaTwo", 1.0, 0, -90), ("coffeeTable", -.45, 0, 90), ("financeDesk", .35, 2.12, 90), ("officeChair", 1.25, 2.12, -90),
- ("computerDesk", -1.60, -2.74, 0), ("officeChair", -1.60, -1.78, 180), ("computerDesk", 1.25, -2.74, 0), ("officeChair", 1.25, -1.78, 180),
+FURN = [("logBurner", -2.48, 0, 90), ("sofaTwo", 1.0, 0, -90), ("coffeeTable", -.45, 0, 90), 
+ ("computerDesk", -1.60, -2.74, 0), ("officeChair", -1.60, -1.78, 180), ("financeDesk", 1.25, -2.74, 0), ("officeChair", 1.25, -1.78, 180),
  ("jobBoard", 4.24, .2, -90), ("trophies", 4.0, 1.7, -90), ("plant", 3.9, 2.9, 0),
  ("computerDesk", 7.0, 1.75, 90), ("officeChair", 7.95, 1.75, -90), ("meetingChair", 5.9, 1.3, 90), ("meetingChair", 5.9, 2.2, 90), ("bookcase", 4.58, 1.0, 90), ("plant", 4.72, 2.85, 0),
  ("diningTable", 7.0, -2.05, 0), *[("diningChair", 7.0 + a, -2.55, 0) for a in (-.32, .32)], *[("diningChair", 7.0 + a, -1.55, 180) for a in (-.32, .32)], ("wallTv", 8.90, -1.1, -90),

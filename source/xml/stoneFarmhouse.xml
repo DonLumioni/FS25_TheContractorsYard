@@ -16,7 +16,7 @@
         <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
     </storeData>
     <yardFurnitureConfigurations title="Furniture">
-        <yardFurnitureConfiguration name="Furnished" price="17000" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Furnished" price="15000" saveId="yardFurnished" isDefault="true"/>
         <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
     </yardFurnitureConfigurations>
     <base>
@@ -116,11 +116,9 @@
         <item filename="xml/logBurner.xml" translation="-2.48 0.01 0" turn="90"/>
         <item filename="xml/sofaTwo.xml" translation="1 0.01 0" turn="-90"/>
         <item filename="xml/coffeeTable.xml" translation="-0.45 0.01 0" turn="90"/>
-        <item filename="xml/financeDesk.xml" translation="0.35 0.01 2.12" turn="90"/>
-        <item filename="xml/officeChair.xml" translation="1.25 0.01 2.12" turn="-90"/>
         <item filename="xml/computerDesk.xml" translation="-1.6 0.01 -2.74" turn="0"/>
         <item filename="xml/officeChair.xml" translation="-1.6 0.01 -1.78" turn="180"/>
-        <item filename="xml/computerDesk.xml" translation="1.25 0.01 -2.74" turn="0"/>
+        <item filename="xml/financeDesk.xml" translation="1.25 0.01 -2.74" turn="0"/>
         <item filename="xml/officeChair.xml" translation="1.25 0.01 -1.78" turn="180"/>
         <item filename="xml/jobBoard.xml" translation="4.24 0.01 0.2" turn="-90"/>
         <item filename="xml/trophies.xml" translation="4 0.01 1.7" turn="-90"/>
@@ -154,7 +152,8 @@
         <item filename="xml/plant.xml" translation="-3.6 0.01 3.3" turn="0"/>
         <item filename="xml/poolTable.xml" translation="-6.2 3 -1.45" turn="0"/>
         <item filename="xml/cueStand.xml" translation="-3.5 3 -3.2" turn="-90"/>
-        <item filename="xml/wallTv.xml" translation="-6.05 3 -3.7" turn="0"/>
+        <item filename="xml/wallTv.xml" translation="-3.24 3 0" turn="-90"/>
+        <item filename="xml/wallPictures.xml" translation="-9.14 3 0.1" turn="90"/>
         <item filename="xml/sofaThree.xml" translation="-5.6 3 3.15" turn="180"/>
         <item filename="xml/coffeeTable.xml" translation="-3.95 3 3.08" turn="90"/>
         <item filename="xml/plant.xml" translation="-8.75 3 3.35" turn="0"/>

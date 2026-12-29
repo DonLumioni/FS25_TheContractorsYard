@@ -75,6 +75,10 @@ SWITCH = []
 for e in x.getElementsByTagName("item"):
     k = os.path.basename(e.getAttribute("filename"))[:-4]; s_ = open(f"{FURN}/xml/{k}.xml").read(); r = 2.4 if "<officeTv" in s_ else 1.7 if "<officeBrew" in s_ else 2.2 if "canSwitch" in s_ else 0
     if r: q = [float(v) for v in e.getAttribute("translation").split()]; SWITCH.append((k, q[0], q[2], r))
+for e in x.getElementsByTagName("item"):           # staff on a seat: The Contractor's "Talk to" reaches 2.5 m on the plan; pieces upstairs keep to their floor since 0.3.4.0
+    k = os.path.basename(e.getAttribute("filename"))[:-4]; q = [float(v) for v in e.getAttribute("translation").split()]; t = math.radians(float(e.getAttribute("turn")))
+    if q[1] < 1.5:
+        for a_, b_ in re.findall(r'<seat translation="(\S+) (\S+)"', open(f"{FURN}/xml/{k}.xml").read()): a_, b_ = float(a_), float(b_); SWITCH.append((k + " (staff)", q[0] + a_ * math.cos(t) + b_ * math.sin(t), q[2] - a_ * math.sin(t) + b_ * math.cos(t), 2.5))
 for n, (l, h) in zip(turn, SHUT):
     ax = 2 if h[0] - l[0] > h[2] - l[2] else 0; m = (l + h) / 2
     for d_ in (-1, -.8, -.6, -.4, .4, .6, .8, 1):

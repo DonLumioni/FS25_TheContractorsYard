@@ -136,22 +136,87 @@ function PlaceableYardFurnished.makeForShow(placeable)
     end
 end
 
+-- Is the local player on another floor than this piece of a house with two floors?
+function PlaceableYardFurnished.isOnOtherFloor(placeable)
+    local player = g_localPlayer
+    if placeable == nil or not placeable.yardKeepsToFloor or placeable.rootNode == nil or player == nil or player.rootNode == nil then
+        return false
+    end
+    local _, py = getWorldTranslation(player.rootNode)
+    local _, y = getWorldTranslation(placeable.rootNode)
+    return math.abs(py - y) > PlaceableYardFurnished.FLOOR
+end
+
+-- The Contractor's "Talk to" and "Choose who sits here" go by the distance on the plan too.
+-- Only when the nearest one is on another floor of our house, it is asked again without those.
+function PlaceableYardFurnished.keepStaffToFloor()
+    local tc = FS25_TheContractor
+    if tc == nil then
+        return
+    end
+    local isOther = PlaceableYardFurnished.isOnOtherFloor
+    local talk, idle = tc.TCYardTalkWorld, tc.TCIdleStaff
+    if talk ~= nil and talk.findNearest ~= nil and idle ~= nil and not talk.yardKeepsToFloor then
+        local findNearest = talk.findNearest
+        talk.yardKeepsToFloor = true
+        talk.findNearest = function(...)
+            local target, distance = findNearest(...)
+            local spot = target ~= nil and target.figure ~= nil and target.figure.spot or nil
+            if spot == nil or type(idle.figures) ~= "table" or not isOther(spot.placeable) then
+                return target, distance
+            end
+            local all, near = idle.figures, {}
+            for id, figure in pairs(all) do
+                if figure.spot == nil or not isOther(figure.spot.placeable) then
+                    near[id] = figure
+                end
+            end
+            idle.figures = near
+            local ok, other, otherDistance = pcall(findNearest, ...)
+            idle.figures = all
+            if ok then
+                return other, otherDistance
+            end
+            return nil, math.huge
+        end
+    end
+    local seats = tc.TCStandingSpotActivatable
+    if seats ~= nil and seats.getOwnSpotNear ~= nil and not seats.yardKeepsToFloor then
+        local getOwnSpotNear = seats.getOwnSpotNear
+        seats.yardKeepsToFloor = true
+        seats.getOwnSpotNear = function(...)
+            local spot = getOwnSpotNear(...)
+            local mission = g_currentMission
+            if spot == nil or not isOther(spot) or mission == nil or mission.placeableSystem == nil then
+                return spot
+            end
+            local system, near = mission.placeableSystem, {}
+            for _, placeable in ipairs(system.placeables) do
+                if not isOther(placeable) then
+                    table.insert(near, placeable)
+                end
+            end
+            mission.placeableSystem = setmetatable({ placeables = near }, { __index = system })
+            local ok, other = pcall(getOwnSpotNear, ...)
+            mission.placeableSystem = system
+            return ok and other or nil
+        end
+    end
+end
+
 -- The TV, the cooker and the fire measure how far the player is on the plan. In a house with
 -- two floors their prompts would come through the ceiling, and push away those of the doors.
 function PlaceableYardFurnished.keepToFloor(placeable)
+    placeable.yardKeepsToFloor = true
+    PlaceableYardFurnished.keepStaffToFloor()
     for _, name in ipairs({ "officeTv", "officeBrew", "officeFire" }) do
         local switch = placeable[name] ~= nil and placeable[name].switch or nil
         if switch ~= nil and switch.getPlayerDistance ~= nil and not switch.yardKeepsToFloor then
             local getPlayerDistance = switch.getPlayerDistance
             switch.yardKeepsToFloor = true
             switch.getPlayerDistance = function(self)
-                local player = g_localPlayer
-                if player ~= nil and player.rootNode ~= nil and placeable.rootNode ~= nil then
-                    local _, py = getWorldTranslation(player.rootNode)
-                    local _, y = getWorldTranslation(placeable.rootNode)
-                    if math.abs(py - y) > PlaceableYardFurnished.FLOOR then
-                        return math.huge
-                    end
+                if PlaceableYardFurnished.isOnOtherFloor(placeable) then
+                    return math.huge
                 end
                 return getPlayerDistance(self)
             end
