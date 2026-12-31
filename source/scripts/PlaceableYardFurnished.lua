@@ -44,12 +44,14 @@ function PlaceableYardFurnished.prerequisitesPresent(specializations)
 end
 
 function PlaceableYardFurnished.registerXMLPaths(schema, basePath)
-    local key = basePath .. ".yardFurniture.item(?)"
     schema:register(XMLValueType.INT, basePath .. ".yardFurniture#storeys", "Floors with furniture, 1 if it is not given")
-    schema:register(XMLValueType.STRING, key .. "#filename", "XML file of the piece, in the Furniture mod")
-    schema:register(XMLValueType.STRING, key .. "#translation", "x y z in metres, from the middle of the office")
-    schema:register(XMLValueType.FLOAT, key .. "#turn", "Turn in degrees")
-    schema:register(XMLValueType.BOOL, key .. "#forShow", "A wardrobe that is only for show: no prompt and no marker")
+    -- "earlier" is how the building was furnished before, for saves that have no list of their own
+    for _, key in ipairs({ basePath .. ".yardFurniture.item(?)", basePath .. ".yardFurniture.earlier.item(?)" }) do
+        schema:register(XMLValueType.STRING, key .. "#filename", "XML file of the piece, in the Furniture mod")
+        schema:register(XMLValueType.STRING, key .. "#translation", "x y z in metres, from the middle of the office")
+        schema:register(XMLValueType.FLOAT, key .. "#turn", "Turn in degrees")
+        schema:register(XMLValueType.BOOL, key .. "#forShow", "A wardrobe that is only for show: no prompt and no marker")
+    end
 end
 
 function PlaceableYardFurnished.registerSavegameXMLPaths(schema, basePath)
@@ -108,7 +110,8 @@ function PlaceableYardFurnished:saveToXMLFile(xmlFile, key, usedModNames)
     end
 end
 
--- A savegame from before this list was kept has none, then the list in the building's XML counts.
+-- A savegame from before this list was kept has none. Then the building's earlier furniture counts,
+-- or the list in its XML when it always came the same way.
 function PlaceableYardFurnished:loadFromXMLFile(xmlFile, key)
     local places = {}
     while true do
@@ -123,6 +126,9 @@ function PlaceableYardFurnished:loadFromXMLFile(xmlFile, key)
             degrees = xmlFile:getFloat(itemKey .. "#turn") or 0,
             forShow = xmlFile:getBool(itemKey .. "#forShow") or nil
         })
+    end
+    if #places == 0 then
+        places = self.yardEarlierPlaces or places
     end
     if #places == 0 then
         return
@@ -140,15 +146,20 @@ function PlaceableYardFurnished:onLoad(savegame)
     if directory == nil or choice ~= PlaceableYardFurnished.FURNISHED then
         return
     end
-    local places = {}
-    self.xmlFile:iterate("placeable.yardFurniture.item", function(_, key)
-        table.insert(places, {
-            name = self.xmlFile:getValue(key .. "#filename"),
-            translation = self.xmlFile:getValue(key .. "#translation"),
-            degrees = self.xmlFile:getValue(key .. "#turn") or 0,
-            forShow = self.xmlFile:getValue(key .. "#forShow")
-        })
-    end)
+    local function getPlaces(path)
+        local places = {}
+        self.xmlFile:iterate(path, function(_, key)
+            table.insert(places, {
+                name = self.xmlFile:getValue(key .. "#filename"),
+                translation = self.xmlFile:getValue(key .. "#translation"),
+                degrees = self.xmlFile:getValue(key .. "#turn") or 0,
+                forShow = self.xmlFile:getValue(key .. "#forShow")
+            })
+        end)
+        return places
+    end
+    local places = getPlaces("placeable.yardFurniture.item")
+    self.yardEarlierPlaces = getPlaces("placeable.yardFurniture.earlier.item")
     self.yardStoreys = self.xmlFile:getValue("placeable.yardFurniture#storeys") or 1
     self.yardFurniture = PlaceableYardFurnished.getPieces(places, directory)
 end

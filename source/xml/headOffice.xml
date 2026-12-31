@@ -235,6 +235,74 @@
         <item filename="xml/toiletPan.xml" translation="-1.5 0.01 -5.35" turn="0"/>
         <item filename="xml/washbasin.xml" translation="-0.34 0.01 -3.9" turn="-90"/>
         <item filename="xml/plant.xml" translation="-2.55 0.01 -5.3" turn="0"/>
+        <!-- how it came until 0.3.14: saves from before 0.3.6 do not say, and selling needs it -->
+        <earlier>
+            <item filename="xml/trophies.xml" translation="-3.2 0.01 0.32" turn="0"/>
+            <item filename="xml/sofaThree.xml" translation="-5.42 0.01 3.55" turn="90"/>
+            <item filename="xml/coffeeTable.xml" translation="-4.1 0.01 3.55" turn="90"/>
+            <item filename="xml/financeDesk.xml" translation="-1.5 0.01 3.6" turn="90"/>
+            <item filename="xml/officeChair.xml" translation="-0.62 0.01 3.6" turn="-90"/>
+            <item filename="xml/plant.xml" translation="-5.5 0.01 5.3" turn="0"/>
+            <item filename="xml/plant.xml" translation="-0.45 0.01 5.3" turn="0"/>
+            <item filename="xml/sofaThree.xml" translation="3 0.01 4.95" turn="180"/>
+            <item filename="xml/coffeeTable.xml" translation="3 0.01 3.55" turn="0"/>
+            <item filename="xml/sofaTwo.xml" translation="3 0.01 2.2" turn="0"/>
+            <item filename="xml/computerDesk.xml" translation="3.2 0.01 -2.93" turn="0"/>
+            <item filename="xml/officeChair.xml" translation="3.2 0.01 -1.98" turn="180"/>
+            <item filename="xml/financeDesk.xml" translation="3.2 0.01 -3.84" turn="180"/>
+            <item filename="xml/officeChair.xml" translation="3.2 0.01 -4.82" turn="0"/>
+            <item filename="xml/jobBoard.xml" translation="0.06 0.01 -3.6" turn="90"/>
+            <item filename="xml/keyCabinet.xml" translation="0.06 0.01 -2.25" turn="90"/>
+            <item filename="xml/printer.xml" translation="5.6 0.01 -5.2" turn="-90"/>
+            <item filename="xml/waterCooler.xml" translation="5.7 0.01 -4.3" turn="-90"/>
+            <item filename="xml/plant.xml" translation="5.55 0.01 5.3" turn="0"/>
+            <item filename="xml/plant.xml" translation="0.45 0.01 5.3" turn="0"/>
+            <item filename="xml/tableBoardroomSet.xml" translation="9.1 0.01 3" turn="0"/>
+            <item filename="xml/meetingChair.xml" translation="7.9 0.01 1.77" turn="0"/>
+            <item filename="xml/meetingChair.xml" translation="9.1 0.01 1.77" turn="0"/>
+            <item filename="xml/meetingChair.xml" translation="10.3 0.01 1.77" turn="0"/>
+            <item filename="xml/meetingChair.xml" translation="7.9 0.01 4.23" turn="180"/>
+            <item filename="xml/meetingChair.xml" translation="9.1 0.01 4.23" turn="180"/>
+            <item filename="xml/meetingChair.xml" translation="10.3 0.01 4.23" turn="180"/>
+            <item filename="xml/wallTv.xml" translation="9.1 0.01 0.06" turn="0"/>
+            <item filename="xml/coffeeStation.xml" translation="11.1 0.01 0.4" turn="0"/>
+            <item filename="xml/plant.xml" translation="11.3 0.01 5.3" turn="0"/>
+            <item filename="xml/computerDesk.xml" translation="9.7 0.01 -3.3" turn="90"/>
+            <item filename="xml/officeChair.xml" translation="10.65 0.01 -3.3" turn="-90"/>
+            <item filename="xml/meetingChair.xml" translation="8.6 0.01 -2.8" turn="90"/>
+            <item filename="xml/meetingChair.xml" translation="8.6 0.01 -3.8" turn="90"/>
+            <item filename="xml/sofaTwo.xml" translation="9.2 0.01 -0.58" turn="180"/>
+            <item filename="xml/bookcase.xml" translation="11 0.01 -0.32" turn="180"/>
+            <item filename="xml/plant.xml" translation="6.5 0.01 -5.3" turn="0"/>
+            <item filename="xml/fridgeCream.xml" translation="-11.3 0.01 0.4" turn="0"/>
+            <item filename="xml/kitchenDrawers.xml" translation="-10.45 0.01 0.4" turn="0"/>
+            <item filename="xml/butlerSink.xml" translation="-9.52 0.01 0.4" turn="0"/>
+            <item filename="xml/rangeCooker.xml" translation="-8.5 0.01 0.4" turn="0"/>
+            <item filename="xml/diningTable.xml" translation="-10.2 0.01 3.4" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-10.52 0.01 2.9" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-9.88 0.01 2.9" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-10.52 0.01 3.9" turn="180"/>
+            <item filename="xml/diningChair.xml" translation="-9.88 0.01 3.9" turn="180"/>
+            <item filename="xml/diningTable.xml" translation="-8 0.01 3.4" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-8.32 0.01 2.9" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-7.68 0.01 2.9" turn="0"/>
+            <item filename="xml/diningChair.xml" translation="-8.32 0.01 3.9" turn="180"/>
+            <item filename="xml/diningChair.xml" translation="-7.68 0.01 3.9" turn="180"/>
+            <item filename="xml/noticeboard.xml" translation="-6.06 0.01 3.4" turn="-90"/>
+            <item filename="xml/lockers.xml" translation="-10.8 0.01 -5.42" turn="0" forShow="true"/>
+            <item filename="xml/lockers.xml" translation="-9.35 0.01 -5.42" turn="0"/>
+            <item filename="xml/lockers.xml" translation="-7.9 0.01 -5.42" turn="0" forShow="true"/>
+            <item filename="xml/butlerSink.xml" translation="-10.9 0.01 -0.42" turn="180"/>
+            <item filename="xml/coatStand.xml" translation="-9.6 0.01 -0.42" turn="180" forShow="true"/>
+            <item filename="xml/coatStand.xml" translation="-8.8 0.01 -0.42" turn="180" forShow="true"/>
+            <item filename="xml/firstAid.xml" translation="-6.06 0.01 -3" turn="-90"/>
+            <item filename="xml/toiletPan.xml" translation="-4.5 0.01 -5.35" turn="0"/>
+            <item filename="xml/washbasin.xml" translation="-3.34 0.01 -3.9" turn="-90"/>
+            <item filename="xml/plant.xml" translation="-5.55 0.01 -5.3" turn="0"/>
+            <item filename="xml/toiletPan.xml" translation="-1.5 0.01 -5.35" turn="0"/>
+            <item filename="xml/washbasin.xml" translation="-0.34 0.01 -3.9" turn="-90"/>
+            <item filename="xml/plant.xml" translation="-2.55 0.01 -5.3" turn="0"/>
+        </earlier>
     </yardFurniture>
     <i3dMappings>
         <i3dMapping id="itemRoot" node="0>"/>
