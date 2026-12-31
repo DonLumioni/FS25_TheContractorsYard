@@ -4,7 +4,7 @@ This is a reconciliation of the latest known development packages and repository
 
 ## Yard
 
-Previous test package **0.3.11.0** (30 December 2026); archive checked, 20 store entries (18 retained, wash bay and MWC-250 added). v0.3.10.0 was the earlier integrated development build. v0.3.11.0 adds improved geometry/textures, eight spray phases and pump/water audio. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
+Latest owner-review test package **0.3.13.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
 
 ## Furniture
 
@@ -25,9 +25,27 @@ Latest saved test package **0.6.0.0** (17 December 2026; modDesc and CRC verifie
 ## Additional workstreams
 
 - Equipment: AM60 test package 0.0.7.0 and separate Bell preview 0.0.5.2 (both verified manifests). Both share the same mod identifier; do not install together or assume the AM60 includes the later Bell improvements. Integrate changes on a review branch after obtaining authoritative source; keep third-party rights review open.
-- Control Centre: prototype 0.1.1.0 (playable and development source packages verified); overlay only, single-player acceptance pending. No separate repository was located; no publication before acceptance.
+- Control Centre: latest owner-review build **0.1.2.0** (local source commit `9acf15a`); compact black overlay, single-player only. In-game acceptance remains pending; no dedicated repository located. No public publication before acceptance.
 - Heavy machinery test packages: 8530 HC500 0.1.0.0, 8RX HC600 0.1.0.0, 8530 HH500 0.6.0.0, 8RX HH600 0.1.0.0. Rights and any newer changes require confirmation before source publication.
 - Mod Switcher: 1.1 test utility; no dedicated repository located.
+
+## Current handover position — 31 December 2026, 11:45 UK
+
+The following is the authoritative handover snapshot. It distinguishes the newest package available for owner testing from the source currently represented by GitHub `main`; these are not necessarily the same thing.
+
+| Workstream | Latest known package | GitHub/source position | Handover state |
+|---|---:|---|---|
+| Yard / wash bay | **0.3.13.0** | `main` modDesc 0.3.6.0; PR #1 is historical 0.3.7.0; visual patch generators on review branches | Owner visual test pending; full source reconciliation open |
+| Furniture | **0.1.26.0** | `main` 0.1.22.0 | Lucy's authoritative 0.1.26.0 source/package still required; migration and hidden assets must be preserved |
+| Wardrobe | **0.1.4.3** | Repository documentation; no newer package found | Current release; no change required |
+| Fleet | **0.0.3.0** | `FS25_TheContractorsFleet` `main` | Source exists; in-game spray-booth qualification pending Yard workshop |
+| Workshop Shortcut | **0.6.0.0** | Private repo `FS25_WorkshopShortcut` `main` 0.2.0.0 | Source/package reconcile required; test normal and dev mod-folder modes |
+| Equipment (Bell + AM60) | AM60 **0.0.7.0**; Bell preview **0.0.5.2** | No dedicated Equipment repository located | Keep variants separate until authoritative source is integrated; rights review open |
+| Heavy machinery | 8530 HC500 **0.1.0.0**; 8RX HC600 **0.1.0.0**; 8530 HH500 **0.6.0.0**; 8RX HH600 **0.1.0.0** | No dedicated repository located | Owner-requested fixed matte-black HH finish still needs package verification; in-game/rights checks open |
+| Control Centre | **0.1.2.0** | Local source commit `9acf15a`; no dedicated repo | Owner in-game acceptance pending; single-player overlay only |
+| Mod Switcher | **1.1** | No dedicated repository located | Test utility; verify standard and dev paths before handover |
+
+**Collection repositories verified on GitHub:** `FS25_TheContractorsYard`, `FS25_TheContractorsFurniture`, `FS25_TheContractorsWardrobe`, `FS25_TheContractorsFleet`, and private `FS25_WorkshopShortcut`. The Yard, Furniture, Wardrobe, Fleet and Workshop READMEs/default branches are not all at the latest test-package level. No test package is to be described as source-synced, accepted or released until its exact source, commit, package hash and game-test evidence are linked.
 
 ## Governance
 
