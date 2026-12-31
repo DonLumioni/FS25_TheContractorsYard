@@ -1,0 +1,3 @@
+source/modDesc.xml -text
+source/scripts/** -text
+source/xml/** -text

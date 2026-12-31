@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DonLumioni</author>
-    <version>0.3.6.0</version>
+    <version>0.3.9.5</version>
     <title><en>The Contractors Yard</en></title>
-    <description><en>Buildings for a contractor's yard: a modern head office, a stone farmhouse office and a chill-out building. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name.</en></description>
+    <description><en>Buildings for a contractor's yard: two offices, two engineers' workshops, two supplies warehouses, two buildings with both under one roof, and a chill-out building. New machines can be delivered straight to a workshop, and shelves take in the supplies of Advanced Damage System. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name.</en></description>
     <iconFilename>icon.dds</iconFilename>
     <multiplayer supported="true"/>
     <storeItems>
         <storeItem xmlFilename="xml/headOffice.xml"/>
         <storeItem xmlFilename="xml/stoneFarmhouse.xml"/>
+        <storeItem xmlFilename="xml/workshopModern.xml"/>
+        <storeItem xmlFilename="xml/workshopStone.xml"/>
+        <storeItem xmlFilename="xml/warehouseModern.xml"/>
+        <storeItem xmlFilename="xml/warehouseStone.xml"/>
+        <storeItem xmlFilename="xml/comboModern.xml"/>
+        <storeItem xmlFilename="xml/comboStone.xml"/>
         <storeItem xmlFilename="xml/officeBuilding.xml"/>
         <storeItem xmlFilename="xml/officeMedium.xml"/>
         <storeItem xmlFilename="xml/officeSmall.xml"/>
@@ -30,12 +36,45 @@
         <specialization name="yardFurnished" className="PlaceableYardFurnished" filename="scripts/PlaceableYardFurnished.lua"/>
         <specialization name="yardMap" className="PlaceableYardMap" filename="scripts/PlaceableYardMap.lua"/>
         <specialization name="yardPrompts" className="PlaceableYardPrompts" filename="scripts/PlaceableYardPrompts.lua"/>
+        <specialization name="yardWorkshop" className="PlaceableYardWorkshop" filename="scripts/PlaceableYardWorkshop.lua"/>
+        <specialization name="yardDelivery" className="PlaceableYardDelivery" filename="scripts/PlaceableYardDelivery.lua"/>
+        <specialization name="yardStandingSpot" className="PlaceableYardStandingSpot" filename="scripts/PlaceableYardStandingSpot.lua"/>
+        <specialization name="yardUpgrades" className="PlaceableYardUpgrades" filename="scripts/PlaceableYardUpgrades.lua"/>
+        <specialization name="yardLift" className="PlaceableYardLift" filename="scripts/PlaceableYardLift.lua"/>
+        <specialization name="yardCrane" className="PlaceableYardCrane" filename="scripts/PlaceableYardCrane.lua"/>
     </placeableSpecializations>
     <placeableTypes>
         <type name="officeBuilding" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardMap"/></type>
         <type name="yardFurnished" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/></type>
+        <type name="yardWorkshop" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="workshop"/><specialization name="yardWorkshop"/><specialization name="yardLift"/><specialization name="yardCrane"/><specialization name="yardDelivery"/></type>
+        <type name="yardSupplies" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="silo"/><specialization name="objectStorage"/><specialization name="yardStandingSpot"/><specialization name="yardDelivery"/></type>
+        <type name="yardWorkshopSupplies" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="workshop"/><specialization name="yardWorkshop"/><specialization name="yardLift"/><specialization name="yardCrane"/><specialization name="silo"/><specialization name="objectStorage"/><specialization name="yardStandingSpot"/><specialization name="yardDelivery"/></type>
     </placeableTypes>
     <dependencies>
         <dependency>FS25_TheContractorsFurniture</dependency>
     </dependencies>
+    <actions>
+        <action name="YARD_CRANE_SIDE" category="ONFOOT" axisType="FULL"/>
+        <action name="YARD_CRANE_FORWARD" category="ONFOOT" axisType="FULL"/>
+        <action name="YARD_CRANE_HOIST" category="ONFOOT" axisType="FULL"/>
+        <action name="YARD_CRANE_HOOK" category="ONFOOT" axisType="HALF"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="YARD_CRANE_SIDE"><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_6" axisComponent="+"/><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_4" axisComponent="-"/></actionBinding>
+        <actionBinding action="YARD_CRANE_FORWARD"><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_8" axisComponent="+"/><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_2" axisComponent="-"/></actionBinding>
+        <actionBinding action="YARD_CRANE_HOIST"><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_9" axisComponent="+"/><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_3" axisComponent="-"/></actionBinding>
+        <actionBinding action="YARD_CRANE_HOOK"><binding device="KB_MOUSE_DEFAULT" input="KEY_KP_5"/></actionBinding>
+    </inputBinding>
+    <l10n>
+        <text name="input_YARD_CRANE_SIDE"><en>Workshop crane: left / right</en></text>
+        <text name="input_YARD_CRANE_SIDE_1"><en>Workshop crane: right</en></text>
+        <text name="input_YARD_CRANE_SIDE_2"><en>Workshop crane: left</en></text>
+        <text name="input_YARD_CRANE_FORWARD"><en>Workshop crane: away / towards you</en></text>
+        <text name="input_YARD_CRANE_FORWARD_1"><en>Workshop crane: away from you</en></text>
+        <text name="input_YARD_CRANE_FORWARD_2"><en>Workshop crane: towards you</en></text>
+        <text name="input_YARD_CRANE_HOIST"><en>Workshop crane: hook up / down</en></text>
+        <text name="input_YARD_CRANE_HOIST_1"><en>Workshop crane: hook up</en></text>
+        <text name="input_YARD_CRANE_HOIST_2"><en>Workshop crane: hook down</en></text>
+        <text name="input_YARD_CRANE_HOOK"><en>Workshop crane: hook up or unhook</en></text>
+    </l10n>
 </modDesc>

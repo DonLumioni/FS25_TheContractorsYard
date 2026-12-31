@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<placeable type="yardSupplies">
+    <storeData>
+        <name>Old supplies barn</name>
+        <functions><function>A supplies store in an old stone barn, 20 x 10 m, with a storekeeper's counter and an oil store at the side. Oak racking for pallets and big bags of seed, fertiliser, lime and spray, a shelf for the supplies of Advanced Damage System, and old bins, a lime bay and tanks behind it to fill your machines from.</function></functions>
+        <image>images/warehouseStone.dds</image>
+        <price>139000</price>
+        <dailyUpkeep>28</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>misc</category>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
+    </storeData>
+    <yardFurnitureConfigurations title="Furniture">
+        <yardFurnitureConfiguration name="Furnished" price="3500" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
+    </yardFurnitureConfigurations>
+    <base>
+        <filename>i3d/warehouseStone.i3d</filename>
+        <canBeDeleted>true</canBeDeleted>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas><testArea startNode="testHouseStart" endNode="testHouseEnd"/><testArea startNode="testRearStart" endNode="testRearEnd"/><testArea startNode="testSideStart" endNode="testSideEnd"/></testAreas>
+    </placement>
+    <clearAreas><clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight"/></clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="5" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas><levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete"/></levelAreas>
+    </leveling>
+    <indoorAreas><indoorArea startNode="indoorStart" widthNode="indoorWidth" heightNode="indoorHeight"/></indoorAreas>
+    <tipOcclusionUpdateAreas><tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd"/></tipOcclusionUpdateAreas>
+    <ai><updateAreas><updateArea startNode="updateStart" endNode="updateEnd"/></updateAreas></ai>
+    <lights>
+        <group triggerNode="lights1"/>
+        <group triggerNode="lights2"/>
+        <group activateTime="18:00" deactivateTime="07:00"/>
+        <realLights>
+            <low>
+                <light node="lowLight1" groupIndex="1"/>
+                <light node="lowLight2" groupIndex="1"/>
+                <light node="lowLight3" groupIndex="2"/>
+                <light node="lowLight4" groupIndex="3"/>
+                <light node="lowLight5" groupIndex="3"/>
+                <light node="glowLow1" groupIndex="1"/>
+                <light node="glowLow2" groupIndex="2"/>
+                <light node="glowLow3" groupIndex="3"/>
+            </low>
+            <high>
+                <light node="light1" groupIndex="1"/>
+                <light node="light2" groupIndex="1"/>
+                <light node="light3" groupIndex="2"/>
+                <light node="light4" groupIndex="3"/>
+                <light node="light5" groupIndex="3"/>
+                <light node="glow1" groupIndex="1"/>
+                <light node="glow2" groupIndex="2"/>
+                <light node="glow3" groupIndex="3"/>
+            </high>
+        </realLights>
+    </lights>
+    <animatedObjects>
+        <animatedObject saveId="barnFront1">
+            <animation duration="2"><part node="barnFront1Left"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 -96 0"/></part><part node="barnFront1Right"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 96 0"/></part></animation>
+            <controls triggerNode="barnFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="barnBack1">
+            <animation duration="2"><part node="barnBack1Left"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 96 0"/></part><part node="barnBack1Right"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 -96 0"/></part></animation>
+            <controls triggerNode="barnBack1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="barnFront2">
+            <animation duration="2"><part node="barnFront2Left"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 -96 0"/></part><part node="barnFront2Right"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="2" rotation="0 96 0"/></part></animation>
+            <controls triggerNode="barnFront2Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+    </animatedObjects>
+    <yardPrompts lights="the stores|the counter and the parts"/>
+    <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="12" kind="pallets"/>
+    <silo>
+        <unloadingStation storageRadius="2" hideFromPricesMenu="true">
+            <unloadTrigger exactFillRootNode="tipGrid"/>
+            <unloadTrigger class="PalletUnloadTrigger" triggerNode="palletArea" autoUnload="false"/>
+        </unloadingStation>
+        <loadingStation storageRadius="2" stationName="Old supplies barn">
+            <loadTrigger node="spout1" triggerNode="load1Area" dischargeNode="spout1" fillTypes="SEEDS FERTILIZER LIME" fillLitersPerSecond="300"/>
+            <loadTrigger node="spout2" triggerNode="load2Area" dischargeNode="spout2" fillTypes="LIQUIDFERTILIZER HERBICIDE" fillLitersPerSecond="150"/>
+        </loadingStation>
+        <storages>
+            <storage node="binSEEDS" fillTypes="SEEDS" capacity="15000"/>
+            <storage node="binFERTILIZER" fillTypes="FERTILIZER" capacity="20000"/>
+            <storage node="binLIME" fillTypes="LIME" capacity="25000"/>
+            <storage node="binLIQUIDFERTILIZER" fillTypes="LIQUIDFERTILIZER" capacity="9000"/>
+            <storage node="binHERBICIDE" fillTypes="HERBICIDE" capacity="9000"/>
+        </storages>
+    </silo>
+    <objectStorage fillTypes="SEEDS FERTILIZER LIME LIQUIDFERTILIZER HERBICIDE SILAGE_ADDITIVE MINERAL_FEED" supportsBales="false" capacity="36">
+        <playerTrigger node="storagePlayer"/>
+        <objectTrigger node="storageArea"/>
+        <spawnAreas><spawnArea startNode="takeStart" endNode="takeEnd" maxHeight="1.8"/></spawnAreas>
+        <storageAreas>
+            <storageArea startNode="board1Start" endNode="board1End" maxHeight="1.65"/>
+            <storageArea startNode="board2Start" endNode="board2End" maxHeight="1.5"/>
+            <storageArea startNode="board3Start" endNode="board3End" maxHeight="1.65"/>
+            <storageArea startNode="board4Start" endNode="board4End" maxHeight="1.5"/>
+            <storageArea startNode="board5Start" endNode="board5End" maxHeight="1.65"/>
+            <storageArea startNode="board6Start" endNode="board6End" maxHeight="1.5"/>
+            <storageArea startNode="board7Start" endNode="board7End" maxHeight="1.65"/>
+            <storageArea startNode="board8Start" endNode="board8End" maxHeight="1.5"/>
+        </storageAreas>
+    </objectStorage>
+    <yardStandingSpot node="standHere"/>
+    <yardUpgrades>
+        <upgrade id="partsStorage" node="upPartsStorage" collision="upPartsStorageCollision" coming="upPartsStorageComing" space="upPartsStorageSpace"/>
+    </yardUpgrades>
+    <yardFurniture>
+        <item filename="xml/adsShelfOak.xml" translation="5.75 0.031 -4.02" turn="0"/>
+        <item filename="xml/adsShelfOak.xml" translation="9.02 0.031 -1.9" turn="-90"/>
+        <item filename="xml/adsShelfOak.xml" translation="13 0.031 -4.27" turn="0"/>
+        <item filename="xml/computerDesk.xml" translation="7 0.031 3.9" turn="180"/>
+        <item filename="xml/officeChair.xml" translation="7 0.031 3" turn="0"/>
+        <item filename="xml/keyCabinet.xml" translation="9.42 0.031 2.2" turn="-90"/>
+        <item filename="xml/extinguisher.xml" translation="2.75 1.031 4.4" turn="180"/>
+    </yardFurniture>
+    <i3dMappings>
+        <i3dMapping id="itemRoot" node="0>"/>
+        <i3dMapping id="barnFront1Left" node="0>4"/>
+        <i3dMapping id="barnFront1Right" node="0>5"/>
+        <i3dMapping id="barnBack1Left" node="0>6"/>
+        <i3dMapping id="barnBack1Right" node="0>7"/>
+        <i3dMapping id="barnFront2Left" node="0>8"/>
+        <i3dMapping id="barnFront2Right" node="0>9"/>
+        <i3dMapping id="upPartsStorage" node="0>10"/>
+        <i3dMapping id="upPartsStorageCollision" node="0>11"/>
+        <i3dMapping id="upPartsStorageComing" node="0>12"/>
+        <i3dMapping id="upPartsStorageSpace" node="0>13"/>
+        <i3dMapping id="barnFront1Trigger" node="0>14"/>
+        <i3dMapping id="barnBack1Trigger" node="0>15"/>
+        <i3dMapping id="barnFront2Trigger" node="0>16"/>
+        <i3dMapping id="lights1" node="0>17"/>
+        <i3dMapping id="lights2" node="0>18"/>
+        <i3dMapping id="storagePlayer" node="0>19"/>
+        <i3dMapping id="deliveryPlayer" node="0>20"/>
+        <i3dMapping id="storageArea" node="0>21"/>
+        <i3dMapping id="palletArea" node="0>22"/>
+        <i3dMapping id="load1Area" node="0>23"/>
+        <i3dMapping id="load2Area" node="0>24"/>
+        <i3dMapping id="levelStart" node="0>25"/>
+        <i3dMapping id="clearStart" node="0>26"/>
+        <i3dMapping id="indoorStart" node="0>27"/>
+        <i3dMapping id="testHouseStart" node="0>28"/>
+        <i3dMapping id="updateStart" node="0>29"/>
+        <i3dMapping id="testRearStart" node="0>30"/>
+        <i3dMapping id="testSideStart" node="0>31"/>
+        <i3dMapping id="deliveryPlace" node="0>32"/>
+        <i3dMapping id="board1Start" node="0>33"/>
+        <i3dMapping id="board2Start" node="0>34"/>
+        <i3dMapping id="board3Start" node="0>35"/>
+        <i3dMapping id="board4Start" node="0>36"/>
+        <i3dMapping id="board5Start" node="0>37"/>
+        <i3dMapping id="board6Start" node="0>38"/>
+        <i3dMapping id="board7Start" node="0>39"/>
+        <i3dMapping id="board8Start" node="0>40"/>
+        <i3dMapping id="takeStart" node="0>41"/>
+        <i3dMapping id="tipGrid" node="0>42"/>
+        <i3dMapping id="spout1" node="0>43"/>
+        <i3dMapping id="spout2" node="0>44"/>
+        <i3dMapping id="standHere" node="0>46"/>
+        <i3dMapping id="levelWidth" node="0>25|0"/>
+        <i3dMapping id="levelHeight" node="0>25|1"/>
+        <i3dMapping id="clearWidth" node="0>26|0"/>
+        <i3dMapping id="clearHeight" node="0>26|1"/>
+        <i3dMapping id="indoorWidth" node="0>27|0"/>
+        <i3dMapping id="indoorHeight" node="0>27|1"/>
+        <i3dMapping id="testHouseEnd" node="0>28|0"/>
+        <i3dMapping id="updateEnd" node="0>29|0"/>
+        <i3dMapping id="testRearEnd" node="0>30|0"/>
+        <i3dMapping id="testSideEnd" node="0>31|0"/>
+        <i3dMapping id="light1" node="0>47|0"/>
+        <i3dMapping id="light2" node="0>47|1"/>
+        <i3dMapping id="light3" node="0>47|2"/>
+        <i3dMapping id="light4" node="0>47|3"/>
+        <i3dMapping id="light5" node="0>47|4"/>
+        <i3dMapping id="lowLight1" node="0>47|5"/>
+        <i3dMapping id="lowLight2" node="0>47|6"/>
+        <i3dMapping id="lowLight3" node="0>47|7"/>
+        <i3dMapping id="lowLight4" node="0>47|8"/>
+        <i3dMapping id="lowLight5" node="0>47|9"/>
+        <i3dMapping id="glow1" node="0>48|0"/>
+        <i3dMapping id="glow2" node="0>48|1"/>
+        <i3dMapping id="glow3" node="0>48|2"/>
+        <i3dMapping id="glowLow1" node="0>48|3"/>
+        <i3dMapping id="glowLow2" node="0>48|4"/>
+        <i3dMapping id="glowLow3" node="0>48|5"/>
+        <i3dMapping id="board1End" node="0>33|0"/>
+        <i3dMapping id="board2End" node="0>34|0"/>
+        <i3dMapping id="board3End" node="0>35|0"/>
+        <i3dMapping id="board4End" node="0>36|0"/>
+        <i3dMapping id="board5End" node="0>37|0"/>
+        <i3dMapping id="board6End" node="0>38|0"/>
+        <i3dMapping id="board7End" node="0>39|0"/>
+        <i3dMapping id="board8End" node="0>40|0"/>
+        <i3dMapping id="takeEnd" node="0>41|0"/>
+        <i3dMapping id="binSEEDS" node="0>45|0"/>
+        <i3dMapping id="binFERTILIZER" node="0>45|1"/>
+        <i3dMapping id="binLIME" node="0>45|2"/>
+        <i3dMapping id="binLIQUIDFERTILIZER" node="0>45|3"/>
+        <i3dMapping id="binHERBICIDE" node="0>45|4"/>
+    </i3dMappings>
+</placeable>

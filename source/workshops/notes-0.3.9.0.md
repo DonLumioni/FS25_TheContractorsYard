@@ -1,0 +1,3 @@
+# Test version: Yard 0.3.9.0 and Furniture 0.1.24.0
+First try of two of the six buildings for Yard 0.4.0.0: workshopModern (3 bays + office) and workshopStone (2 bays + forge). Furniture 0.1.24.0 is 0.1.23.0 plus adsShelf and adsShelfOak.
+Build (sources/): copy the unpacked Yard 0.3.6.0 to `yard` and Furniture 0.1.23.0 to `furn`; `yard40.py yard` (scripts, types), `shelf40.py furn`, `furn40.py`, `build40.py <name> yard furn` (plans in plans40.py, drawing kit through draw40.py), convert with the GIANTS converter, `test40.py <name> yard furn`, `test_lua40.py`. YVER sets the version. The scripts use fixed folders under /tmp (yd = drawing kit, fh = text models, y40 = these).

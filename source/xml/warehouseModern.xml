@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<placeable type="yardSupplies">
+    <storeData>
+        <name>Modern supplies warehouse</name>
+        <functions><function>A supplies warehouse, 24 x 18 m, with a storekeeper's desk. Racking for pallets and big bags of seed, fertiliser, lime and spray, shelves for the supplies of Advanced Damage System, and bins and tanks behind it to fill your machines from.</function></functions>
+        <image>images/warehouseModern.dds</image>
+        <price>185000</price>
+        <dailyUpkeep>36</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>misc</category>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
+    </storeData>
+    <yardFurnitureConfigurations title="Furniture">
+        <yardFurnitureConfiguration name="Furnished" price="4000" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
+    </yardFurnitureConfigurations>
+    <yardCladdingConfigurations title="Cladding">
+        <yardCladdingConfiguration name="Green" color="0.0152 0.0446 0.0254" saveId="yardCladding1" isDefault="true"/>
+        <yardCladdingConfiguration name="Anthracite" color="0.0303 0.0370 0.0430" saveId="yardCladding2"/>
+        <yardCladdingConfiguration name="Galvanised grey" color="0.3993 0.4259 0.4423" saveId="yardCladding3"/>
+    </yardCladdingConfigurations>
+    <yardBaseConfigurations title="Base of the walls">
+        <yardBaseConfiguration name="Red brick" color="0.3112 0.0658 0.0303" saveId="yardBase1" isDefault="true"/>
+        <yardBaseConfiguration name="Buff brick" color="0.5605 0.3787 0.1768" saveId="yardBase2"/>
+        <yardBaseConfiguration name="Natural stone" color="0.3787 0.3297 0.2428" saveId="yardBase3"/>
+    </yardBaseConfigurations>
+    <yardColour>
+        <face node="green" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="doorFront1_green" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="brick" kind="yardBase" hasNormal="true" pictures="yardWalls_1 yardWalls_2 yardWalls_7"/>
+    </yardColour>
+    <base>
+        <filename>i3d/warehouseModern.i3d</filename>
+        <canBeDeleted>true</canBeDeleted>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas><testArea startNode="testHouseStart" endNode="testHouseEnd"/><testArea startNode="testRearStart" endNode="testRearEnd"/></testAreas>
+    </placement>
+    <clearAreas><clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight"/></clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="5" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas><levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete"/></levelAreas>
+    </leveling>
+    <indoorAreas><indoorArea startNode="indoorStart" widthNode="indoorWidth" heightNode="indoorHeight"/></indoorAreas>
+    <tipOcclusionUpdateAreas><tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd"/></tipOcclusionUpdateAreas>
+    <ai><updateAreas><updateArea startNode="updateStart" endNode="updateEnd"/></updateAreas></ai>
+    <lights>
+        <group triggerNode="lights1"/>
+        <group triggerNode="lights2"/>
+        <group activateTime="18:00" deactivateTime="07:00"/>
+        <realLights>
+            <low>
+                <light node="lowLight1" groupIndex="1"/>
+                <light node="lowLight2" groupIndex="1"/>
+                <light node="lowLight3" groupIndex="2"/>
+                <light node="lowLight4" groupIndex="2"/>
+                <light node="lowLight5" groupIndex="3"/>
+                <light node="lowLight6" groupIndex="3"/>
+                <light node="glowLow1" groupIndex="1"/>
+                <light node="glowLow2" groupIndex="2"/>
+                <light node="glowLow3" groupIndex="3"/>
+            </low>
+            <high>
+                <light node="light1" groupIndex="1"/>
+                <light node="light2" groupIndex="1"/>
+                <light node="light3" groupIndex="1"/>
+                <light node="light4" groupIndex="1"/>
+                <light node="light5" groupIndex="2"/>
+                <light node="light6" groupIndex="2"/>
+                <light node="light7" groupIndex="2"/>
+                <light node="light8" groupIndex="3"/>
+                <light node="light9" groupIndex="3"/>
+                <light node="light10" groupIndex="3"/>
+                <light node="light11" groupIndex="3"/>
+                <light node="light12" groupIndex="3"/>
+                <light node="glow1" groupIndex="1"/>
+                <light node="glow2" groupIndex="2"/>
+                <light node="glow3" groupIndex="3"/>
+            </high>
+        </realLights>
+    </lights>
+    <animatedObjects>
+        <animatedObject saveId="shutterFront1">
+            <animation duration="3"><part node="shutterFront1"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterFront1Bar"><keyFrame time="0" translation="-8.75 0 9"/><keyFrame time="3" translation="-8.75 4.84 9"/></part></animation>
+            <controls triggerNode="shutterFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="shutterFront2">
+            <animation duration="3"><part node="shutterFront2"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterFront2Bar"><keyFrame time="0" translation="-2.95 0 9"/><keyFrame time="3" translation="-2.95 4.84 9"/></part></animation>
+            <controls triggerNode="shutterFront2Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="doorFront1">
+            <animation duration="1.2"><part node="doorFront1"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 88 0"/></part></animation>
+            <controls triggerNode="doorFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="shutterBack1">
+            <animation duration="3"><part node="shutterBack1"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterBack1Bar"><keyFrame time="0" translation="-2.6 0 -9"/><keyFrame time="3" translation="-2.6 4.44 -9"/></part></animation>
+            <controls triggerNode="shutterBack1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+    </animatedObjects>
+    <yardPrompts lights="the stores|the desk and the parts"/>
+    <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="10.4" kind="pallets"/>
+    <silo>
+        <unloadingStation storageRadius="2" hideFromPricesMenu="true">
+            <unloadTrigger exactFillRootNode="tipGrid"/>
+            <unloadTrigger class="PalletUnloadTrigger" triggerNode="palletArea" autoUnload="false"/>
+        </unloadingStation>
+        <loadingStation storageRadius="2" stationName="Modern supplies warehouse">
+            <loadTrigger node="spout1" triggerNode="load1Area" dischargeNode="spout1" fillTypes="SEEDS FERTILIZER LIME" fillLitersPerSecond="400"/>
+            <loadTrigger node="spout2" triggerNode="load2Area" dischargeNode="spout2" fillTypes="LIQUIDFERTILIZER HERBICIDE" fillLitersPerSecond="200"/>
+        </loadingStation>
+        <storages>
+            <storage node="binSEEDS" fillTypes="SEEDS" capacity="25000"/>
+            <storage node="binFERTILIZER" fillTypes="FERTILIZER" capacity="40000"/>
+            <storage node="binLIME" fillTypes="LIME" capacity="40000"/>
+            <storage node="binLIQUIDFERTILIZER" fillTypes="LIQUIDFERTILIZER" capacity="15000"/>
+            <storage node="binHERBICIDE" fillTypes="HERBICIDE" capacity="15000"/>
+        </storages>
+    </silo>
+    <objectStorage fillTypes="SEEDS FERTILIZER LIME LIQUIDFERTILIZER HERBICIDE SILAGE_ADDITIVE MINERAL_FEED" supportsBales="false" capacity="80">
+        <playerTrigger node="storagePlayer"/>
+        <objectTrigger node="storageArea"/>
+        <spawnAreas><spawnArea startNode="takeStart" endNode="takeEnd" maxHeight="1.8"/></spawnAreas>
+        <storageAreas>
+            <storageArea startNode="board1Start" endNode="board1End" maxHeight="1.55"/>
+            <storageArea startNode="board2Start" endNode="board2End" maxHeight="1.55"/>
+            <storageArea startNode="board3Start" endNode="board3End" maxHeight="1.6"/>
+            <storageArea startNode="board4Start" endNode="board4End" maxHeight="1.55"/>
+            <storageArea startNode="board5Start" endNode="board5End" maxHeight="1.55"/>
+            <storageArea startNode="board6Start" endNode="board6End" maxHeight="1.6"/>
+            <storageArea startNode="board7Start" endNode="board7End" maxHeight="1.55"/>
+            <storageArea startNode="board8Start" endNode="board8End" maxHeight="1.55"/>
+            <storageArea startNode="board9Start" endNode="board9End" maxHeight="1.6"/>
+            <storageArea startNode="board10Start" endNode="board10End" maxHeight="1.55"/>
+            <storageArea startNode="board11Start" endNode="board11End" maxHeight="1.55"/>
+            <storageArea startNode="board12Start" endNode="board12End" maxHeight="1.6"/>
+            <storageArea startNode="board13Start" endNode="board13End" maxHeight="1.55"/>
+            <storageArea startNode="board14Start" endNode="board14End" maxHeight="1.55"/>
+            <storageArea startNode="board15Start" endNode="board15End" maxHeight="1.6"/>
+            <storageArea startNode="board16Start" endNode="board16End" maxHeight="1.55"/>
+            <storageArea startNode="board17Start" endNode="board17End" maxHeight="1.55"/>
+            <storageArea startNode="board18Start" endNode="board18End" maxHeight="1.6"/>
+            <storageArea startNode="board19Start" endNode="board19End" maxHeight="1.55"/>
+            <storageArea startNode="board20Start" endNode="board20End" maxHeight="1.55"/>
+            <storageArea startNode="board21Start" endNode="board21End" maxHeight="1.6"/>
+            <storageArea startNode="board22Start" endNode="board22End" maxHeight="1.55"/>
+            <storageArea startNode="board23Start" endNode="board23End" maxHeight="1.55"/>
+            <storageArea startNode="board24Start" endNode="board24End" maxHeight="1.6"/>
+            <storageArea startNode="board25Start" endNode="board25End" maxHeight="1.55"/>
+            <storageArea startNode="board26Start" endNode="board26End" maxHeight="1.55"/>
+            <storageArea startNode="board27Start" endNode="board27End" maxHeight="1.6"/>
+            <storageArea startNode="board28Start" endNode="board28End" maxHeight="1.55"/>
+            <storageArea startNode="board29Start" endNode="board29End" maxHeight="1.55"/>
+            <storageArea startNode="board30Start" endNode="board30End" maxHeight="1.6"/>
+            <storageArea startNode="board31Start" endNode="board31End" maxHeight="1.55"/>
+            <storageArea startNode="board32Start" endNode="board32End" maxHeight="1.55"/>
+            <storageArea startNode="board33Start" endNode="board33End" maxHeight="1.6"/>
+            <storageArea startNode="board34Start" endNode="board34End" maxHeight="1.55"/>
+            <storageArea startNode="board35Start" endNode="board35End" maxHeight="1.55"/>
+            <storageArea startNode="board36Start" endNode="board36End" maxHeight="1.6"/>
+            <storageArea startNode="board37Start" endNode="board37End" maxHeight="1.55"/>
+            <storageArea startNode="board38Start" endNode="board38End" maxHeight="1.55"/>
+            <storageArea startNode="board39Start" endNode="board39End" maxHeight="1.6"/>
+            <storageArea startNode="board40Start" endNode="board40End" maxHeight="1.55"/>
+            <storageArea startNode="board41Start" endNode="board41End" maxHeight="1.55"/>
+            <storageArea startNode="board42Start" endNode="board42End" maxHeight="1.6"/>
+        </storageAreas>
+    </objectStorage>
+    <yardStandingSpot node="standHere"/>
+    <yardUpgrades>
+        <upgrade id="partsStorage" node="upPartsStorage" collision="upPartsStorageCollision" coming="upPartsStorageComing" space="upPartsStorageSpace"/>
+    </yardUpgrades>
+    <yardFurniture>
+        <item filename="xml/computerDesk.xml" translation="9.6 0.031 7.9" turn="180"/>
+        <item filename="xml/officeChair.xml" translation="9.6 0.031 7" turn="0"/>
+        <item filename="xml/keyCabinet.xml" translation="6.6 0.031 2.64" turn="0"/>
+        <item filename="xml/printer.xml" translation="11.3 0.031 4.4" turn="-90"/>
+        <item filename="xml/wasteBin.xml" translation="7.7 0.031 8.4" turn="0"/>
+        <item filename="xml/extinguisher.xml" translation="3.6 1.031 8.58" turn="180"/>
+        <item filename="xml/adsShelf.xml" translation="7.48 0.031 -8.2" turn="0"/>
+        <item filename="xml/adsShelf.xml" translation="10.2 0.031 -8.2" turn="0"/>
+        <item filename="xml/adsShelf.xml" translation="7.48 0.031 -3.2" turn="0"/>
+        <item filename="xml/adsShelf.xml" translation="10.2 0.031 -3.2" turn="0"/>
+    </yardFurniture>
+    <i3dMappings>
+        <i3dMapping id="itemRoot" node="0>"/>
+        <i3dMapping id="shutterFront1" node="0>4"/>
+        <i3dMapping id="shutterFront1Bar" node="0>5"/>
+        <i3dMapping id="shutterFront2" node="0>6"/>
+        <i3dMapping id="shutterFront2Bar" node="0>7"/>
+        <i3dMapping id="doorFront1" node="0>8"/>
+        <i3dMapping id="shutterBack1" node="0>9"/>
+        <i3dMapping id="shutterBack1Bar" node="0>10"/>
+        <i3dMapping id="upPartsStorage" node="0>11"/>
+        <i3dMapping id="upPartsStorageCollision" node="0>12"/>
+        <i3dMapping id="upPartsStorageComing" node="0>13"/>
+        <i3dMapping id="upPartsStorageSpace" node="0>14"/>
+        <i3dMapping id="shutterFront1Trigger" node="0>15"/>
+        <i3dMapping id="shutterFront2Trigger" node="0>16"/>
+        <i3dMapping id="doorFront1Trigger" node="0>17"/>
+        <i3dMapping id="shutterBack1Trigger" node="0>18"/>
+        <i3dMapping id="lights1" node="0>19"/>
+        <i3dMapping id="lights2" node="0>20"/>
+        <i3dMapping id="storagePlayer" node="0>21"/>
+        <i3dMapping id="deliveryPlayer" node="0>22"/>
+        <i3dMapping id="storageArea" node="0>23"/>
+        <i3dMapping id="palletArea" node="0>24"/>
+        <i3dMapping id="load1Area" node="0>25"/>
+        <i3dMapping id="load2Area" node="0>26"/>
+        <i3dMapping id="levelStart" node="0>27"/>
+        <i3dMapping id="clearStart" node="0>28"/>
+        <i3dMapping id="indoorStart" node="0>29"/>
+        <i3dMapping id="testHouseStart" node="0>30"/>
+        <i3dMapping id="updateStart" node="0>31"/>
+        <i3dMapping id="testRearStart" node="0>32"/>
+        <i3dMapping id="deliveryPlace" node="0>33"/>
+        <i3dMapping id="board1Start" node="0>34"/>
+        <i3dMapping id="board2Start" node="0>35"/>
+        <i3dMapping id="board3Start" node="0>36"/>
+        <i3dMapping id="board4Start" node="0>37"/>
+        <i3dMapping id="board5Start" node="0>38"/>
+        <i3dMapping id="board6Start" node="0>39"/>
+        <i3dMapping id="board7Start" node="0>40"/>
+        <i3dMapping id="board8Start" node="0>41"/>
+        <i3dMapping id="board9Start" node="0>42"/>
+        <i3dMapping id="board10Start" node="0>43"/>
+        <i3dMapping id="board11Start" node="0>44"/>
+        <i3dMapping id="board12Start" node="0>45"/>
+        <i3dMapping id="board13Start" node="0>46"/>
+        <i3dMapping id="board14Start" node="0>47"/>
+        <i3dMapping id="board15Start" node="0>48"/>
+        <i3dMapping id="board16Start" node="0>49"/>
+        <i3dMapping id="board17Start" node="0>50"/>
+        <i3dMapping id="board18Start" node="0>51"/>
+        <i3dMapping id="board19Start" node="0>52"/>
+        <i3dMapping id="board20Start" node="0>53"/>
+        <i3dMapping id="board21Start" node="0>54"/>
+        <i3dMapping id="board22Start" node="0>55"/>
+        <i3dMapping id="board23Start" node="0>56"/>
+        <i3dMapping id="board24Start" node="0>57"/>
+        <i3dMapping id="board25Start" node="0>58"/>
+        <i3dMapping id="board26Start" node="0>59"/>
+        <i3dMapping id="board27Start" node="0>60"/>
+        <i3dMapping id="board28Start" node="0>61"/>
+        <i3dMapping id="board29Start" node="0>62"/>
+        <i3dMapping id="board30Start" node="0>63"/>
+        <i3dMapping id="board31Start" node="0>64"/>
+        <i3dMapping id="board32Start" node="0>65"/>
+        <i3dMapping id="board33Start" node="0>66"/>
+        <i3dMapping id="board34Start" node="0>67"/>
+        <i3dMapping id="board35Start" node="0>68"/>
+        <i3dMapping id="board36Start" node="0>69"/>
+        <i3dMapping id="board37Start" node="0>70"/>
+        <i3dMapping id="board38Start" node="0>71"/>
+        <i3dMapping id="board39Start" node="0>72"/>
+        <i3dMapping id="board40Start" node="0>73"/>
+        <i3dMapping id="board41Start" node="0>74"/>
+        <i3dMapping id="board42Start" node="0>75"/>
+        <i3dMapping id="takeStart" node="0>76"/>
+        <i3dMapping id="tipGrid" node="0>77"/>
+        <i3dMapping id="spout1" node="0>78"/>
+        <i3dMapping id="spout2" node="0>79"/>
+        <i3dMapping id="standHere" node="0>81"/>
+        <i3dMapping id="levelWidth" node="0>27|0"/>
+        <i3dMapping id="levelHeight" node="0>27|1"/>
+        <i3dMapping id="clearWidth" node="0>28|0"/>
+        <i3dMapping id="clearHeight" node="0>28|1"/>
+        <i3dMapping id="indoorWidth" node="0>29|0"/>
+        <i3dMapping id="indoorHeight" node="0>29|1"/>
+        <i3dMapping id="green" node="0>0|10"/>
+        <i3dMapping id="doorFront1_green" node="0>8|0"/>
+        <i3dMapping id="brick" node="0>0|3"/>
+        <i3dMapping id="testHouseEnd" node="0>30|0"/>
+        <i3dMapping id="updateEnd" node="0>31|0"/>
+        <i3dMapping id="testRearEnd" node="0>32|0"/>
+        <i3dMapping id="light1" node="0>82|0"/>
+        <i3dMapping id="light2" node="0>82|1"/>
+        <i3dMapping id="light3" node="0>82|2"/>
+        <i3dMapping id="light4" node="0>82|3"/>
+        <i3dMapping id="light5" node="0>82|4"/>
+        <i3dMapping id="light6" node="0>82|5"/>
+        <i3dMapping id="light7" node="0>82|6"/>
+        <i3dMapping id="light8" node="0>82|7"/>
+        <i3dMapping id="light9" node="0>82|8"/>
+        <i3dMapping id="light10" node="0>82|9"/>
+        <i3dMapping id="light11" node="0>82|10"/>
+        <i3dMapping id="light12" node="0>82|11"/>
+        <i3dMapping id="lowLight1" node="0>82|12"/>
+        <i3dMapping id="lowLight2" node="0>82|13"/>
+        <i3dMapping id="lowLight3" node="0>82|14"/>
+        <i3dMapping id="lowLight4" node="0>82|15"/>
+        <i3dMapping id="lowLight5" node="0>82|16"/>
+        <i3dMapping id="lowLight6" node="0>82|17"/>
+        <i3dMapping id="glow1" node="0>83|0"/>
+        <i3dMapping id="glow2" node="0>83|1"/>
+        <i3dMapping id="glow3" node="0>83|2"/>
+        <i3dMapping id="glowLow1" node="0>83|3"/>
+        <i3dMapping id="glowLow2" node="0>83|4"/>
+        <i3dMapping id="glowLow3" node="0>83|5"/>
+        <i3dMapping id="board1End" node="0>34|0"/>
+        <i3dMapping id="board2End" node="0>35|0"/>
+        <i3dMapping id="board3End" node="0>36|0"/>
+        <i3dMapping id="board4End" node="0>37|0"/>
+        <i3dMapping id="board5End" node="0>38|0"/>
+        <i3dMapping id="board6End" node="0>39|0"/>
+        <i3dMapping id="board7End" node="0>40|0"/>
+        <i3dMapping id="board8End" node="0>41|0"/>
+        <i3dMapping id="board9End" node="0>42|0"/>
+        <i3dMapping id="board10End" node="0>43|0"/>
+        <i3dMapping id="board11End" node="0>44|0"/>
+        <i3dMapping id="board12End" node="0>45|0"/>
+        <i3dMapping id="board13End" node="0>46|0"/>
+        <i3dMapping id="board14End" node="0>47|0"/>
+        <i3dMapping id="board15End" node="0>48|0"/>
+        <i3dMapping id="board16End" node="0>49|0"/>
+        <i3dMapping id="board17End" node="0>50|0"/>
+        <i3dMapping id="board18End" node="0>51|0"/>
+        <i3dMapping id="board19End" node="0>52|0"/>
+        <i3dMapping id="board20End" node="0>53|0"/>
+        <i3dMapping id="board21End" node="0>54|0"/>
+        <i3dMapping id="board22End" node="0>55|0"/>
+        <i3dMapping id="board23End" node="0>56|0"/>
+        <i3dMapping id="board24End" node="0>57|0"/>
+        <i3dMapping id="board25End" node="0>58|0"/>
+        <i3dMapping id="board26End" node="0>59|0"/>
+        <i3dMapping id="board27End" node="0>60|0"/>
+        <i3dMapping id="board28End" node="0>61|0"/>
+        <i3dMapping id="board29End" node="0>62|0"/>
+        <i3dMapping id="board30End" node="0>63|0"/>
+        <i3dMapping id="board31End" node="0>64|0"/>
+        <i3dMapping id="board32End" node="0>65|0"/>
+        <i3dMapping id="board33End" node="0>66|0"/>
+        <i3dMapping id="board34End" node="0>67|0"/>
+        <i3dMapping id="board35End" node="0>68|0"/>
+        <i3dMapping id="board36End" node="0>69|0"/>
+        <i3dMapping id="board37End" node="0>70|0"/>
+        <i3dMapping id="board38End" node="0>71|0"/>
+        <i3dMapping id="board39End" node="0>72|0"/>
+        <i3dMapping id="board40End" node="0>73|0"/>
+        <i3dMapping id="board41End" node="0>74|0"/>
+        <i3dMapping id="board42End" node="0>75|0"/>
+        <i3dMapping id="takeEnd" node="0>76|0"/>
+        <i3dMapping id="binSEEDS" node="0>80|0"/>
+        <i3dMapping id="binFERTILIZER" node="0>80|1"/>
+        <i3dMapping id="binLIME" node="0>80|2"/>
+        <i3dMapping id="binLIQUIDFERTILIZER" node="0>80|3"/>
+        <i3dMapping id="binHERBICIDE" node="0>80|4"/>
+    </i3dMappings>
+</placeable>

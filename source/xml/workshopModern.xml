@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<placeable type="yardWorkshop">
+    <storeData>
+        <name>Modern workshop</name>
+        <functions><function>An engineers' workshop, 24 x 15 m: a bay with an inspection pit, a second bay, a third for a spray booth, and an office. Repair, repaint and customise your own machines there, or sell them, and have new ones delivered to it for 2.5% of their price. What you buy for your own workshop in Advanced Damage System appears in it: lift, crane, machine tools, welding station, diagnostic bench, parts store and spray booth.</function></functions>
+        <image>images/workshopModern.dds</image>
+        <price>145000</price>
+        <dailyUpkeep>30</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>misc</category>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
+    </storeData>
+    <yardFurnitureConfigurations title="Furniture">
+        <yardFurnitureConfiguration name="Furnished" price="4000" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
+    </yardFurnitureConfigurations>
+    <yardCladdingConfigurations title="Cladding">
+        <yardCladdingConfiguration name="Green" color="0.0152 0.0446 0.0254" saveId="yardCladding1" isDefault="true"/>
+        <yardCladdingConfiguration name="Anthracite" color="0.0303 0.0370 0.0430" saveId="yardCladding2"/>
+        <yardCladdingConfiguration name="Galvanised grey" color="0.3993 0.4259 0.4423" saveId="yardCladding3"/>
+    </yardCladdingConfigurations>
+    <yardBaseConfigurations title="Base of the walls">
+        <yardBaseConfiguration name="Red brick" color="0.3112 0.0658 0.0303" saveId="yardBase1" isDefault="true"/>
+        <yardBaseConfiguration name="Buff brick" color="0.5605 0.3787 0.1768" saveId="yardBase2"/>
+        <yardBaseConfiguration name="Natural stone" color="0.3787 0.3297 0.2428" saveId="yardBase3"/>
+    </yardBaseConfigurations>
+    <yardColour>
+        <face node="green" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="doorFront1_green" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
+        <face node="brick" kind="yardBase" hasNormal="true" pictures="yardWalls_1 yardWalls_2 yardWalls_7"/>
+    </yardColour>
+    <base>
+        <filename>i3d/workshopModern.i3d</filename>
+        <canBeDeleted>true</canBeDeleted>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas><testArea startNode="testHouseStart" endNode="testHouseEnd"/></testAreas>
+    </placement>
+    <clearAreas><clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight"/></clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="5" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas><levelArea startNode="levelAStart" widthNode="levelAWidth" heightNode="levelAHeight" groundType="concrete"/><levelArea startNode="levelBStart" widthNode="levelBWidth" heightNode="levelBHeight" groundType="concrete"/><levelArea startNode="levelCStart" widthNode="levelCWidth" heightNode="levelCHeight" groundType="concrete"/><levelArea startNode="levelDStart" widthNode="levelDWidth" heightNode="levelDHeight" groundType="concrete"/><levelArea startNode="levelPitStart" widthNode="levelPitWidth" heightNode="levelPitHeight" groundType="concrete"/></levelAreas>
+    </leveling>
+    <indoorAreas><indoorArea startNode="indoorStart" widthNode="indoorWidth" heightNode="indoorHeight"/></indoorAreas>
+    <tipOcclusionUpdateAreas><tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd"/></tipOcclusionUpdateAreas>
+    <ai><updateAreas><updateArea startNode="updateStart" endNode="updateEnd"/></updateAreas></ai>
+    <lights>
+        <group triggerNode="lights1"/>
+        <group triggerNode="lights2"/>
+        <group activateTime="18:00" deactivateTime="07:00"/>
+        <realLights>
+            <low>
+                <light node="lowLight1" groupIndex="1"/>
+                <light node="lowLight2" groupIndex="1"/>
+                <light node="lowLight3" groupIndex="2"/>
+                <light node="lowLight4" groupIndex="3"/>
+                <light node="lowLight5" groupIndex="3"/>
+                <light node="glowLow1" groupIndex="1"/>
+                <light node="glowLow2" groupIndex="2"/>
+                <light node="glowLow3" groupIndex="3"/>
+            </low>
+            <high>
+                <light node="light1" groupIndex="1"/>
+                <light node="light2" groupIndex="1"/>
+                <light node="light3" groupIndex="1"/>
+                <light node="light4" groupIndex="1"/>
+                <light node="light5" groupIndex="1"/>
+                <light node="light6" groupIndex="1"/>
+                <light node="light7" groupIndex="1"/>
+                <light node="light8" groupIndex="1"/>
+                <light node="light9" groupIndex="1"/>
+                <light node="light10" groupIndex="2"/>
+                <light node="light11" groupIndex="3"/>
+                <light node="light12" groupIndex="3"/>
+                <light node="light13" groupIndex="3"/>
+                <light node="light14" groupIndex="3"/>
+                <light node="glow1" groupIndex="1"/>
+                <light node="glow2" groupIndex="2"/>
+                <light node="glow3" groupIndex="3"/>
+            </high>
+        </realLights>
+    </lights>
+    <animatedObjects>
+        <animatedObject saveId="shutterFront1">
+            <animation duration="3"><part node="shutterFront1"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterFront1Bar"><keyFrame time="0" translation="-8.85 0 7.5"/><keyFrame time="3" translation="-8.85 4.64 7.5"/></part></animation>
+            <controls triggerNode="shutterFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="shutterFront2">
+            <animation duration="3"><part node="shutterFront2"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterFront2Bar"><keyFrame time="0" translation="-2.95 0 7.5"/><keyFrame time="3" translation="-2.95 4.64 7.5"/></part></animation>
+            <controls triggerNode="shutterFront2Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="shutterFront3">
+            <animation duration="3"><part node="shutterFront3"><keyFrame time="0" scale="1 1 1"/><keyFrame time="3" scale="1 0.04 1"/></part><part node="shutterFront3Bar"><keyFrame time="0" translation="2.95 0 7.5"/><keyFrame time="3" translation="2.95 4.64 7.5"/></part></animation>
+            <controls triggerNode="shutterFront3Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="doorFront1">
+            <animation duration="1.2"><part node="doorFront1"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 88 0"/></part></animation>
+            <controls triggerNode="doorFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+    </animatedObjects>
+    <yardPrompts lights="the workshop|the office"/>
+    <workshop><sellingPoint playerTriggerNode="workshopPlayer" sellTriggerNode="workshopArea" ownWorkshop="true"/></workshop>
+    <yardWorkshop><sellingPoint playerTriggerNode="salesPlayer" sellTriggerNode="salesArea"/></yardWorkshop>
+    <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="16.5" kind="machines"/>
+    <yardUpgrades>
+        <upgrade id="lift" node="upLift" collision="upLiftCollision" coming="upLiftComing" space="upLiftSpace" icon="liftIcon" moving="liftDeck" middle="-2.9492 1.5014 0.599" size="4.6041 2.2028 5.6035"/>
+        <upgrade id="crane" node="upCrane" collision="upCraneCollision" coming="upCraneComing" icon="craneIcon" moving="craneBridge"/>
+        <upgrade id="machiningShop" node="upMachiningShop" collision="upMachiningShopCollision" coming="upMachiningShopComing" space="upMachiningShopSpace" spaceCollision="upMachiningShopSpaceCollision"/>
+        <upgrade id="weldingStation" node="upWeldingStation" collision="upWeldingStationCollision" coming="upWeldingStationComing" space="upWeldingStationSpace" spaceCollision="upWeldingStationSpaceCollision"/>
+        <upgrade id="diagnosticBench" node="upDiagnosticBench" collision="upDiagnosticBenchCollision" coming="upDiagnosticBenchComing" space="upDiagnosticBenchSpace" spaceCollision="upDiagnosticBenchSpaceCollision"/>
+        <upgrade id="paintBooth" node="upPaintBooth" collision="upPaintBoothCollision" coming="upPaintBoothComing" space="upPaintBoothSpace" middle="2.95 2.7002 1.7" size="5.6068 4.6004 10.6062"/>
+        <upgrade id="partsStorage" node="upPartsStorage" collision="upPartsStorageCollision" coming="upPartsStorageComing" space="upPartsStorageSpace"/>
+        <pit startNode="pitFillStart" widthNode="pitFillWidth" heightNode="pitFillHeight"/>
+    </yardUpgrades>
+    <yardCrane bridgeNode="craneBridge" trolleyNode="craneTrolley" ropeNode="craneRope" hookNode="craneHook" bodyNode="craneBodySolid1" chainsNode="craneChains" playerTriggerNode="cranePlayer" rangeX="-10.85 -0.75" rangeZ="-6.25 6.25" rangeDrop="0.6 4.45" limit="10"/>
+    <yardLift deckNode="liftDeck" rampNode="liftRamp" playerTriggerNode="liftPlayer" size="3.24 6" maxHeight="1.9" headroom="4.56"/>
+    <yardFurniture>
+        <item filename="xml/computerDesk.xml" translation="10.9 0.031 3.6" turn="-90"/>
+        <item filename="xml/officeChair.xml" translation="9.9 0.031 3.6" turn="90"/>
+        <item filename="xml/keyCabinet.xml" translation="9.6 0.031 -1.26" turn="0"/>
+        <item filename="xml/bookcase.xml" translation="8.4 0.031 -1" turn="0"/>
+        <item filename="xml/coffeeStation.xml" translation="11.2 0.031 -0.5" turn="-90"/>
+        <item filename="xml/extinguisher.xml" translation="6.4 1.031 7.1" turn="180"/>
+        <item filename="xml/adsShelf.xml" translation="9.3 0.031 -6.71" turn="0"/>
+        <item filename="xml/adsShelf.xml" translation="11.2 0.031 -4.6" turn="-90"/>
+    </yardFurniture>
+    <i3dMappings>
+        <i3dMapping id="itemRoot" node="0>"/>
+        <i3dMapping id="shutterFront1" node="0>4"/>
+        <i3dMapping id="shutterFront1Bar" node="0>5"/>
+        <i3dMapping id="shutterFront2" node="0>6"/>
+        <i3dMapping id="shutterFront2Bar" node="0>7"/>
+        <i3dMapping id="shutterFront3" node="0>8"/>
+        <i3dMapping id="shutterFront3Bar" node="0>9"/>
+        <i3dMapping id="doorFront1" node="0>10"/>
+        <i3dMapping id="upLift" node="0>11"/>
+        <i3dMapping id="upLiftCollision" node="0>12"/>
+        <i3dMapping id="upLiftComing" node="0>13"/>
+        <i3dMapping id="upLiftSpace" node="0>14"/>
+        <i3dMapping id="upCrane" node="0>15"/>
+        <i3dMapping id="upCraneCollision" node="0>16"/>
+        <i3dMapping id="upCraneComing" node="0>17"/>
+        <i3dMapping id="upMachiningShop" node="0>18"/>
+        <i3dMapping id="upMachiningShopCollision" node="0>19"/>
+        <i3dMapping id="upMachiningShopComing" node="0>20"/>
+        <i3dMapping id="upMachiningShopSpace" node="0>21"/>
+        <i3dMapping id="upMachiningShopSpaceCollision" node="0>22"/>
+        <i3dMapping id="upWeldingStation" node="0>23"/>
+        <i3dMapping id="upWeldingStationCollision" node="0>24"/>
+        <i3dMapping id="upWeldingStationComing" node="0>25"/>
+        <i3dMapping id="upWeldingStationSpace" node="0>26"/>
+        <i3dMapping id="upWeldingStationSpaceCollision" node="0>27"/>
+        <i3dMapping id="upDiagnosticBench" node="0>28"/>
+        <i3dMapping id="upDiagnosticBenchCollision" node="0>29"/>
+        <i3dMapping id="upDiagnosticBenchComing" node="0>30"/>
+        <i3dMapping id="upDiagnosticBenchSpace" node="0>31"/>
+        <i3dMapping id="upDiagnosticBenchSpaceCollision" node="0>32"/>
+        <i3dMapping id="upPaintBooth" node="0>33"/>
+        <i3dMapping id="upPaintBoothCollision" node="0>34"/>
+        <i3dMapping id="upPaintBoothComing" node="0>35"/>
+        <i3dMapping id="upPaintBoothSpace" node="0>36"/>
+        <i3dMapping id="upPartsStorage" node="0>37"/>
+        <i3dMapping id="upPartsStorageCollision" node="0>38"/>
+        <i3dMapping id="upPartsStorageComing" node="0>39"/>
+        <i3dMapping id="upPartsStorageSpace" node="0>40"/>
+        <i3dMapping id="liftDeck" node="0>41"/>
+        <i3dMapping id="craneBridge" node="0>42"/>
+        <i3dMapping id="liftIcon" node="0>44"/>
+        <i3dMapping id="craneIcon" node="0>45"/>
+        <i3dMapping id="shutterFront1Trigger" node="0>46"/>
+        <i3dMapping id="shutterFront2Trigger" node="0>47"/>
+        <i3dMapping id="shutterFront3Trigger" node="0>48"/>
+        <i3dMapping id="doorFront1Trigger" node="0>49"/>
+        <i3dMapping id="lights1" node="0>50"/>
+        <i3dMapping id="lights2" node="0>51"/>
+        <i3dMapping id="liftPlayer" node="0>52"/>
+        <i3dMapping id="cranePlayer" node="0>53"/>
+        <i3dMapping id="workshopPlayer" node="0>54"/>
+        <i3dMapping id="salesPlayer" node="0>55"/>
+        <i3dMapping id="deliveryPlayer" node="0>56"/>
+        <i3dMapping id="workshopArea" node="0>57"/>
+        <i3dMapping id="salesArea" node="0>58"/>
+        <i3dMapping id="levelStart" node="0>59"/>
+        <i3dMapping id="clearStart" node="0>60"/>
+        <i3dMapping id="indoorStart" node="0>61"/>
+        <i3dMapping id="levelAStart" node="0>62"/>
+        <i3dMapping id="levelBStart" node="0>63"/>
+        <i3dMapping id="levelCStart" node="0>64"/>
+        <i3dMapping id="levelDStart" node="0>65"/>
+        <i3dMapping id="levelPitStart" node="0>66"/>
+        <i3dMapping id="pitFillStart" node="0>67"/>
+        <i3dMapping id="testHouseStart" node="0>68"/>
+        <i3dMapping id="updateStart" node="0>69"/>
+        <i3dMapping id="deliveryPlace" node="0>70"/>
+        <i3dMapping id="levelWidth" node="0>59|0"/>
+        <i3dMapping id="levelHeight" node="0>59|1"/>
+        <i3dMapping id="clearWidth" node="0>60|0"/>
+        <i3dMapping id="clearHeight" node="0>60|1"/>
+        <i3dMapping id="indoorWidth" node="0>61|0"/>
+        <i3dMapping id="indoorHeight" node="0>61|1"/>
+        <i3dMapping id="levelAWidth" node="0>62|0"/>
+        <i3dMapping id="levelAHeight" node="0>62|1"/>
+        <i3dMapping id="levelBWidth" node="0>63|0"/>
+        <i3dMapping id="levelBHeight" node="0>63|1"/>
+        <i3dMapping id="levelCWidth" node="0>64|0"/>
+        <i3dMapping id="levelCHeight" node="0>64|1"/>
+        <i3dMapping id="levelDWidth" node="0>65|0"/>
+        <i3dMapping id="levelDHeight" node="0>65|1"/>
+        <i3dMapping id="levelPitWidth" node="0>66|0"/>
+        <i3dMapping id="levelPitHeight" node="0>66|1"/>
+        <i3dMapping id="pitFillWidth" node="0>67|0"/>
+        <i3dMapping id="pitFillHeight" node="0>67|1"/>
+        <i3dMapping id="green" node="0>0|10"/>
+        <i3dMapping id="doorFront1_green" node="0>10|0"/>
+        <i3dMapping id="brick" node="0>0|3"/>
+        <i3dMapping id="testHouseEnd" node="0>68|0"/>
+        <i3dMapping id="updateEnd" node="0>69|0"/>
+        <i3dMapping id="light1" node="0>71|0"/>
+        <i3dMapping id="light2" node="0>71|1"/>
+        <i3dMapping id="light3" node="0>71|2"/>
+        <i3dMapping id="light4" node="0>71|3"/>
+        <i3dMapping id="light5" node="0>71|4"/>
+        <i3dMapping id="light6" node="0>71|5"/>
+        <i3dMapping id="light7" node="0>71|6"/>
+        <i3dMapping id="light8" node="0>71|7"/>
+        <i3dMapping id="light9" node="0>71|8"/>
+        <i3dMapping id="light10" node="0>71|9"/>
+        <i3dMapping id="light11" node="0>71|10"/>
+        <i3dMapping id="light12" node="0>71|11"/>
+        <i3dMapping id="light13" node="0>71|12"/>
+        <i3dMapping id="light14" node="0>71|13"/>
+        <i3dMapping id="lowLight1" node="0>71|14"/>
+        <i3dMapping id="lowLight2" node="0>71|15"/>
+        <i3dMapping id="lowLight3" node="0>71|16"/>
+        <i3dMapping id="lowLight4" node="0>71|17"/>
+        <i3dMapping id="lowLight5" node="0>71|18"/>
+        <i3dMapping id="glow1" node="0>72|0"/>
+        <i3dMapping id="glow2" node="0>72|1"/>
+        <i3dMapping id="glow3" node="0>72|2"/>
+        <i3dMapping id="glowLow1" node="0>72|3"/>
+        <i3dMapping id="glowLow2" node="0>72|4"/>
+        <i3dMapping id="glowLow3" node="0>72|5"/>
+        <i3dMapping id="liftRamp" node="0>41|9"/>
+        <i3dMapping id="craneTrolley" node="0>42|2"/>
+        <i3dMapping id="craneRope" node="0>42|2|3"/>
+        <i3dMapping id="craneHook" node="0>42|2|4"/>
+        <i3dMapping id="craneBodySolid1" node="0>42|2|4|2|0"/>
+        <i3dMapping id="craneChains" node="0>42|2|4|3"/>
+    </i3dMappings>
+</placeable>
