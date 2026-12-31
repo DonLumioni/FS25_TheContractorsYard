@@ -4,7 +4,7 @@ This is a reconciliation of the latest known development packages and repository
 
 ## Yard
 
-Latest test package **0.3.11.0** (30 December 2026); archive checked, 20 store entries (18 retained, wash bay and MWC-250 added). v0.3.10.0 was the earlier integrated development build. v0.3.11.0 adds improved geometry/textures, eight spray phases and pump/water audio. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
+Previous test package **0.3.11.0** (30 December 2026); archive checked, 20 store entries (18 retained, wash bay and MWC-250 added). v0.3.10.0 was the earlier integrated development build. v0.3.11.0 adds improved geometry/textures, eight spray phases and pump/water audio. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
 
 ## Furniture
 
@@ -32,3 +32,8 @@ Latest saved test package **0.6.0.0** (17 December 2026; modDesc and CRC verifie
 ## Governance
 
 Keep the agreed package identifiers; develop in isolated test saves, retain rollback builds, archive source separately from generated ZIPs, and record exact version, commit, test evidence and release status in both trackers for every handoff. Do not present unsynced packages as source-synced or released.
+
+
+## Yard — visual iteration
+
+**31 December visual iteration: v0.3.12.0 test package** supersedes v0.3.11.0 for owner visual assessment. Original v0.3.11.0 remains rollback. Replaced disconnected spray sprites with continuous crossed translucent nozzle ribbons on all 57 tips, smooth steel normals, 2048px fine steel textures, and mipmapped water masks; 20 store entries, hierarchy, collision, water logic/audio and unrelated buildings preserved. Offline checks passed; actual engine appearance remains unverified. Patch generator is on a separate [review branch](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/feature/wash-visuals-v0.3.12); full 0.3.11.0 source reconciliation remains open.
