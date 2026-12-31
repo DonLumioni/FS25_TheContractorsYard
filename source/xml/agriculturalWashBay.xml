@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<placeable type="yardWaterFacility">
+  <storeData>
+    <name>Agricultural drive-through wash bay</name>
+    <image>images/agriculturalWashBay.dds</image>
+    <price>22500</price>
+    <dailyUpkeep>10</dailyUpkeep>
+    <lifetime>1000</lifetime>
+    <rotation>0</rotation>
+    <brand>NONE</brand>
+    <species>PLACEABLE</species>
+    <category>misc</category>
+    <canBeSold>true</canBeSold>
+    <showInStore>true</showInStore>
+    <functions>
+      <function>Automatic water-fed drive-through wash gantry. Requires nearby MWC-250 mains or stored water.</function>
+    </functions>
+    <brush>
+      <type>placeable</type>
+      <category>buildings</category>
+      <tab>contractorsYard</tab>
+    </brush>
+  </storeData>
+  <base>
+    <filename>i3d/agriculturalWashBay.i3d</filename>
+    <canBeDeleted>true</canBeDeleted>
+  </base>
+  <placement useRandomYRotation="false" useManualYRotation="true">
+    <testAreas>
+      <testArea startNode="testStart" endNode="testEnd" />
+    </testAreas>
+  </placement>
+  <clearAreas>
+    <clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight" />
+  </clearAreas>
+  <leveling requireLeveling="true" maxSmoothDistance="3" maxSlope="15" maxEdgeAngle="30">
+    <levelAreas>
+      <levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete" />
+    </levelAreas>
+  </leveling>
+  <tipOcclusionUpdateAreas>
+    <tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd" />
+  </tipOcclusionUpdateAreas>
+  <ai>
+    <updateAreas>
+      <updateArea startNode="updateStart" endNode="updateEnd" />
+    </updateAreas>
+  </ai>
+  <yardWater kind="wash" rate="120" capacity="2000" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
+    <sounds>
+      <pump file="sounds/yardWater/pump.ogg" linkNode="pumpSound" volumeScale="0.65" innerRadius="3" outerRadius="25" fadeIn=".12" fadeOut=".15" />
+      <water file="sounds/yardWater/water.ogg" linkNode="spraySound" volumeScale="0.8" innerRadius="4" outerRadius="30" fadeIn=".08" fadeOut=".15" />
+    </sounds>
+  </yardWater>
+  <yardAward root="itemRoot" translation="3.94 0.932 0.572" rotation="0 0 0">
+    <line text="{firm}" height="0" size=".043" width=".32" materialNode="signInk" />
+    <line text="AWB-120" height="-.053" size=".033" width=".32" materialNode="signInk" />
+  </yardAward>
+  <i3dMappings>
+    <i3dMapping id="itemRoot" node="0&gt;" />
+    <i3dMapping id="body" node="0&gt;0" />
+    <i3dMapping id="ink" node="0&gt;1" />
+    <i3dMapping id="signInk" node="0&gt;1|0" />
+    <i3dMapping id="activeLamp" node="0&gt;2" />
+    <i3dMapping id="dryLamp" node="0&gt;3" />
+    <i3dMapping id="spray" node="0&gt;4" />
+    <i3dMapping id="sprayPhase1" node="0&gt;4|0" />
+    <i3dMapping id="sprayPhase2" node="0&gt;4|1" />
+    <i3dMapping id="sprayPhase3" node="0&gt;4|2" />
+    <i3dMapping id="sprayPhase4" node="0&gt;4|3" />
+    <i3dMapping id="sprayPhase5" node="0&gt;4|4" />
+    <i3dMapping id="sprayPhase6" node="0&gt;4|5" />
+    <i3dMapping id="sprayPhase7" node="0&gt;4|6" />
+    <i3dMapping id="sprayPhase8" node="0&gt;4|7" />
+    <i3dMapping id="pumpSound" node="0&gt;6" />
+    <i3dMapping id="spraySound" node="0&gt;7" />
+    <i3dMapping id="testStart" node="0&gt;8" />
+    <i3dMapping id="testEnd" node="0&gt;9" />
+    <i3dMapping id="levelStart" node="0&gt;10" />
+    <i3dMapping id="levelWidth" node="0&gt;11" />
+    <i3dMapping id="levelHeight" node="0&gt;12" />
+    <i3dMapping id="updateStart" node="0&gt;13" />
+    <i3dMapping id="updateEnd" node="0&gt;14" />
+    <i3dMapping id="clearStart" node="0&gt;15" />
+    <i3dMapping id="clearWidth" node="0&gt;16" />
+    <i3dMapping id="clearHeight" node="0&gt;17" />
+    <i3dMapping id="origin" node="0&gt;18" />
+  </i3dMappings>
+</placeable>

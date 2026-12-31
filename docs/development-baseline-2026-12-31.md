@@ -4,7 +4,7 @@ This is a reconciliation of the latest known development packages and repository
 
 ## Yard
 
-Latest owner-review test package **0.3.13.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
+Source is on the branch `review/yard-0.3.13.0`, see [review-0.3.13.0.md](review-0.3.13.0.md). Latest owner-review test package **0.3.13.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
 
 ## Furniture
 
