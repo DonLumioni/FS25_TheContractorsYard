@@ -16,7 +16,7 @@
         <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
     </storeData>
     <yardFurnitureConfigurations title="Furniture">
-        <yardFurnitureConfiguration name="Furnished" price="21500" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Furnished" price="23000" saveId="yardFurnished" isDefault="true"/>
         <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
     </yardFurnitureConfigurations>
     <yardCladdingConfigurations title="Cladding">
@@ -173,19 +173,23 @@
         <item filename="xml/officeChair.xml" translation="-0.62 0.01 3.6" turn="-90"/>
         <item filename="xml/plant.xml" translation="-5.5 0.01 5.3" turn="0"/>
         <item filename="xml/plant.xml" translation="-0.45 0.01 5.3" turn="0"/>
-        <item filename="xml/sofaThree.xml" translation="3 0.01 4.95" turn="180"/>
-        <item filename="xml/coffeeTable.xml" translation="3 0.01 3.55" turn="0"/>
-        <item filename="xml/sofaTwo.xml" translation="3 0.01 2.2" turn="0"/>
-        <item filename="xml/computerDesk.xml" translation="3.2 0.01 -2.93" turn="0"/>
-        <item filename="xml/officeChair.xml" translation="3.2 0.01 -1.98" turn="180"/>
-        <item filename="xml/financeDesk.xml" translation="3.2 0.01 -3.84" turn="180"/>
-        <item filename="xml/officeChair.xml" translation="3.2 0.01 -4.82" turn="0"/>
-        <item filename="xml/controlScreenLarge.xml" translation="0.06 0.01 -4.25" turn="90"/>
-        <item filename="xml/keyCabinet.xml" translation="0.06 0.01 -2.25" turn="90"/>
+        <item filename="xml/controlWallPanel.xml" translation="0.06 0.01 -3.59" turn="90"/>
+        <item filename="xml/controlScreenLarge.xml" translation="0.06 0.01 -3.59" turn="90"/>
+        <item filename="xml/controlScreenHarvest.xml" translation="0.06 0.01 -5.23" turn="90"/>
+        <item filename="xml/controlScreenCare.xml" translation="0.06 0.01 -1.95" turn="90"/>
+        <item filename="xml/controlCarpet.xml" translation="2.24 0.01 -3.57" turn="0"/>
+        <item filename="xml/controlDesk.xml" translation="2.35 0.01 -3.55" turn="90"/>
+        <item filename="xml/officeChair.xml" translation="3.3 0.01 -2.95" turn="-97"/>
+        <item filename="xml/officeChair.xml" translation="3.28 0.01 -4.2" turn="-84"/>
+        <item filename="xml/computerDesk.xml" translation="1.62 0.01 3.05" turn="0"/>
+        <item filename="xml/officeChair.xml" translation="1.62 0.01 4.02" turn="176"/>
+        <item filename="xml/financeDesk.xml" translation="4.72 0.01 3.05" turn="0"/>
+        <item filename="xml/officeChair.xml" translation="4.72 0.01 4.0" turn="-172"/>
         <item filename="xml/printer.xml" translation="5.6 0.01 -5.2" turn="-90"/>
         <item filename="xml/waterCooler.xml" translation="5.7 0.01 -4.3" turn="-90"/>
-        <item filename="xml/plant.xml" translation="5.55 0.01 5.3" turn="0"/>
+        <item filename="xml/plant.xml" translation="5.5 0.01 -2.35" turn="0"/>
         <item filename="xml/plant.xml" translation="0.45 0.01 5.3" turn="0"/>
+        <item filename="xml/plant.xml" translation="5.5 0.01 5.3" turn="0"/>
         <item filename="xml/tableBoardroomSet.xml" translation="9.1 0.01 3" turn="0"/>
         <item filename="xml/meetingChair.xml" translation="7.9 0.01 1.77" turn="0"/>
         <item filename="xml/meetingChair.xml" translation="9.1 0.01 1.77" turn="0"/>
