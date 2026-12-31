@@ -109,7 +109,7 @@
         <face shape="logo" show="player" translation="-1.37 2.67 5.026" rotation="0 0 0" scale="0.33 0.33 1"/>
     </yardLogo>
     <yardFurniture>
-        <item filename="xml/computerDesk.xml" translation="-4 0.031 -2.65" turn="0"/>
+        <item filename="xml/financeDesk.xml" translation="-4 0.031 -2.65" turn="0"/>
         <item filename="xml/officeChair.xml" translation="-4 0.031 -1.75" turn="180"/>
         <item filename="xml/computerDesk.xml" translation="-0.9 0.031 -2.65" turn="0"/>
         <item filename="xml/officeChair.xml" translation="-0.9 0.031 -1.75" turn="180"/>
