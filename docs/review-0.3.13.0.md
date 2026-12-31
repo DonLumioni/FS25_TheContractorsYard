@@ -1,4 +1,4 @@
-# Review branch: Yard 0.3.13.0 (newest test build)
+# Review branch: Yard 0.3.13.0
 
 Source for the 0.3.13.0 test package, on top of `review/yard-0.3.9.5`. Linear: CH-137, CH-90. Not accepted, not released, not merged. No in-game test is on record.
 

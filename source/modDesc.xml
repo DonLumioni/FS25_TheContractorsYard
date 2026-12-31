@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DonLumioni</author>
-    <version>0.3.13.0</version>
+    <version>0.3.13.1</version>
     <title><en>The Contractors Yard</en></title>
     <description><en>Buildings for a contractor's yard: two offices, two engineers' workshops, two supplies warehouses, two buildings with both under one roof, and a chill-out building. New machines can be delivered straight to a workshop, and shelves take in the supplies of Advanced Damage System. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name. Two additional development facilities: agricultural drive-through wash bay and metered MWC-250 water connection.</en></description>
     <iconFilename>icon.dds</iconFilename>
