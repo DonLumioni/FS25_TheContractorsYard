@@ -4,7 +4,7 @@ This is a reconciliation of the latest known development packages and repository
 
 ## Yard
 
-Latest owner-review test package **0.3.13.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
+Latest owner-review test package **0.3.14.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
 
 ## Furniture
 
@@ -35,7 +35,7 @@ The following is the authoritative handover snapshot. It distinguishes the newes
 
 | Workstream | Latest known package | GitHub/source position | Handover state |
 |---|---:|---|---|
-| Yard / wash bay | **0.3.13.0** | `main` modDesc 0.3.6.0; PR #1 is historical 0.3.7.0; visual patch generators on review branches | Owner visual test pending; full source reconciliation open |
+| Yard / wash bay | **0.3.14.0** | `main` modDesc 0.3.6.0; PR #1 is historical 0.3.7.0; visual patch generators on review branches | Owner visual test pending; full source reconciliation open |
 | Furniture | **0.1.26.0** | `main` 0.1.22.0 | Lucy's authoritative 0.1.26.0 source/package still required; migration and hidden assets must be preserved |
 | Wardrobe | **0.1.4.3** | Repository documentation; no newer package found | Current release; no change required |
 | Fleet | **0.0.3.0** | `FS25_TheContractorsFleet` `main` | Source exists; in-game spray-booth qualification pending Yard workshop |
@@ -60,3 +60,14 @@ Keep the agreed package identifiers; develop in isolated test saves, retain roll
 ## Yard — aluminium truss and turbulent spray
 
 **Latest test baseline — v0.3.13.0 (31 December 2026):** owner feedback on v0.3.12.0: spray was too linear/uniform, finish looked plastic; requested fabricated aluminium truss structure. Rebuilt two four-chord cross-braced portals and linked longitudinal framing, separate 3-row pressure manifolds, original aluminium diffuse/gloss material, short dense water cores, irregular broken jets and atomised mist. Updated corresponding collision shapes; kept node/shape IDs, 20 store entries, MWC-250, all other buildings and water scripts/audio unchanged. CRC, exact file diff, geometry indices/normals and DDS mipmaps/alpha checked offline. Live material compatibility, visual results, spray occlusion and placement/collision still require owner acceptance. Patch generator: [review branch](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/feature/wash-truss-v0.3.13); baseline v0.3.12.0 retained as rollback; full source reconciliation remains open.
+
+
+## Yard — native GIANTS water (v0.3.14.0, 31 December 2026)
+
+Ludwig owns the AWB-120 water-effects workstream; Lucy must not edit these files or merge the shared Yard package without coordination until explicit handover. Exact v0.3.13.0 ZIP remains rollback. The new test package replaces eight animated visible mesh phases with 18 invisible emission banks (two profiles across 57 physical nozzle positions), cloning GIANTS `WASHER_WATER` via `ParticleUtil.copyParticleSystem` at runtime. Jet/mist parameters are initial test calibration, not live-qualified. Gantry, main structural meshes, collision, cleaning, water metering and sound preserved. ZIP CRC, exact four-file difference, all 20 store entries, mappings and mocked Lua lifecycle tests passed. GIANTS Editor and FS25 runtime not available here; native appearance, emitter visibility, performance, impact occlusion and multiplayer still need owner validation. No third-party particle asset embedded; runtime template only. Full source reconciliation remains open; do not merge or release.
+
+- Test ZIP: https://chatgpt.com/library?file_id=libfile_69ccf499eb408191b56ed7affe8c64a3&account_id=personal
+- SHA-256: `90e0e2180b220448d1b1b3962bc7ca7a9d952a7b2bd319db75f1298a9d8085f1`
+- Review branch: https://github.com/DonLumioni/FS25_TheContractorsYard/tree/feature/wash-native-particles-v0.3.14 (patch generator and mock tests, not full source)
+- Commit: `fadafa147842fc4669e87a4ccccda346569f7716`
+- Linear: CH-90 remains In Progress, owner test pending.
