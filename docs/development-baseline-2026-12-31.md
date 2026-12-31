@@ -4,7 +4,7 @@ This is a reconciliation of the latest known development packages and repository
 
 ## Yard
 
-Latest owner-review test package **0.3.14.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
+Latest owner-review test package **0.3.15.0** (31 December 2026); 20 store entries retained, wash bay and MWC-250 included. v0.3.11.0 and v0.3.12.0 are retained rollback/iteration baselines. v0.3.13.0 adds fabricated aluminium truss framing and irregular broken jets/atomised mist. Default branch remains 0.3.6.0; draft PR #1 is the historical 0.3.7.0 branch, not the latest package. Full source reconciliation and live FS25 qualification remain open. Do not merge or release based on the ZIP alone.
 
 ## Furniture
 
@@ -35,7 +35,7 @@ The following is the authoritative handover snapshot. It distinguishes the newes
 
 | Workstream | Latest known package | GitHub/source position | Handover state |
 |---|---:|---|---|
-| Yard / wash bay | **0.3.14.0** | `main` modDesc 0.3.6.0; PR #1 is historical 0.3.7.0; visual patch generators on review branches | Owner visual test pending; full source reconciliation open |
+| Yard / wash bay | **0.3.15.0** | `main` modDesc 0.3.6.0; PR #1 is historical 0.3.7.0; visual patch generators on review branches | Owner visual test pending; full source reconciliation open |
 | Furniture | **0.1.26.0** | `main` 0.1.22.0 | Lucy's authoritative 0.1.26.0 source/package still required; migration and hidden assets must be preserved |
 | Wardrobe | **0.1.4.3** | Repository documentation; no newer package found | Current release; no change required |
 | Fleet | **0.0.3.0** | `FS25_TheContractorsFleet` `main` | Source exists; in-game spray-booth qualification pending Yard workshop |
@@ -71,3 +71,12 @@ Ludwig owns the AWB-120 water-effects workstream; Lucy must not edit these files
 - Review branch: https://github.com/DonLumioni/FS25_TheContractorsYard/tree/feature/wash-native-particles-v0.3.14 (patch generator and mock tests, not full source)
 - Commit: `fadafa147842fc4669e87a4ccccda346569f7716`
 - Linear: CH-90 remains In Progress, owner test pending.
+
+
+## v0.3.15.0 — demolition and collision hotfix (31 December 2026)
+
+Owner reported AWB-120 and MWC-250 cannot be selected/sold/deleted and that the player can walk through MWC-250. Both lacked Yard's dedicated `pickCollision` layer. Both had static colliders but no explicit collision=true and group 0x1024. Targeted correction: 21 existing solids now explicitly collision=true, group 0x1034, existing mask unchanged; 21 non-rendered static pick-only clones (group 0x2000, mask 0x0) use the facilities' existing physical meshes. All original geometry, mappings and placement nodes preserved, native particle and other Lua scripts/audio unchanged; exact 3-file diff, 20 store entries and ZIP CRC checked. This addresses likely configuration defects; actual player/vehicle collision, construction selection and sell/delete for existing and new instances require in-game confirmation. Back up save before testing. v0.3.14.0 retained as rollback. Ludwig reservation remains in force; Lucy must not interfere or merge shared source. No release or full source reconciliation yet.
+
+- Test ZIP: https://chatgpt.com/library?file_id=libfile_63d87eb43f7c8191b171d06993c69b21&account_id=personal
+- SHA-256: `b82c3da7dfe35783fbf1e0fd19b64ac6081f7821187ecf14210ecbbed0fe021c`
+- Patch: https://github.com/DonLumioni/FS25_TheContractorsYard/commit/7b64bea733d6eaf395931cf7130481e79acf5f85
