@@ -180,7 +180,7 @@
         <item filename="xml/officeChair.xml" translation="3.2 0.01 -1.98" turn="180"/>
         <item filename="xml/financeDesk.xml" translation="3.2 0.01 -3.84" turn="180"/>
         <item filename="xml/officeChair.xml" translation="3.2 0.01 -4.82" turn="0"/>
-        <item filename="xml/jobBoard.xml" translation="0.06 0.01 -3.6" turn="90"/>
+        <item filename="xml/controlScreenLarge.xml" translation="0.06 0.01 -4.25" turn="90"/>
         <item filename="xml/keyCabinet.xml" translation="0.06 0.01 -2.25" turn="90"/>
         <item filename="xml/printer.xml" translation="5.6 0.01 -5.2" turn="-90"/>
         <item filename="xml/waterCooler.xml" translation="5.7 0.01 -4.3" turn="-90"/>

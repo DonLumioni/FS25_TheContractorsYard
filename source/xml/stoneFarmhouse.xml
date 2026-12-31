@@ -120,7 +120,7 @@
         <item filename="xml/officeChair.xml" translation="-1.6 0.01 -1.78" turn="180"/>
         <item filename="xml/financeDesk.xml" translation="1.25 0.01 -2.74" turn="0"/>
         <item filename="xml/officeChair.xml" translation="1.25 0.01 -1.78" turn="180"/>
-        <item filename="xml/jobBoard.xml" translation="4.24 0.01 0.2" turn="-90"/>
+        <item filename="xml/controlScreen.xml" translation="4.24 0.01 -0.12" turn="-90"/>
         <item filename="xml/trophies.xml" translation="4 0.01 1.7" turn="-90"/>
         <item filename="xml/plant.xml" translation="3.9 0.01 2.9" turn="0"/>
         <item filename="xml/computerDesk.xml" translation="7 0.01 1.75" turn="90"/>
