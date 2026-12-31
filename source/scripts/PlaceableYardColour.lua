@@ -7,13 +7,49 @@ PlaceableYardColour.KINDS = {
     { name = "yardTimber", title = "Timber at the entrance" },
 }
 
+-- FS25_unlimitedColorConfigurations makes the game add its own paint colours to every colour
+-- choice. We have no pictures for those, so our choices stay the ones in the building's XML.
+local YardColourChoice = {}
+Class(YardColourChoice, PlaceableConfigurationItemColor)
+
+function YardColourChoice.postLoad(xmlFile, baseKey, baseDir, customEnvironment, isMod, configurationItems, storeItem, configName)
+    PlaceableConfigurationItem.postLoad(xmlFile, baseKey, baseDir, customEnvironment, isMod, configurationItems, storeItem, configName)
+    for _, item in ipairs(configurationItems) do
+        if item.isDefault then
+            return
+        end
+    end
+    if #configurationItems > 0 then
+        configurationItems[1].isDefault = true
+        configurationItems[1].price = 0
+    end
+end
+
+-- The number of the chosen picture: always one of the choices in the XML, whatever a save or
+-- another mod asks for.
+function PlaceableYardColour.getChoice(xmlFile, kind, chosen)
+    local key = string.format("placeable.%sConfigurations.%sConfiguration", kind, kind)
+    local default = 1
+    local count = 0
+    while xmlFile:hasProperty(string.format("%s(%d)", key, count)) do
+        if xmlFile:getValue(string.format("%s(%d)#isDefault", key, count), false) then
+            default = count + 1
+        end
+        count = count + 1
+    end
+    if chosen ~= nil and chosen >= 1 and chosen <= count then
+        return chosen
+    end
+    return default
+end
+
 function PlaceableYardColour.prerequisitesPresent(specializations)
     return true
 end
 
 function PlaceableYardColour.initSpecialization()
     for _, kind in ipairs(PlaceableYardColour.KINDS) do
-        g_placeableConfigurationManager:addConfigurationType(kind.name, kind.title, nil, PlaceableConfigurationItemColor)
+        g_placeableConfigurationManager:addConfigurationType(kind.name, kind.title, nil, YardColourChoice)
     end
 end
 
@@ -36,7 +72,7 @@ function PlaceableYardColour:onLoad(savegame)
         local node = self.xmlFile:getValue(key .. "#node", nil, self.components, self.i3dMappings)
         local kind = self.xmlFile:getValue(key .. "#kind")
         if node ~= nil and kind ~= nil then
-            local index = self.configurations ~= nil and self.configurations[kind] or 1
+            local index = PlaceableYardColour.getChoice(self.xmlFile, kind, self.configurations ~= nil and self.configurations[kind] or nil)
             local picture = kind .. "_" .. index
             local pictures = self.xmlFile:getValue(key .. "#pictures")
             if pictures ~= nil then
