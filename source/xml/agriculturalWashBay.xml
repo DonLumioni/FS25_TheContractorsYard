@@ -51,6 +51,71 @@
       <pump file="sounds/yardWater/pump.ogg" linkNode="pumpSound" volumeScale="0.65" innerRadius="3" outerRadius="25" fadeIn=".12" fadeOut=".15" />
       <water file="sounds/yardWater/water.ogg" linkNode="spraySound" volumeScale="0.8" innerRadius="4" outerRadius="30" fadeIn=".08" fadeOut=".15" />
     </sounds>
+    <water filename="$data/handTools/kaercher/hds9184M/hds9184MLance.i3d" jet="0|0|0|0" mist="0|0|0|1" forward="0|4">
+      <nozzle position="-2.98 0.4 -1.5" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="-2.98 0.4 0" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 0.4 1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 1 -1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 1 0" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="-2.98 1 1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 1.75 -1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 1.75 0" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 1.75 1.5" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="-2.98 2.55 -1.5" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="-2.98 2.55 0" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 2.55 1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 3.4 -1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 3.4 0" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="-2.98 3.4 1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 4.2 -1.5" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 4.2 0" direction="1 0 0" reach="1.6" />
+      <nozzle position="-2.98 4.2 1.5" direction="1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 0.4 -1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 0.4 0" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 0.4 1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 1 -1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 1 0" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 1 1.5" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 1.75 -1.5" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 1.75 0" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 1.75 1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 2.55 -1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 2.55 0" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 2.55 1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 3.4 -1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 3.4 0" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 3.4 1.5" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 4.2 -1.5" direction="-1 0 0" reach="1.6" mist="true" />
+      <nozzle position="2.98 4.2 0" direction="-1 0 0" reach="1.6" />
+      <nozzle position="2.98 4.2 1.5" direction="-1 0 0" reach="1.6" />
+      <nozzle position="-2.55 5.44 -1.5" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="-2.55 5.44 0" direction="0 -1 0" reach="2" />
+      <nozzle position="-2.55 5.44 1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="-1.7 5.44 -1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="-1.7 5.44 0" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="-1.7 5.44 1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="-0.85 5.44 -1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="-0.85 5.44 0" direction="0 -1 0" reach="2" />
+      <nozzle position="-0.85 5.44 1.5" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="0 5.44 -1.5" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="0 5.44 0" direction="0 -1 0" reach="2" />
+      <nozzle position="0 5.44 1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="0.85 5.44 -1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="0.85 5.44 0" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="0.85 5.44 1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="1.7 5.44 -1.5" direction="0 -1 0" reach="2" />
+      <nozzle position="1.7 5.44 0" direction="0 -1 0" reach="2" />
+      <nozzle position="1.7 5.44 1.5" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="2.55 5.44 -1.5" direction="0 -1 0" reach="2" mist="true" />
+      <nozzle position="2.55 5.44 0" direction="0 -1 0" reach="2" />
+      <nozzle position="2.55 5.44 1.5" direction="0 -1 0" reach="2" />
+      <jet>
+        <effectNode effectNode="0&gt;" materialType="WASHER" fadeTime="0.3" />
+      </jet>
+      <mist>
+        <effectNode effectNode="0&gt;" effectClass="ParticleEffect" particleType="WASHER_WATER" emitCountScale="3500" />
+      </mist>
+    </water>
   </yardWater>
   <yardAward root="itemRoot" translation="3.94 0.932 0.572" rotation="0 0 0">
     <line text="{firm}" height="0" size=".043" width=".32" materialNode="signInk" />

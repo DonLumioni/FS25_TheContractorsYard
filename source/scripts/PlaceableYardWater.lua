@@ -58,6 +58,17 @@ function W.registerXMLPaths(schema,basePath)
         SoundManager.registerSampleXMLPaths(schema,key..".sounds","pump")
         SoundManager.registerSampleXMLPaths(schema,key..".sounds","water")
     end
+    local water=key..".water"
+    schema:register(XMLValueType.STRING,water.."#filename","The game's pressure washer lance")
+    schema:register(XMLValueType.STRING,water.."#jet","Its water jet, child numbers from the root of the file")
+    schema:register(XMLValueType.STRING,water.."#mist","The shape its mist comes from")
+    schema:register(XMLValueType.STRING,water.."#forward","A node whose z axis points where the lance sprays")
+    schema:register(XMLValueType.STRING,water..".nozzle(?)#position","x y z in metres")
+    schema:register(XMLValueType.STRING,water..".nozzle(?)#direction","Where it sprays, x y z")
+    schema:register(XMLValueType.FLOAT,water..".nozzle(?)#reach","Length of the jet in metres")
+    schema:register(XMLValueType.BOOL,water..".nozzle(?)#mist","Mist as well as a jet")
+    EffectManager.registerEffectXMLPaths(schema,water..".jet")
+    EffectManager.registerEffectXMLPaths(schema,water..".mist")
 end
 function W.registerSavegameXMLPaths(schema,basePath)
     schema:register(XMLValueType.FLOAT,basePath.."#buffer","Litres in the wash reservoir")
@@ -71,7 +82,92 @@ function W.registerEventListeners(t)
 end
 local function now() return g_currentMission.time or g_time or 0 end
 local function show(node, enabled) if node ~= nil and node ~= 0 then setVisibility(node, enabled) end end
+local function numbers(text)
+    local v={}
+    for n in string.gmatch(text or "","%S+") do v[#v+1]=tonumber(n) end
+    return v[1] or 0,v[2] or 0,v[3] or 0
+end
+local function findChild(node,path)
+    for i in string.gmatch(path or "","%d+") do
+        local index=tonumber(i)
+        if node==nil or index>=getNumOfChildren(node) then return nil end
+        node=getChildAt(node,index)
+    end
+    return path~=nil and node or nil
+end
+-- Puts a copy of one of the lance's shapes on a nozzle, turned so that it sprays along the nozzle's
+-- z axis. With a reach it is scaled to that length and starts at the nozzle, wherever its own middle is.
+local function putOnNozzle(shape,forward,nozzle,reach)
+    local fx,fy,fz=localDirectionToLocal(shape,forward,0,0,1)
+    local ux,uy,uz=localDirectionToLocal(shape,forward,0,1,0)
+    local sx,sy,sz=getScale(shape)
+    local cx,cy,cz,radius=getShapeBoundingSphere(shape)
+    local node=clone(shape,false,false,false)
+    link(nozzle,node)
+    setTranslation(node,0,0,0)
+    setDirection(node,fx,fy,fz,ux,uy,uz)
+    local start=0
+    if reach~=nil and radius>0.01 then
+        local size=reach/(2*radius)
+        sx,sy,sz=size,size,size
+        start=reach/2
+    end
+    setScale(node,sx,sy,sz)
+    local x,y,z=localToLocal(node,nozzle,cx,cy,cz)
+    setTranslation(node,-x,-y,start-z)
+    return node
+end
+-- The water of the game's own pressure washer. Returns false when the lance is not as expected.
+local function loadWater(self,s,xml,key)
+    if g_effectManager==nil or not xml:hasProperty(key) then return false end
+    local filename=xml:getValue(key.."#filename")
+    if filename==nil or s.spray==nil or s.spray==0 then return false end
+    local lance,requestId=g_i3DManager:loadSharedI3DFile(Utils.getFilename(filename,self.baseDirectory),false,false)
+    s.lanceRequestId=requestId
+    if lance==nil or lance==0 then
+        Logging.warning("TheContractorsYard: the pressure washer's water was not found, the wash bay uses its own pictures")
+        return false
+    end
+    local jet=findChild(lance,xml:getValue(key.."#jet"))
+    local mist=findChild(lance,xml:getValue(key.."#mist"))
+    local forward=findChild(lance,xml:getValue(key.."#forward"))
+    if jet==nil or mist==nil or forward==nil or not getHasClassId(jet,ClassIds.SHAPE) or not getHasClassId(mist,ClassIds.SHAPE) then
+        Logging.warning("TheContractorsYard: the pressure washer looks different, the wash bay uses its own pictures")
+        delete(lance)
+        return false
+    end
+    local effects,jets,mists={},0,0
+    local function load(node,what)
+        for _,effect in ipairs(g_effectManager:loadEffect(xml,key.."."..what,{{node=node}},self,nil)) do
+            effects[#effects+1]=effect
+        end
+    end
+    local parent=getParent(s.spray)
+    xml:iterate(key..".nozzle",function(_,k)
+        local nozzle=createTransformGroup("nozzle")
+        link(parent,nozzle)
+        setTranslation(nozzle,numbers(xml:getValue(k.."#position")))
+        local x,y,z=numbers(xml:getValue(k.."#direction"))
+        if math.abs(y)>0.9 then setDirection(nozzle,x,y,z,0,0,1) else setDirection(nozzle,x,y,z,0,1,0) end
+        local node=putOnNozzle(jet,forward,nozzle,xml:getValue(k.."#reach",1.6))
+        setVisibility(node,false) -- the effect shows it when it starts
+        load(node,"jet")
+        jets=jets+1
+        if xml:getValue(k.."#mist",false) then
+            load(putOnNozzle(mist,forward,nozzle),"mist")
+            mists=mists+1
+        end
+    end)
+    local _,_,_,radius=getShapeBoundingSphere(jet)
+    delete(lance)
+    if #effects==0 then return false end
+    g_effectManager:setEffectTypeInfo(effects,FillType.WATER)
+    s.water=effects
+    Logging.info("TheContractorsYard: wash bay water from the game's pressure washer, %d jets (%.2f m in the game) and %d mists",jets,radius*2,mists)
+    return true
+end
 -- Client-only animated alpha-sprite spray; no new nodes are generated during play.
+-- Only used when the game's own water could not be loaded.
 local function setFrame(s,index)
     if s.phases==nil or #s.phases==0 then return end
     if s.frame==index then return end
@@ -83,13 +179,17 @@ local function applyVisuals(self)
     local s=self.yardWater
     if self.isClient and s.kind=="wash" then
         local washing=s.state==W.STATE.WASHING
-        show(s.spray,washing)
+        show(s.spray,washing and s.water==nil)
+        if s.water~=nil and washing~=(s.waterRuns==true) then
+            s.waterRuns=washing
+            if washing then g_effectManager:startEffects(s.water) else g_effectManager:stopEffects(s.water) end
+        end
         show(s.activeLamp,washing)
         show(s.dryLamp,s.state==W.STATE.DRY)
-        if washing then
+        if washing and s.water==nil then
             if s.frame==nil or s.frame==0 then s.frameMs=0;setFrame(s,1) end
             if s.ready then self:raiseActive() end
-        else
+        elseif s.water==nil then
             setFrame(s,0)
         end
         if s.samples and g_soundManager then
@@ -104,7 +204,7 @@ local function applyVisuals(self)
     end
 end
 local function updateVisuals(self,s,dt)
-    if not self.isClient or s.kind~="wash" or s.state~=W.STATE.WASHING then return end
+    if not self.isClient or s.kind~="wash" or s.state~=W.STATE.WASHING or s.water~=nil then return end
     self:raiseActive()
     if s.phases and #s.phases>0 then
         s.frameMs=(s.frameMs or 0)+math.max(0,dt)
@@ -163,6 +263,7 @@ function W:onLoad(savegame)
                 show(phase,false)
             end
         end
+        loadWater(self,s,xml,key..".water")
         if g_soundManager~=nil and AudioGroup~=nil then
             s.samples={}
             s.samples.pump=g_soundManager:loadSampleFromXML(xml,key..".sounds","pump",self.baseDirectory,self.components,0,AudioGroup.ENVIRONMENT,self.i3dMappings,nil)
@@ -218,6 +319,14 @@ function W:onDelete()
     if self.yardWater~=nil then
         local s=self.yardWater
         s.ready=false
+        if s.water~=nil then
+            g_effectManager:deleteEffects(s.water)
+            s.water=nil
+        end
+        if s.lanceRequestId~=nil then
+            g_i3DManager:releaseSharedI3DFile(s.lanceRequestId)
+            s.lanceRequestId=nil
+        end
         if s.samples and g_soundManager then
             g_soundManager:stopSamples(s.samples)
             g_soundManager:deleteSamples(s.samples)
