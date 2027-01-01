@@ -102,7 +102,7 @@
             <controls triggerNode="doorFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the workshop|the office"/>
+    <yardPrompts lights="workshop lights|office lights"/>
     <workshop><sellingPoint playerTriggerNode="workshopPlayer" sellTriggerNode="workshopArea" ownWorkshop="true"/></workshop>
     <yardWorkshop><sellingPoint playerTriggerNode="salesPlayer" sellTriggerNode="salesArea"/></yardWorkshop>
     <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="16.5" kind="machines"/>

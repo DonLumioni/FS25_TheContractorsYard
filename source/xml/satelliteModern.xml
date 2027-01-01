@@ -51,7 +51,6 @@
     <lights>
         <group triggerNode="lights1"/>
         <group triggerNode="lights2"/>
-        <group triggerNode="lights3"/>
         <group activateTime="18:00" deactivateTime="07:00"/>
         <realLights>
             <low>
@@ -60,12 +59,9 @@
                 <light node="lowLight3" groupIndex="2"/>
                 <light node="lowLight4" groupIndex="3"/>
                 <light node="lowLight5" groupIndex="3"/>
-                <light node="lowLight6" groupIndex="4"/>
-                <light node="lowLight7" groupIndex="4"/>
                 <light node="glowLow1" groupIndex="1"/>
                 <light node="glowLow2" groupIndex="2"/>
                 <light node="glowLow3" groupIndex="3"/>
-                <light node="glowLow4" groupIndex="4"/>
             </low>
             <high>
                 <light node="light1" groupIndex="1"/>
@@ -75,13 +71,10 @@
                 <light node="light5" groupIndex="2"/>
                 <light node="light6" groupIndex="3"/>
                 <light node="light7" groupIndex="3"/>
-                <light node="light8" groupIndex="4"/>
-                <light node="light9" groupIndex="4"/>
-                <light node="light10" groupIndex="4"/>
+                <light node="light8" groupIndex="3"/>
                 <light node="glow1" groupIndex="1"/>
                 <light node="glow2" groupIndex="2"/>
                 <light node="glow3" groupIndex="3"/>
-                <light node="glow4" groupIndex="4"/>
             </high>
         </realLights>
     </lights>
@@ -103,7 +96,11 @@
             <controls triggerNode="doorToiletTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the office|the kitchen|the lockers and the toilet"/>
+    <yardPrompts lights="office lights|kitchen lights"/>
+    <yardAutoLights>
+        <room from="2.36 -0.2 -3.3" to="3.96 2.7 -0.04"><high node="light9"/><low node="lowLight6"/><high node="glow4"/><low node="glowLow4"/></room>
+        <room from="3.96 -0.2 -3.3" to="5.8 2.7 -0.04"><high node="light10"/><low node="lowLight7"/><high node="glow5"/><low node="glowLow5"/></room>
+    </yardAutoLights>
     <yardLogo root="itemRoot">
         <face shape="generic" show="generic" translation="-1.37 2.67 5.026" rotation="0 0 0" scale="0.33 0.33 1"/>
         <face shape="logo" show="player" translation="-1.37 2.67 5.026" rotation="0 0 0" scale="0.33 0.33 1"/>
@@ -119,7 +116,7 @@
         <item filename="xml/plant.xml" translation="-5.2 0.031 2.7" turn="0"/>
         <item filename="xml/wallTv.xml" translation="2.29 0.031 0.6" turn="-90"/>
         <item filename="xml/printer.xml" translation="1.95 0.031 0.6" turn="-90"/>
-        <item filename="xml/coatStand.xml" translation="-5.3 0.031 -0.7" turn="90"/>
+        <item filename="xml/coatStand.xml" translation="-5.3 0.031 -0.7" turn="90" forShow="true"/>
         <item filename="xml/waterCooler.xml" translation="2.05 0.031 -2.85" turn="-90"/>
         <item filename="xml/wasteBin.xml" translation="-2.45 0.031 -2.5" turn="0"/>
         <item filename="xml/wallClock.xml" translation="-1.75 0.031 3.17" turn="180"/>
@@ -149,47 +146,48 @@
         <i3dMapping id="doorToiletTrigger" node="0>11"/>
         <i3dMapping id="lights1" node="0>12"/>
         <i3dMapping id="lights2" node="0>13"/>
-        <i3dMapping id="lights3" node="0>14"/>
-        <i3dMapping id="levelStart" node="0>15"/>
-        <i3dMapping id="clearStart" node="0>16"/>
-        <i3dMapping id="indoorStart" node="0>17"/>
-        <i3dMapping id="testHouseStart" node="0>18"/>
-        <i3dMapping id="updateStart" node="0>19"/>
-        <i3dMapping id="levelWidth" node="0>15|0"/>
-        <i3dMapping id="levelHeight" node="0>15|1"/>
-        <i3dMapping id="clearWidth" node="0>16|0"/>
-        <i3dMapping id="clearHeight" node="0>16|1"/>
-        <i3dMapping id="indoorWidth" node="0>17|0"/>
-        <i3dMapping id="indoorHeight" node="0>17|1"/>
-        <i3dMapping id="green" node="0>0|7"/>
+        <i3dMapping id="levelStart" node="0>14"/>
+        <i3dMapping id="clearStart" node="0>15"/>
+        <i3dMapping id="indoorStart" node="0>16"/>
+        <i3dMapping id="testHouseStart" node="0>17"/>
+        <i3dMapping id="updateStart" node="0>18"/>
+        <i3dMapping id="levelWidth" node="0>14|0"/>
+        <i3dMapping id="levelHeight" node="0>14|1"/>
+        <i3dMapping id="clearWidth" node="0>15|0"/>
+        <i3dMapping id="clearHeight" node="0>15|1"/>
+        <i3dMapping id="indoorWidth" node="0>16|0"/>
+        <i3dMapping id="indoorHeight" node="0>16|1"/>
+        <i3dMapping id="green" node="0>0|10"/>
         <i3dMapping id="doorFront1_green" node="0>4|0"/>
-        <i3dMapping id="brick" node="0>0|1"/>
-        <i3dMapping id="testHouseEnd" node="0>18|0"/>
-        <i3dMapping id="updateEnd" node="0>19|0"/>
-        <i3dMapping id="light1" node="0>20|0"/>
-        <i3dMapping id="light2" node="0>20|1"/>
-        <i3dMapping id="light3" node="0>20|2"/>
-        <i3dMapping id="light4" node="0>20|3"/>
-        <i3dMapping id="light5" node="0>20|4"/>
-        <i3dMapping id="light6" node="0>20|5"/>
-        <i3dMapping id="light7" node="0>20|6"/>
-        <i3dMapping id="light8" node="0>20|7"/>
-        <i3dMapping id="light9" node="0>20|8"/>
-        <i3dMapping id="light10" node="0>20|9"/>
-        <i3dMapping id="lowLight1" node="0>20|10"/>
-        <i3dMapping id="lowLight2" node="0>20|11"/>
-        <i3dMapping id="lowLight3" node="0>20|12"/>
-        <i3dMapping id="lowLight4" node="0>20|13"/>
-        <i3dMapping id="lowLight5" node="0>20|14"/>
-        <i3dMapping id="lowLight6" node="0>20|15"/>
-        <i3dMapping id="lowLight7" node="0>20|16"/>
-        <i3dMapping id="glow1" node="0>21|0"/>
-        <i3dMapping id="glow2" node="0>21|1"/>
-        <i3dMapping id="glow3" node="0>21|2"/>
-        <i3dMapping id="glow4" node="0>21|3"/>
-        <i3dMapping id="glowLow1" node="0>21|4"/>
-        <i3dMapping id="glowLow2" node="0>21|5"/>
-        <i3dMapping id="glowLow3" node="0>21|6"/>
-        <i3dMapping id="glowLow4" node="0>21|7"/>
+        <i3dMapping id="brick" node="0>0|4"/>
+        <i3dMapping id="testHouseEnd" node="0>17|0"/>
+        <i3dMapping id="updateEnd" node="0>18|0"/>
+        <i3dMapping id="light1" node="0>19|0"/>
+        <i3dMapping id="light2" node="0>19|1"/>
+        <i3dMapping id="light3" node="0>19|2"/>
+        <i3dMapping id="light4" node="0>19|3"/>
+        <i3dMapping id="light5" node="0>19|4"/>
+        <i3dMapping id="light6" node="0>19|5"/>
+        <i3dMapping id="light7" node="0>19|6"/>
+        <i3dMapping id="light8" node="0>19|7"/>
+        <i3dMapping id="light9" node="0>19|8"/>
+        <i3dMapping id="light10" node="0>19|9"/>
+        <i3dMapping id="lowLight1" node="0>19|10"/>
+        <i3dMapping id="lowLight2" node="0>19|11"/>
+        <i3dMapping id="lowLight3" node="0>19|12"/>
+        <i3dMapping id="lowLight4" node="0>19|13"/>
+        <i3dMapping id="lowLight5" node="0>19|14"/>
+        <i3dMapping id="lowLight6" node="0>19|15"/>
+        <i3dMapping id="lowLight7" node="0>19|16"/>
+        <i3dMapping id="glow1" node="0>20|0"/>
+        <i3dMapping id="glow2" node="0>20|1"/>
+        <i3dMapping id="glow3" node="0>20|2"/>
+        <i3dMapping id="glow4" node="0>20|3"/>
+        <i3dMapping id="glow5" node="0>20|4"/>
+        <i3dMapping id="glowLow1" node="0>20|5"/>
+        <i3dMapping id="glowLow2" node="0>20|6"/>
+        <i3dMapping id="glowLow3" node="0>20|7"/>
+        <i3dMapping id="glowLow4" node="0>20|8"/>
+        <i3dMapping id="glowLow5" node="0>20|9"/>
     </i3dMappings>
 </placeable>

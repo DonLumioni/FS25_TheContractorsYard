@@ -119,7 +119,7 @@
             <controls triggerNode="shutterFront4Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the workshop|the office and the parts|the stores"/>
+    <yardPrompts lights="workshop lights|office and parts lights|stores lights"/>
     <workshop><sellingPoint playerTriggerNode="workshopPlayer" sellTriggerNode="workshopArea" ownWorkshop="true"/></workshop>
     <yardWorkshop><sellingPoint playerTriggerNode="salesPlayer" sellTriggerNode="salesArea"/></yardWorkshop>
     <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="30.6" kind="all"/>

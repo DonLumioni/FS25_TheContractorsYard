@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DonLumioni</author>
-    <version>0.3.17.1</version>
+    <version>0.3.18.0</version>
     <title><en>The Contractors Yard</en></title>
     <description><en>Buildings for a contractor's yard: two main offices, two satellite offices, two engineers' workshops, two supplies warehouses, two buildings with both under one roof, and a chill-out building. New machines can be delivered straight to a workshop, and shelves take in the supplies of Advanced Damage System. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name. Two additional development facilities: agricultural drive-through wash bay and metered MWC-250 water connection.</en></description>
     <iconFilename>icon.dds</iconFilename>
@@ -17,6 +17,7 @@
         <storeItem xmlFilename="xml/comboStone.xml"/>
         <storeItem xmlFilename="xml/satelliteModern.xml"/>
         <storeItem xmlFilename="xml/satelliteStone.xml"/>
+        <storeItem xmlFilename="xml/satelliteStoneLarge.xml"/>
         <storeItem xmlFilename="xml/officeBuilding.xml"/>
         <storeItem xmlFilename="xml/officeMedium.xml"/>
         <storeItem xmlFilename="xml/officeSmall.xml"/>
@@ -40,6 +41,7 @@
         <specialization name="yardFurnished" className="PlaceableYardFurnished" filename="scripts/PlaceableYardFurnished.lua"/>
         <specialization name="yardMap" className="PlaceableYardMap" filename="scripts/PlaceableYardMap.lua"/>
         <specialization name="yardPrompts" className="PlaceableYardPrompts" filename="scripts/PlaceableYardPrompts.lua"/>
+        <specialization name="yardAutoLights" className="PlaceableYardAutoLights" filename="scripts/PlaceableYardAutoLights.lua"/>
         <specialization name="yardWorkshop" className="PlaceableYardWorkshop" filename="scripts/PlaceableYardWorkshop.lua"/>
         <specialization name="yardDelivery" className="PlaceableYardDelivery" filename="scripts/PlaceableYardDelivery.lua"/>
         <specialization name="yardStandingSpot" className="PlaceableYardStandingSpot" filename="scripts/PlaceableYardStandingSpot.lua"/>
@@ -50,7 +52,7 @@
     </placeableSpecializations>
     <placeableTypes>
         <type name="officeBuilding" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardMap"/></type>
-        <type name="yardFurnished" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/></type>
+        <type name="yardFurnished" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardAutoLights"/></type>
         <type name="yardWorkshop" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="workshop"/><specialization name="yardWorkshop"/><specialization name="yardLift"/><specialization name="yardCrane"/><specialization name="yardDelivery"/></type>
         <type name="yardSupplies" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="silo"/><specialization name="objectStorage"/><specialization name="yardStandingSpot"/><specialization name="yardDelivery"/></type>
         <type name="yardWorkshopSupplies" parent="simplePlaceable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua"><specialization name="yardColour"/><specialization name="yardLogo"/><specialization name="yardAward"/><specialization name="yardFurnished"/><specialization name="yardMap"/><specialization name="yardPrompts"/><specialization name="yardUpgrades"/><specialization name="workshop"/><specialization name="yardWorkshop"/><specialization name="yardLift"/><specialization name="yardCrane"/><specialization name="silo"/><specialization name="objectStorage"/><specialization name="yardStandingSpot"/><specialization name="yardDelivery"/></type>

@@ -133,6 +133,14 @@ function PlaceableYardFurnished:loadFromXMLFile(xmlFile, key)
     if #places == 0 then
         return
     end
+    -- a wardrobe that has since become only for show is so in the buildings that stand already, too
+    for _, place in ipairs(places) do
+        for _, piece in ipairs(self.yardFurniture or {}) do
+            if piece.forShow and piece.place.name == place.name and piece.place.translation == place.translation then
+                place.forShow = true
+            end
+        end
+    end
     self.yardSavedPlaces = places
     local directory = PlaceableYardFurnished.getFurnitureDirectory()
     if self.yardFurniture ~= nil and directory ~= nil then
@@ -389,6 +397,11 @@ function PlaceableYardFurnished:placeOfficeFurniture()
         data:setPosition(piece.x, piece.y, piece.z)
         data:setRotation(0, piece.turn, 0)
         data:setOwnerFarmId(farmId)
+        -- a rug that comes with a building has any of its colours
+        local rugColours = storeItem.configurations ~= nil and storeItem.configurations["officeRug"] or nil
+        if rugColours ~= nil and #rugColours > 0 then
+            data:setConfigurations({ officeRug = math.random(#rugColours) })
+        end
         data:load(onLoaded, PlaceableYardFurnished)
     end
     placeNext()

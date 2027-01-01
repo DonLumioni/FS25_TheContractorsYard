@@ -55,18 +55,17 @@
                 <light node="light1" groupIndex="1"/>
                 <light node="light2" groupIndex="1"/>
                 <light node="light3" groupIndex="1"/>
-                <light node="light4" groupIndex="1"/>
+                <light node="light4" groupIndex="2"/>
                 <light node="light5" groupIndex="2"/>
                 <light node="light6" groupIndex="2"/>
                 <light node="light7" groupIndex="2"/>
                 <light node="light8" groupIndex="2"/>
-                <light node="light9" groupIndex="2"/>
+                <light node="light9" groupIndex="3"/>
                 <light node="light10" groupIndex="3"/>
-                <light node="light11" groupIndex="3"/>
+                <light node="light11" groupIndex="4"/>
                 <light node="light12" groupIndex="4"/>
                 <light node="light13" groupIndex="4"/>
                 <light node="light14" groupIndex="4"/>
-                <light node="light15" groupIndex="4"/>
                 <light node="glow1" groupIndex="1"/>
                 <light node="glow2" groupIndex="2"/>
                 <light node="glow3" groupIndex="3"/>
@@ -104,7 +103,10 @@
             <controls triggerNode="managerDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="downstairs|office|games room"/>
+    <yardPrompts lights="downstairs lights|office lights|games room lights"/>
+    <yardAutoLights>
+        <room from="-9.2 -0.2 1.74" to="-7.06 2.6 3.8"><high node="light15"/><low node="lowLight7"/><high node="glow5"/><low node="glowLow5"/></room>
+    </yardAutoLights>
     <yardLogo root="itemRoot">
         <face shape="generic" show="generic" translation="-8.14 2.82 4.03" rotation="0 0 0" scale="0.5 0.5 1"/>
         <face shape="logo" show="player" translation="-8.14 2.82 4.03" rotation="0 0 0" scale="0.5 0.5 1"/>
@@ -207,7 +209,7 @@
     </yardFurniture>
     <i3dMappings>
         <i3dMapping id="itemRoot" node="0>"/>
-        <i3dMapping id="signGold" node="0>0|4"/>
+        <i3dMapping id="signGold" node="0>0|5"/>
         <i3dMapping id="frontDoor" node="0>4"/>
         <i3dMapping id="yardDoor" node="0>5"/>
         <i3dMapping id="mainOfficeDoor" node="0>6"/>
@@ -264,13 +266,16 @@
         <i3dMapping id="lowLight4" node="0>28|18"/>
         <i3dMapping id="lowLight5" node="0>28|19"/>
         <i3dMapping id="lowLight6" node="0>28|20"/>
+        <i3dMapping id="lowLight7" node="0>28|21"/>
         <i3dMapping id="glow1" node="0>29|0"/>
         <i3dMapping id="glow2" node="0>29|1"/>
         <i3dMapping id="glow3" node="0>29|2"/>
         <i3dMapping id="glow4" node="0>29|3"/>
-        <i3dMapping id="glowLow1" node="0>29|4"/>
-        <i3dMapping id="glowLow2" node="0>29|5"/>
-        <i3dMapping id="glowLow3" node="0>29|6"/>
-        <i3dMapping id="glowLow4" node="0>29|7"/>
+        <i3dMapping id="glow5" node="0>29|4"/>
+        <i3dMapping id="glowLow1" node="0>29|5"/>
+        <i3dMapping id="glowLow2" node="0>29|6"/>
+        <i3dMapping id="glowLow3" node="0>29|7"/>
+        <i3dMapping id="glowLow4" node="0>29|8"/>
+        <i3dMapping id="glowLow5" node="0>29|9"/>
     </i3dMappings>
 </placeable>

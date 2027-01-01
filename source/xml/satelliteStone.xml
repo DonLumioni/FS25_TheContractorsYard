@@ -12,7 +12,7 @@
         <species>PLACEABLE</species>
         <category>misc</category>
         <canBeSold>true</canBeSold>
-        <showInStore>true</showInStore>
+        <showInStore>false</showInStore>
         <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
     </storeData>
     <yardFurnitureConfigurations title="Furniture">
@@ -85,7 +85,7 @@
             <controls triggerNode="doorToiletTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the office|the kitchen|the lockers and the toilet"/>
+    <yardPrompts lights="office lights|kitchen lights|lockers and toilet lights"/>
     <yardLogo root="itemRoot">
         <face shape="generic" show="generic" translation="1.85 1.6 3.056" rotation="0 0 0" scale="0.48 0.48 1"/>
         <face shape="logo" show="player" translation="1.85 1.6 3.056" rotation="0 0 0" scale="0.48 0.48 1"/>
@@ -101,7 +101,7 @@
         <item filename="xml/meetingChair.xml" translation="-0.7 0.031 -2.1" turn="20"/>
         <item filename="xml/rug.xml" translation="-0.95 0.031 -0.05" turn="0"/>
         <item filename="xml/coffeeTable.xml" translation="-1.65 0.031 0.85" turn="0"/>
-        <item filename="xml/coatStand.xml" translation="-4.15 0.031 -0.85" turn="90"/>
+        <item filename="xml/coatStand.xml" translation="-4.15 0.031 -0.85" turn="90" forShow="true"/>
         <item filename="xml/plant.xml" translation="-4.1 0.031 2.2" turn="0"/>
         <item filename="xml/wallClock.xml" translation="1.49 0.031 -0.12" turn="-90"/>
         <item filename="xml/extinguisher.xml" translation="0.85 0.031 2.38" turn="180"/>

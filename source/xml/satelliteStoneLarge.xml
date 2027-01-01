@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<placeable type="yardFurnished">
+    <storeData>
+        <name>Stone satellite office</name>
+        <functions><function>A small site office in an old stone cottage, 12 x 6 m, for a second yard or a far corner of the farm: an office with two desks, a kitchen, a cloak room and a toilet under oak beams and a slate roof. Lights in the cloak room and the toilet come on by themselves. Customise: with its furniture or empty.</function></functions>
+        <image>images/satelliteStoneLarge.dds</image>
+        <price>48000</price>
+        <dailyUpkeep>10</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>misc</category>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <brush><type>placeable</type><category>buildings</category><tab>contractorsYard</tab></brush>
+    </storeData>
+    <yardFurnitureConfigurations title="Furniture">
+        <yardFurnitureConfiguration name="Furnished" price="10000" saveId="yardFurnished" isDefault="true"/>
+        <yardFurnitureConfiguration name="Empty" saveId="yardEmpty"/>
+    </yardFurnitureConfigurations>
+    <base>
+        <filename>i3d/satelliteStoneLarge.i3d</filename>
+        <canBeDeleted>true</canBeDeleted>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas><testArea startNode="testHouseStart" endNode="testHouseEnd"/></testAreas>
+    </placement>
+    <clearAreas><clearArea startNode="clearStart" widthNode="clearWidth" heightNode="clearHeight"/></clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="5" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas><levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete"/></levelAreas>
+    </leveling>
+    <indoorAreas><indoorArea startNode="indoorStart" widthNode="indoorWidth" heightNode="indoorHeight"/></indoorAreas>
+    <tipOcclusionUpdateAreas><tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd"/></tipOcclusionUpdateAreas>
+    <ai><updateAreas><updateArea startNode="updateStart" endNode="updateEnd"/></updateAreas></ai>
+    <lights>
+        <group triggerNode="lights1"/>
+        <group triggerNode="lights2"/>
+        <group activateTime="18:00" deactivateTime="07:00"/>
+        <realLights>
+            <low>
+                <light node="lowLight1" groupIndex="1"/>
+                <light node="lowLight2" groupIndex="1"/>
+                <light node="lowLight3" groupIndex="2"/>
+                <light node="lowLight4" groupIndex="2"/>
+                <light node="lowLight5" groupIndex="3"/>
+                <light node="lowLight6" groupIndex="3"/>
+                <light node="glowLow1" groupIndex="1"/>
+                <light node="glowLow2" groupIndex="2"/>
+                <light node="glowLow3" groupIndex="3"/>
+            </low>
+            <high>
+                <light node="light1" groupIndex="1"/>
+                <light node="light2" groupIndex="1"/>
+                <light node="light3" groupIndex="2"/>
+                <light node="light4" groupIndex="2"/>
+                <light node="light5" groupIndex="3"/>
+                <light node="light6" groupIndex="3"/>
+                <light node="glow1" groupIndex="1"/>
+                <light node="glow2" groupIndex="2"/>
+                <light node="glow3" groupIndex="3"/>
+            </high>
+        </realLights>
+    </lights>
+    <animatedObjects>
+        <animatedObject saveId="doorFront1">
+            <animation duration="1.2"><part node="doorFront1"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 88 0"/></part></animation>
+            <controls triggerNode="doorFront1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="doorKitchen">
+            <animation duration="1.2"><part node="doorKitchen"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -88 0"/></part></animation>
+            <controls triggerNode="doorKitchenTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="doorLockers">
+            <animation duration="1.2"><part node="doorLockers"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -88 0"/></part></animation>
+            <controls triggerNode="doorLockersTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+        <animatedObject saveId="doorToilet">
+            <animation duration="1.2"><part node="doorToilet"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -88 0"/></part></animation>
+            <controls triggerNode="doorToiletTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
+        </animatedObject>
+    </animatedObjects>
+    <yardPrompts lights="office lights|kitchen lights"/>
+    <yardAutoLights>
+        <room from="0.56 -0.2 -2.6" to="3.06 2.8 -0.44"><high node="light7"/><low node="lowLight7"/><high node="glow4"/><low node="glowLow4"/></room>
+        <room from="3.06 -0.2 -2.6" to="5.6 2.8 -0.44"><high node="light8"/><low node="lowLight8"/><high node="glow5"/><low node="glowLow5"/></room>
+    </yardAutoLights>
+    <yardLogo root="itemRoot">
+        <face shape="generic" show="generic" translation="0.85 1.6 3.056" rotation="0 0 0" scale="0.48 0.48 1"/>
+        <face shape="logo" show="player" translation="0.85 1.6 3.056" rotation="0 0 0" scale="0.48 0.48 1"/>
+    </yardLogo>
+    <yardFurniture>
+        <item filename="xml/computerDesk.xml" translation="-3.7 0.031 -1.98" turn="0"/>
+        <item filename="xml/officeChair.xml" translation="-3.7 0.031 -1.08" turn="180"/>
+        <item filename="xml/jobBoard.xml" translation="-1.65 0.031 -2.45" turn="0"/>
+        <item filename="xml/bookcase.xml" translation="-0.28 0.031 -2.24" turn="0"/>
+        <item filename="xml/sofaTwo.xml" translation="-2.7 0.031 1.97" turn="180"/>
+        <item filename="xml/financeDesk.xml" translation="-5.05 0.031 0.62" turn="90"/>
+        <item filename="xml/officeChair.xml" translation="-4.2 0.031 0.62" turn="-90"/>
+        <item filename="xml/meetingChair.xml" translation="-1.7 0.031 -2.1" turn="20"/>
+        <item filename="xml/rug.xml" translation="-1.95 0.031 -0.05" turn="0"/>
+        <item filename="xml/coffeeTable.xml" translation="-2.65 0.031 0.85" turn="0"/>
+        <item filename="xml/coatStand.xml" translation="-5.15 0.031 -0.85" turn="90" forShow="true"/>
+        <item filename="xml/plant.xml" translation="-5.05 0.031 2.1" turn="0"/>
+        <item filename="xml/wallClock.xml" translation="0.49 0.031 -0.12" turn="-90"/>
+        <item filename="xml/extinguisher.xml" translation="-0.15 0.031 2.38" turn="180"/>
+        <item filename="xml/diningTable.xml" translation="3 0.031 2" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="2.7 0.031 1.45" turn="0"/>
+        <item filename="xml/diningChair.xml" translation="3.3 0.031 1.45" turn="0"/>
+        <item filename="xml/fridgeCream.xml" translation="1.2 0.031 0" turn="0"/>
+        <item filename="xml/butlerSink.xml" translation="2.25 0.031 -0.04" turn="0"/>
+        <item filename="xml/rangeCooker.xml" translation="3.35 0.031 0" turn="0"/>
+        <item filename="xml/kitchenDrawers.xml" translation="4.45 0.031 -0.02" turn="0"/>
+        <item filename="xml/kitchenDresser.xml" translation="5.18 0.031 1.78" turn="-90"/>
+        <item filename="xml/lockers.xml" translation="1.8 0.031 -2.2" turn="0"/>
+        <item filename="xml/toiletPan.xml" translation="4.3 0.031 -2.11" turn="0"/>
+        <item filename="xml/washbasin.xml" translation="5.18 0.031 -1.3" turn="-90"/>
+    </yardFurniture>
+    <i3dMappings>
+        <i3dMapping id="itemRoot" node="0>"/>
+        <i3dMapping id="doorFront1" node="0>4"/>
+        <i3dMapping id="doorKitchen" node="0>5"/>
+        <i3dMapping id="doorLockers" node="0>6"/>
+        <i3dMapping id="doorToilet" node="0>7"/>
+        <i3dMapping id="doorFront1Trigger" node="0>8"/>
+        <i3dMapping id="doorKitchenTrigger" node="0>9"/>
+        <i3dMapping id="doorLockersTrigger" node="0>10"/>
+        <i3dMapping id="doorToiletTrigger" node="0>11"/>
+        <i3dMapping id="lights1" node="0>12"/>
+        <i3dMapping id="lights2" node="0>13"/>
+        <i3dMapping id="levelStart" node="0>14"/>
+        <i3dMapping id="clearStart" node="0>15"/>
+        <i3dMapping id="indoorStart" node="0>16"/>
+        <i3dMapping id="testHouseStart" node="0>17"/>
+        <i3dMapping id="updateStart" node="0>18"/>
+        <i3dMapping id="levelWidth" node="0>14|0"/>
+        <i3dMapping id="levelHeight" node="0>14|1"/>
+        <i3dMapping id="clearWidth" node="0>15|0"/>
+        <i3dMapping id="clearHeight" node="0>15|1"/>
+        <i3dMapping id="indoorWidth" node="0>16|0"/>
+        <i3dMapping id="indoorHeight" node="0>16|1"/>
+        <i3dMapping id="testHouseEnd" node="0>17|0"/>
+        <i3dMapping id="updateEnd" node="0>18|0"/>
+        <i3dMapping id="light1" node="0>19|0"/>
+        <i3dMapping id="light2" node="0>19|1"/>
+        <i3dMapping id="light3" node="0>19|2"/>
+        <i3dMapping id="light4" node="0>19|3"/>
+        <i3dMapping id="light5" node="0>19|4"/>
+        <i3dMapping id="light6" node="0>19|5"/>
+        <i3dMapping id="light7" node="0>19|6"/>
+        <i3dMapping id="light8" node="0>19|7"/>
+        <i3dMapping id="lowLight1" node="0>19|8"/>
+        <i3dMapping id="lowLight2" node="0>19|9"/>
+        <i3dMapping id="lowLight3" node="0>19|10"/>
+        <i3dMapping id="lowLight4" node="0>19|11"/>
+        <i3dMapping id="lowLight5" node="0>19|12"/>
+        <i3dMapping id="lowLight6" node="0>19|13"/>
+        <i3dMapping id="lowLight7" node="0>19|14"/>
+        <i3dMapping id="lowLight8" node="0>19|15"/>
+        <i3dMapping id="glow1" node="0>20|0"/>
+        <i3dMapping id="glow2" node="0>20|1"/>
+        <i3dMapping id="glow3" node="0>20|2"/>
+        <i3dMapping id="glow4" node="0>20|3"/>
+        <i3dMapping id="glow5" node="0>20|4"/>
+        <i3dMapping id="glowLow1" node="0>20|5"/>
+        <i3dMapping id="glowLow2" node="0>20|6"/>
+        <i3dMapping id="glowLow3" node="0>20|7"/>
+        <i3dMapping id="glowLow4" node="0>20|8"/>
+        <i3dMapping id="glowLow5" node="0>20|9"/>
+    </i3dMappings>
+</placeable>

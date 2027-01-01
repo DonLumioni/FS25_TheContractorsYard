@@ -80,21 +80,19 @@
                 <light node="light1" groupIndex="1"/>
                 <light node="light2" groupIndex="1"/>
                 <light node="light3" groupIndex="1"/>
-                <light node="light4" groupIndex="1"/>
-                <light node="light5" groupIndex="1"/>
+                <light node="light4" groupIndex="2"/>
+                <light node="light5" groupIndex="2"/>
                 <light node="light6" groupIndex="2"/>
-                <light node="light7" groupIndex="2"/>
-                <light node="light8" groupIndex="2"/>
-                <light node="light9" groupIndex="3"/>
-                <light node="light10" groupIndex="3"/>
-                <light node="light11" groupIndex="4"/>
-                <light node="light12" groupIndex="4"/>
+                <light node="light7" groupIndex="3"/>
+                <light node="light8" groupIndex="3"/>
+                <light node="light9" groupIndex="4"/>
+                <light node="light10" groupIndex="4"/>
+                <light node="light11" groupIndex="5"/>
+                <light node="light12" groupIndex="5"/>
                 <light node="light13" groupIndex="5"/>
                 <light node="light14" groupIndex="5"/>
                 <light node="light15" groupIndex="5"/>
                 <light node="light16" groupIndex="5"/>
-                <light node="light17" groupIndex="5"/>
-                <light node="light18" groupIndex="5"/>
                 <light node="glow1" groupIndex="1"/>
                 <light node="glow2" groupIndex="2"/>
                 <light node="glow3" groupIndex="3"/>
@@ -157,7 +155,11 @@
             <controls triggerNode="boardroomDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="reception|operations office|boardroom and manager's office|canteen and boot room"/>
+    <yardPrompts lights="reception lights|office lights|boardroom and manager's office lights|canteen and boot room lights"/>
+    <yardAutoLights>
+        <room from="-6.05 -0.2 -6" to="-3 2.8 -1.62"><high node="light17"/><low node="lowLight9"/><high node="glow6"/><low node="glowLow6"/></room>
+        <room from="-3 -0.2 -6" to="0.05 2.8 -1.62"><high node="light18"/><low node="lowLight10"/><high node="glow7"/><low node="glowLow7"/></room>
+    </yardAutoLights>
     <yardLogo root="itemRoot">
         <face shape="generic" show="generic" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
         <face shape="logo" show="player" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
@@ -384,15 +386,21 @@
         <i3dMapping id="lowLight6" node="0>41|23"/>
         <i3dMapping id="lowLight7" node="0>41|24"/>
         <i3dMapping id="lowLight8" node="0>41|25"/>
+        <i3dMapping id="lowLight9" node="0>41|26"/>
+        <i3dMapping id="lowLight10" node="0>41|27"/>
         <i3dMapping id="glow1" node="0>42|0"/>
         <i3dMapping id="glow2" node="0>42|1"/>
         <i3dMapping id="glow3" node="0>42|2"/>
         <i3dMapping id="glow4" node="0>42|3"/>
         <i3dMapping id="glow5" node="0>42|4"/>
-        <i3dMapping id="glowLow1" node="0>42|5"/>
-        <i3dMapping id="glowLow2" node="0>42|6"/>
-        <i3dMapping id="glowLow3" node="0>42|7"/>
-        <i3dMapping id="glowLow4" node="0>42|8"/>
-        <i3dMapping id="glowLow5" node="0>42|9"/>
+        <i3dMapping id="glow6" node="0>42|5"/>
+        <i3dMapping id="glow7" node="0>42|6"/>
+        <i3dMapping id="glowLow1" node="0>42|7"/>
+        <i3dMapping id="glowLow2" node="0>42|8"/>
+        <i3dMapping id="glowLow3" node="0>42|9"/>
+        <i3dMapping id="glowLow4" node="0>42|10"/>
+        <i3dMapping id="glowLow5" node="0>42|11"/>
+        <i3dMapping id="glowLow6" node="0>42|12"/>
+        <i3dMapping id="glowLow7" node="0>42|13"/>
     </i3dMappings>
 </placeable>

@@ -63,6 +63,7 @@ function W.registerXMLPaths(schema,basePath)
     schema:register(XMLValueType.STRING,water.."#jet","Its water jet, child numbers from the root of the file")
     schema:register(XMLValueType.STRING,water.."#mist","The shape its mist comes from")
     schema:register(XMLValueType.STRING,water.."#forward","A node whose z axis points where the lance sprays")
+    schema:register(XMLValueType.INT,water.."#strands","Jets on each nozzle, 1 to 3")
     schema:register(XMLValueType.STRING,water..".nozzle(?)#position","x y z in metres")
     schema:register(XMLValueType.STRING,water..".nozzle(?)#direction","Where it sprays, x y z")
     schema:register(XMLValueType.FLOAT,water..".nozzle(?)#reach","Length of the jet in metres")
@@ -96,8 +97,10 @@ local function findChild(node,path)
     return path~=nil and node or nil
 end
 -- Puts a copy of one of the lance's shapes on a nozzle, turned so that it sprays along the nozzle's
--- z axis. With a reach it is scaled to that length and starts at the nozzle, wherever its own middle is.
-local function putOnNozzle(shape,forward,nozzle,reach)
+-- z axis. With a reach it is scaled to that length and starts at the tip of the nozzle. The game's jet is
+-- drawn from its own origin, so that point goes on the tip; only a jet drawn round its middle is moved by
+-- its middle. turn rolls it about the direction it sprays in.
+local function putOnNozzle(shape,forward,nozzle,reach,turn)
     local fx,fy,fz=localDirectionToLocal(shape,forward,0,0,1)
     local ux,uy,uz=localDirectionToLocal(shape,forward,0,1,0)
     local sx,sy,sz=getScale(shape)
@@ -106,16 +109,26 @@ local function putOnNozzle(shape,forward,nozzle,reach)
     link(nozzle,node)
     setTranslation(node,0,0,0)
     setDirection(node,fx,fy,fz,ux,uy,uz)
-    local start=0
     if reach~=nil and radius>0.01 then
         local size=reach/(2*radius)
         sx,sy,sz=size,size,size
-        start=reach/2
     end
     setScale(node,sx,sy,sz)
     local x,y,z=localToLocal(node,nozzle,cx,cy,cz)
-    setTranslation(node,-x,-y,start-z)
-    return node
+    local fromTip=false
+    if reach==nil then
+        setTranslation(node,-x,-y,-z)
+    else
+        fromTip=z>reach*0.45 and z<reach*0.55
+        if not fromTip then setTranslation(node,-x,-y,reach/2-z) end
+    end
+    if turn~=nil and turn~=0 then
+        local roll=createTransformGroup("roll")
+        link(nozzle,roll)
+        setRotation(roll,0,0,turn)
+        link(roll,node)
+    end
+    return node,fromTip
 end
 -- The water of the game's own pressure washer. Returns false when the lance is not as expected.
 local function loadWater(self,s,xml,key)
@@ -143,15 +156,21 @@ local function loadWater(self,s,xml,key)
         end
     end
     local parent=getParent(s.spray)
+    local strands=math.max(1,math.min(3,xml:getValue(key.."#strands",1)))
+    local fromTip=false
     xml:iterate(key..".nozzle",function(_,k)
         local nozzle=createTransformGroup("nozzle")
         link(parent,nozzle)
         setTranslation(nozzle,numbers(xml:getValue(k.."#position")))
         local x,y,z=numbers(xml:getValue(k.."#direction"))
         if math.abs(y)>0.9 then setDirection(nozzle,x,y,z,0,0,1) else setDirection(nozzle,x,y,z,0,1,0) end
-        local node=putOnNozzle(jet,forward,nozzle,xml:getValue(k.."#reach",1.6))
-        setVisibility(node,false) -- the effect shows it when it starts
-        load(node,"jet")
+        -- more than one strand on a nozzle, each rolled a bit further, makes a fuller jet
+        for strand=1,strands do
+            local node,isFromTip=putOnNozzle(jet,forward,nozzle,xml:getValue(k.."#reach",1.6),(strand-1)*math.pi/strands)
+            fromTip=isFromTip
+            setVisibility(node,false) -- the effect shows it when it starts
+            load(node,"jet")
+        end
         jets=jets+1
         if xml:getValue(k.."#mist",false) then
             load(putOnNozzle(mist,forward,nozzle),"mist")
@@ -163,7 +182,7 @@ local function loadWater(self,s,xml,key)
     if #effects==0 then return false end
     g_effectManager:setEffectTypeInfo(effects,FillType.WATER)
     s.water=effects
-    Logging.info("TheContractorsYard: wash bay water from the game's pressure washer, %d jets (%.2f m in the game) and %d mists",jets,radius*2,mists)
+    Logging.info("TheContractorsYard: wash bay water from the game's pressure washer, %d jets (%.2f m in the game, drawn from its %s) and %d mists",jets,radius*2,fromTip and "tip" or "middle",mists)
     return true
 end
 -- Client-only animated alpha-sprite spray; no new nodes are generated during play.

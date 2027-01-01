@@ -101,7 +101,7 @@
             <controls triggerNode="shutterBack1Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the stores|the desk and the parts"/>
+    <yardPrompts lights="stores lights|desk and parts lights"/>
     <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="10.4" kind="pallets"/>
     <silo>
         <unloadingStation storageRadius="2" hideFromPricesMenu="true">

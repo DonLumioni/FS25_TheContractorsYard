@@ -71,8 +71,11 @@ function PlaceableYardLogo:onLoad(savegame)
     end
     self.yardLogoGenericNode = self.xmlFile:getValue("placeable.yardLogo#genericNode", nil, self.components, self.i3dMappings)
     local parent = self.xmlFile:getValue("placeable.yardLogo#root", nil, self.components, self.i3dMappings)
+    if parent == nil then -- this building has no logo
+        return
+    end
     local overlay, requestId = g_i3DManager:loadSharedI3DFile(Utils.getFilename(PlaceableYardLogo.OVERLAY, self.baseDirectory), false, false)
-    if parent == nil or overlay == nil or overlay == 0 then
+    if overlay == nil or overlay == 0 then
         Logging.warning("TheContractorsYard: could not load the logo surfaces")
         return
     end

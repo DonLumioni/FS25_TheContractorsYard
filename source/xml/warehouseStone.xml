@@ -74,7 +74,7 @@
             <controls triggerNode="barnFront2Trigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
     </animatedObjects>
-    <yardPrompts lights="the stores|the counter and the parts"/>
+    <yardPrompts lights="stores lights|counter and parts lights"/>
     <yardDelivery playerTriggerNode="deliveryPlayer" placeNode="deliveryPlace" width="12" kind="pallets"/>
     <silo>
         <unloadingStation storageRadius="2" hideFromPricesMenu="true">

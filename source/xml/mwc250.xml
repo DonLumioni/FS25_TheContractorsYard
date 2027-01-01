@@ -57,15 +57,15 @@
     <i3dMapping id="ink" node="0&gt;1" />
     <i3dMapping id="signInk" node="0&gt;1|0" />
     <i3dMapping id="testStart" node="0&gt;3" />
-    <i3dMapping id="testEnd" node="0&gt;4" />
-    <i3dMapping id="levelStart" node="0&gt;5" />
-    <i3dMapping id="levelWidth" node="0&gt;6" />
-    <i3dMapping id="levelHeight" node="0&gt;7" />
-    <i3dMapping id="updateStart" node="0&gt;8" />
-    <i3dMapping id="updateEnd" node="0&gt;9" />
-    <i3dMapping id="clearStart" node="0&gt;10" />
-    <i3dMapping id="clearWidth" node="0&gt;11" />
-    <i3dMapping id="clearHeight" node="0&gt;12" />
-    <i3dMapping id="origin" node="0&gt;13" />
+    <i3dMapping id="testEnd" node="0&gt;3|0" />
+    <i3dMapping id="levelStart" node="0&gt;4" />
+    <i3dMapping id="levelWidth" node="0&gt;5" />
+    <i3dMapping id="levelHeight" node="0&gt;6" />
+    <i3dMapping id="updateStart" node="0&gt;7" />
+    <i3dMapping id="updateEnd" node="0&gt;8" />
+    <i3dMapping id="clearStart" node="0&gt;9" />
+    <i3dMapping id="clearWidth" node="0&gt;10" />
+    <i3dMapping id="clearHeight" node="0&gt;11" />
+    <i3dMapping id="origin" node="0&gt;12" />
   </i3dMappings>
 </placeable>

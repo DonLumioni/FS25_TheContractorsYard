@@ -124,8 +124,11 @@ function PlaceableYardAward:onLoad(savegame)
         return
     end
     local parent = self.xmlFile:getValue("placeable.yardAward#root", nil, self.components, self.i3dMappings)
+    if parent == nil then -- this building has no plaque
+        return
+    end
     local overlay, requestId = g_i3DManager:loadSharedI3DFile(Utils.getFilename(PlaceableYardAward.OVERLAY, self.baseDirectory), false, false)
-    if parent == nil or overlay == nil or overlay == 0 then
+    if overlay == nil or overlay == 0 then
         Logging.warning("TheContractorsYard: could not load the plaque letters")
         return
     end

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="mwc250" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="1" filename="../images/yardWater/concrete.dds"/>
+    <File fileId="15" filename="../images/yardWater/gauge.dds"/>
+    <File fileId="5" filename="../images/yardWater/green.dds"/>
+    <File fileId="3" filename="../images/yardWater/greenDark.dds"/>
+    <File fileId="11" filename="../images/yardWater/nameplate.dds"/>
+    <File fileId="12" filename="../images/yardWater/steel.dds"/>
+    <File fileId="8" filename="../images/yardWater/steelDark.dds"/>
+    <File fileId="10" filename="../images/yardWater/warning.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="brass" materialId="14" diffuseColor="0.478431 0.360784 0.2 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="concrete" materialId="1" specularColor="0.0588235 1 0">
+      <Texture fileId="1"/>
+    </Material>
+    <Material name="gauge" materialId="24" specularColor="0.0588235 1 0">
+      <Texture fileId="15"/>
+    </Material>
+    <Material name="green" materialId="11" specularColor="0.2 1 0">
+      <Texture fileId="5"/>
+    </Material>
+    <Material name="greenDark" materialId="12" specularColor="0.2 1 0">
+      <Texture fileId="3"/>
+    </Material>
+    <Material name="nameplate" materialId="23" specularColor="0.0588235 1 0">
+      <Texture fileId="11"/>
+    </Material>
+    <Material name="red" materialId="16" diffuseColor="0.6 0.121569 0.054902 1" specularColor="0.0588235 1 0">
+    </Material>
+    <Material name="rubber" materialId="15" diffuseColor="0.0588235 0.0666667 0.0588235 1" specularColor="0.0588235 1 0">
+    </Material>
+    <Material name="steel" materialId="5" specularColor="0.501961 1 0">
+      <Texture fileId="12"/>
+    </Material>
+    <Material name="steelDark" materialId="6" specularColor="0.0588235 1 0">
+      <Texture fileId="8"/>
+    </Material>
+    <Material name="warning" materialId="22" specularColor="0.0588235 1 0">
+      <Texture fileId="10"/>
+    </Material>
+    <Material name="zinc" materialId="20" diffuseColor="0.560784 0.580392 0.568627 1" specularColor="0.501961 1 0">
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="mwc250.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="mwc250" nodeId="43">
+      <TransformGroup name="body" nodeId="44">
+        <Shape name="body_concrete" shapeId="1" nodeId="45" castsShadows="true" receiveShadows="true" materialIds="1"/>
+        <Shape name="body_greenDark" shapeId="2" nodeId="46" castsShadows="true" receiveShadows="true" materialIds="12"/>
+        <Shape name="body_green" shapeId="3" nodeId="47" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        <Shape name="body_zinc" shapeId="4" nodeId="48" castsShadows="true" receiveShadows="true" materialIds="20"/>
+        <Shape name="body_steelDark" shapeId="5" nodeId="49" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="body_rubber" shapeId="6" nodeId="50" castsShadows="true" receiveShadows="true" materialIds="15"/>
+        <Shape name="body_warning" shapeId="7" nodeId="51" castsShadows="true" receiveShadows="true" materialIds="22"/>
+        <Shape name="body_nameplate" shapeId="8" nodeId="52" castsShadows="true" receiveShadows="true" materialIds="23"/>
+        <Shape name="body_steel" shapeId="9" nodeId="53" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="body_brass" shapeId="10" nodeId="54" castsShadows="true" receiveShadows="true" materialIds="14"/>
+        <Shape name="body_red" shapeId="11" nodeId="55" castsShadows="true" receiveShadows="true" materialIds="16"/>
+        <Shape name="body_gauge" shapeId="12" nodeId="56" castsShadows="true" receiveShadows="true" materialIds="24"/>
+      </TransformGroup>
+      <TransformGroup name="ink" nodeId="57">
+        <Shape name="ink_steelDark" shapeId="13" nodeId="58" castsShadows="true" receiveShadows="true" materialIds="6"/>
+      </TransformGroup>
+      <TransformGroup name="collision" nodeId="59">
+        <Shape name="plinth" shapeId="14" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="60" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="mainsHousing" shapeId="15" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="61" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="14" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="62" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="15" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="63" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+      </TransformGroup>
+      <TransformGroup name="testStart" translation="-1 0 -0.725" nodeId="64">
+        <TransformGroup name="testEnd" translation="2 1.5 1.45" nodeId="65"/>
+      </TransformGroup>
+      <TransformGroup name="levelStart" translation="-1 0 -0.725" nodeId="66"/>
+      <TransformGroup name="levelWidth" translation="1 0 -0.725" nodeId="67"/>
+      <TransformGroup name="levelHeight" translation="-1 0 0.725" nodeId="68"/>
+      <TransformGroup name="updateStart" translation="-1 0 -0.725" nodeId="69"/>
+      <TransformGroup name="updateEnd" translation="1 0 0.725" nodeId="70"/>
+      <TransformGroup name="clearStart" translation="-1 0 -0.725" nodeId="71"/>
+      <TransformGroup name="clearWidth" translation="1 0 -0.725" nodeId="72"/>
+      <TransformGroup name="clearHeight" translation="-1 0 0.725" nodeId="73"/>
+      <TransformGroup name="origin" translation="0 0.07 0" nodeId="74"/>
+    </TransformGroup>
+  </Scene>
+
+</i3D>
