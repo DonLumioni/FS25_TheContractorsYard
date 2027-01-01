@@ -11,7 +11,7 @@
     <species>PLACEABLE</species>
     <category>misc</category>
     <canBeSold>true</canBeSold>
-    <showInStore>true</showInStore>
+    <showInStore>false</showInStore>
     <functions>
       <function>Metered farm water utility. Supplies eligible same-farm facilities within 25 m.</function>
     </functions>

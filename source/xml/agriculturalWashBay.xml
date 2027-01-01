@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <placeable type="yardWaterFacility">
   <storeData>
-    <name>Agricultural drive-through wash bay</name>
+    <name>Agricultural drive-through wash bay with pump</name>
     <image>images/agriculturalWashBay.dds</image>
-    <price>22500</price>
-    <dailyUpkeep>10</dailyUpkeep>
+    <price>27500</price>
+    <dailyUpkeep>15</dailyUpkeep>
     <lifetime>1000</lifetime>
     <rotation>0</rotation>
     <brand>NONE</brand>
@@ -13,7 +13,7 @@
     <canBeSold>true</canBeSold>
     <showInStore>true</showInStore>
     <functions>
-      <function>Automatic water-fed drive-through wash gantry. Requires nearby MWC-250 mains or stored water.</function>
+      <function>Automatic drive-through wash gantry with its own metered water pump; no separate connection or tank required.</function>
     </functions>
     <brush>
       <type>placeable</type>
@@ -46,7 +46,7 @@
       <updateArea startNode="updateStart" endNode="updateEnd" />
     </updateAreas>
   </ai>
-  <yardWater kind="wash" rate="120" capacity="2000" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
+  <yardWater kind="wash" selfSupply="true" rate="120" capacity="0" tariff="2.5" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
     <sounds>
       <pump file="sounds/yardWater/pump.ogg" linkNode="pumpSound" volumeScale="0.65" innerRadius="3" outerRadius="25" fadeIn=".12" fadeOut=".15" />
       <water file="sounds/yardWater/water.ogg" linkNode="spraySound" volumeScale="0.8" innerRadius="4" outerRadius="30" fadeIn=".08" fadeOut=".15" />

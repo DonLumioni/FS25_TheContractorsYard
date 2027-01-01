@@ -48,6 +48,7 @@ function W.prerequisitesPresent(_) return true end
 function W.registerXMLPaths(schema,basePath)
     local key=basePath..".yardWater"
     schema:register(XMLValueType.STRING,key.."#kind","mains or wash")
+    schema:register(XMLValueType.BOOL,key.."#selfSupply","Integrated pump; does not need a separate mains connection")
     for _, field in ipairs({"rate","radius","capacity","tariff","halfWidth","halfLength","clearHeight","cleanSeconds"}) do
         schema:register(XMLValueType.FLOAT,key.."#"..field,"Yard water "..field)
     end
@@ -246,7 +247,12 @@ function W:updateInfo(superFunc,infoTable)
         table.insert(infoTable,{title="Supply capacity",text=string.format("%.0f L/min",s.rate)})
         table.insert(infoTable,{title="Water supplied",text=string.format("%.0f L",s.meter)})
     else
-        table.insert(infoTable,{title="Wash water",text=string.format("%.0f / %.0f L",s.buffer,s.capacity)})
+        if s.selfSupply then
+            table.insert(infoTable,{title="Water supply",text="Integrated pump"})
+            table.insert(infoTable,{title="Water used",text=string.format("%.0f L",s.meter)})
+        else
+            table.insert(infoTable,{title="Wash water",text=string.format("%.0f / %.0f L",s.buffer,s.capacity)})
+        end
         table.insert(infoTable,{title="Wash bay",text=({"Ready / idle","Washing","No water"})[s.state+1]})
     end
 end
@@ -262,11 +268,11 @@ function W:onLoad(savegame)
         return xml:getValue(key.."#"..field,nil,self.components,self.i3dMappings)
     end
     local kind=xml:getValue(key.."#kind","wash")
-    local s={kind=kind,rate=num("rate",kind=="mains" and 250 or 120),radius=num("radius",25),
+    local s={kind=kind,selfSupply=kind=="wash" and xml:getValue(key.."#selfSupply",false)==true,rate=num("rate",kind=="mains" and 250 or 120),radius=num("radius",25),
         capacity=num("capacity",2000),tariff=num("tariff",2.5),halfWidth=num("halfWidth",3),
         halfLength=num("halfLength",2),clearHeight=num("clearHeight",5.5),cleanSeconds=math.max(1,num("cleanSeconds",6)),
         origin=node("origin"),spray=node("spray"),dryLamp=node("dryLamp"),activeLamp=node("activeLamp"),
-        buffer=0,meter=0,state=W.STATE.IDLE,elapsed=0,ready=false,flag=self:getNextDirtyFlag(),lastSentBuffer=0}
+        buffer=0,meter=0,state=W.STATE.IDLE,elapsed=0,ready=false,flag=self:getNextDirtyFlag(),lastSentBuffer=0,lastSentMeter=0}
     self.yardWater=s
     if s.origin==nil or s.origin==0 or (kind~="wash" and kind~="mains") then
         Logging.xmlError(xml,"Missing or invalid yardWater configuration")
@@ -377,6 +383,23 @@ local function buyWater(source, requested, farmId)
     end
     return litres
 end
+function W.pumpWater(rate,ms)
+    if not valid(rate) or not valid(ms) then return 0,0 end
+    local delivered=rate*ms/60000
+    return delivered,delivered>0 and 1 or 0
+end
+local function integratedWater(s,ms,farmId)
+    local litres,share=W.pumpWater(s.rate,ms)
+    if litres>0 then
+        local moneyType=MoneyType and MoneyType.PURCHASE_WATER
+        -- Meter water only while actually washing. Same tariff as the former mains supply.
+        if moneyType~=nil and g_currentMission.addMoney~=nil and s.tariff>0 then
+            g_currentMission:addMoney(-litres*s.tariff/1000,farmId,moneyType,false,false)
+        end
+        s.meter=s.meter+litres
+    end
+    return litres,share
+end
 local function vehicleInside(v, s)
     if v.rootNode==nil or v.rootNode==0 then return false end
     local x,y,z=getWorldTranslation(v.rootNode)
@@ -407,6 +430,7 @@ function W:onUpdate(dt)
     local ms=s.elapsed; s.elapsed=0
     local farm=self:getOwnerFarmId()
     if farm==nil or farm<=0 then return end
+    if not s.selfSupply then
     local x,_,z=getWorldTranslation(s.origin)
     local sources=updateSources()
     local source=W.findSource(sources,farm,x,z)
@@ -424,12 +448,19 @@ function W:onUpdate(dt)
         local limit=source.spec.rate*ms/60000/math.max(1,count)
         s.buffer=s.buffer+buyWater(source,math.min(s.capacity-s.buffer,limit),farm)
     end
+    else
+        s.buffer=0 -- direct pump, no water tank
+    end
     local targets=collect(s,farm)
     local previous=s.state
     s.state=W.STATE.IDLE
     if #targets>0 then
         local delivered,share
-        s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms)
+        if s.selfSupply then
+            delivered,share=integratedWater(s,ms,farm)
+        else
+            s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms)
+        end
         s.state=delivered>0 and W.STATE.WASHING or W.STATE.DRY
         if delivered>0 then
             for _,v in ipairs(targets) do
@@ -437,8 +468,9 @@ function W:onUpdate(dt)
             end
         end
     end
-    if previous~=s.state or math.abs(s.lastSentBuffer-s.buffer)>=1 then
+    if previous~=s.state or math.abs(s.lastSentBuffer-s.buffer)>=1 or math.abs((s.lastSentMeter or 0)-s.meter)>=1 then
         s.lastSentBuffer=s.buffer
+        s.lastSentMeter=s.meter
         self:raiseDirtyFlags(s.flag)
     end
     if previous~=s.state then applyVisuals(self) end

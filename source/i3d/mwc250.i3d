@@ -76,10 +76,10 @@
         <Shape name="ink_steelDark" shapeId="13" nodeId="58" castsShadows="true" receiveShadows="true" materialIds="6"/>
       </TransformGroup>
       <TransformGroup name="collision" nodeId="59">
-        <Shape name="plinth" shapeId="14" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="60" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="mainsHousing" shapeId="15" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="61" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="14" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="62" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="15" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="63" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="plinth" shapeId="14" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="60" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="mainsHousing" shapeId="15" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="61" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="14" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="62" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="15" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="63" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
       </TransformGroup>
       <TransformGroup name="testStart" translation="-1 0 -0.725" nodeId="64">
         <TransformGroup name="testEnd" translation="2 1.5 1.45" nodeId="65"/>
