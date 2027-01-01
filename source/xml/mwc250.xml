@@ -38,6 +38,7 @@
       <levelArea startNode="levelStart" widthNode="levelWidth" heightNode="levelHeight" groundType="concrete" />
     </levelAreas>
   </leveling>
+  <indoorAreas />
   <tipOcclusionUpdateAreas>
     <tipOcclusionUpdateArea startNode="updateStart" endNode="updateEnd" />
   </tipOcclusionUpdateAreas>
