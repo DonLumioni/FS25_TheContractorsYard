@@ -4,7 +4,7 @@
 
 | Mod | Current development version | Normal play version | GitHub review | Review commit | Release status |
 |---|---|---|---|---|---|
-| Yard | 0.3.18.0 (test) | 0.3.15.0 | [review/yard-0.3.18.0](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/review/yard-0.3.18.0) | `09923f2e4f30` | 0.3.5.0 (recorded release; not newly published) |
+| Yard | 0.3.19.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `f6898e487305` | 0.3.5.0 (recorded release; not newly published) |
 | Furniture | 0.1.30.0 (test) | 0.1.28.2 | [review/furniture-0.1.30.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.30.0) | `dc1122a222ff` | 0.1.22.0 (recorded release; not newly published) |
 | Equipment (private) | 0.0.23.0 (test) | 0.0.12.0 | [review/equipment-0.0.23.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.23.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
@@ -17,7 +17,7 @@ Each installed package was fully read and SHA-256 hashed; exact selected runtime
 
 ## Yard development control
 
-The owner's current test ZIP 0.3.18.0 is the captured baseline. It contains the native pressure washer implementation and pick colliders, but still advertises and requires a separate mains supply. It will be reconciled onto one controlled development line; prior 0.3.15.0 and 0.3.17.1 review/feature branches remain historical rollback references. No automatic merge of the two water implementations.
+**Sole active development branch: [`develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop).** The owner test ZIP has been replaced by 0.3.19.0, based on 0.3.18.0. SHA-256 `3f086f3ddf1ecbc525ee447f4870a4dcd2f699bae8ef2110324fe2aee387673e`. This combines the native pressure washer with an integrated metered pump and restored explicit physical and pick collision flags. 0.3.18.0 is backed up with its original hash, and the 0.3.15.0/0.3.17.1 review/feature branches remain historical. No further independent Yard line: coordinate Lucy/Ludwig changes sequentially from `develop`. See [reconciliation and game acceptance gates](https://github.com/DonLumioni/FS25_TheContractorsYard/blob/develop/docs/review-0.3.19.0.md).
 
 ## Next gates
 
