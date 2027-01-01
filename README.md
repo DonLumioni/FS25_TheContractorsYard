@@ -1,5 +1,9 @@
 # The Contractors Yard (FS25)
 
+> **Development status — 1 January 2027:** installed test package **0.3.18.0** (193 files; SHA-256 `2f96cdeea2dce4f0624c880798ef7282da10e3632429711f5db861c2dac62d40`). [Review branch `review/yard-0.3.18.0`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/review/yard-0.3.18.0), commit `09923f2e4f30`. This is a development snapshot, not a release or game acceptance. The default-branch sources and release history below remain historical until promoted. 
+
+> [Collection development register](docs/development-baseline-2027-01-01.md) — current review versions and source status.
+
 Buildings for a contracting business in Farming Simulator 25 (PC), with your own company name at the entrance. Publisher: DonLumioni.
 
 **Version 0.3.6.0, in development.** Two main offices and a chill-out building.
