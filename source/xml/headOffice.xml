@@ -115,31 +115,31 @@
             <controls triggerNode="bootYardDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headBootDoor">
-            <animation duration="1.2"><part node="bootDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <animation duration="1.2"><part node="bootDoor"><keyFrame time="0" translation="-6 0 -1.36"/><keyFrame time="1.2" translation="-6 0 -2.337"/></part></animation>
             <controls triggerNode="bootDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headCanteenDoor">
-            <animation duration="1.2"><part node="canteenDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <animation duration="1.2"><part node="canteenDoor"><keyFrame time="0" translation="-6 0 0.533"/><keyFrame time="1.2" translation="-6 0 1.51"/></part></animation>
             <controls triggerNode="canteenDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headCanteenBootDoor">
-            <animation duration="1.2"><part node="canteenBootDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <animation duration="1.2"><part node="canteenBootDoor"><keyFrame time="0" translation="-7.85 0 0"/><keyFrame time="1.2" translation="-8.827 0 0"/></part></animation>
             <controls triggerNode="canteenBootDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headPassageDoor">
-            <animation duration="1.2"><part node="passageDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 -86 0"/></part></animation>
+            <animation duration="1.2"><part node="passageDoor"><keyFrame time="0" translation="-2.1 0 0"/><keyFrame time="1.2" translation="-3.077 0 0"/></part></animation>
             <controls triggerNode="passageDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headToiletOneDoor">
-            <animation duration="1.2"><part node="toiletOneDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <animation duration="1.2"><part node="toiletOneDoor"><keyFrame time="0" translation="-4.947 0 -1.66"/><keyFrame time="1.2" translation="-3.97 0 -1.66"/></part></animation>
             <controls triggerNode="toiletOneDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headToiletTwoDoor">
-            <animation duration="1.2"><part node="toiletTwoDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <animation duration="1.2"><part node="toiletTwoDoor"><keyFrame time="0" translation="-2.807 0 -1.66"/><keyFrame time="1.2" translation="-1.83 0 -1.66"/></part></animation>
             <controls triggerNode="toiletTwoDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headOperationsBackDoor">
-            <animation duration="1.2"><part node="operationsBackDoor"><keyFrame time="0" rotation="0 0 0"/><keyFrame time="1.2" rotation="0 86 0"/></part></animation>
+            <animation duration="1.2"><part node="operationsBackDoor"><keyFrame time="0" translation="0 0 -1.36"/><keyFrame time="1.2" translation="0 0 -2.337"/></part></animation>
             <controls triggerNode="operationsBackDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="action_openGate" negText="action_closeGate"/>
         </animatedObject>
         <animatedObject saveId="headOperationsDoor">

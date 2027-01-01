@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="satelliteModern" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="36" filename="../images/art/cabGlass.dds"/>
+    <File fileId="26" filename="../images/art/farmOak.dds"/>
+    <File fileId="44" filename="../images/art/lampGlow.dds"/>
+    <File fileId="14" filename="../images/art/officePlanks.dds"/>
+    <File fileId="22" filename="../images/art/yardBoards.dds"/>
+    <File fileId="10" filename="../images/art/yardFloor.dds"/>
+    <File fileId="17" filename="../images/art/yardGalvanised.dds"/>
+    <File fileId="24" filename="../images/art/yardLiner.dds"/>
+    <File fileId="31" filename="../images/art/yardOfficeSign.dds"/>
+    <File fileId="18" filename="../images/colour/yardCladding_1.dds"/>
+    <File fileId="7" filename="../images/colour/yardWalls_1.dds"/>
+    <File fileId="8" filename="../images/colour/yardWalls_1_normal.dds"/>
+    <File fileId="35" filename="../images/colour/yardWalls_3.dds"/>
+    <File fileId="23" filename="../images/colour/yardWalls_3_normal.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="anthMat" materialId="2" diffuseColor="0.0352941 0.0431373 0.0470588 1" specularColor="0.45098 1 0">
+    </Material>
+    <Material name="binGreenMat" materialId="3" diffuseColor="0.0196078 0.0823529 0.027451 1" specularColor="0.45098 1 0">
+    </Material>
+    <Material name="binGreyMat" materialId="4" diffuseColor="0.0431373 0.0509804 0.054902 1" specularColor="0.45098 1 0">
+    </Material>
+    <Material name="binLidMat" materialId="5" diffuseColor="0.00784314 0.0117647 0.0117647 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="brickMat" materialId="6" specularColor="0.0784314 1 0">
+      <Texture fileId="7"/>
+      <Normalmap fileId="8"/>
+    </Material>
+    <Material name="chromeMat" materialId="7" diffuseColor="0.407843 0.419608 0.419608 1" specularColor="0.65098 1 0.901961">
+    </Material>
+    <Material name="concreteMat" materialId="8" specularColor="0.121569 1 0">
+      <Texture fileId="10"/>
+    </Material>
+    <Material name="darkMat" materialId="9" diffuseColor="0.00784314 0.00784314 0.00784314 1" specularColor="0.2 1 0">
+    </Material>
+    <Material name="floorwMat" materialId="10" specularColor="0.25098 1 0">
+      <Texture fileId="14"/>
+    </Material>
+    <Material name="frameMat" materialId="11" diffuseColor="0.0156863 0.0196078 0.0235294 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="galvMat" materialId="12" specularColor="0.501961 1 0">
+      <Texture fileId="17"/>
+    </Material>
+    <Material name="glassMat" materialId="27" specularColor="0.901961 1 0" alphaBlending="true">
+      <Texture fileId="36"/>
+    </Material>
+    <Material name="glowMat" materialId="28" specularColor="0.0509804 1 0">
+      <Texture fileId="44"/>
+      <Emissivemap fileId="44"/>
+    </Material>
+    <Material name="greenMat" materialId="13" specularColor="0.4 1 0">
+      <Texture fileId="18"/>
+    </Material>
+    <Material name="hiddenMat" materialId="1" diffuseColor="0 0 0 1" specularColor="0.101961 1 0">
+    </Material>
+    <Material name="ironMat" materialId="14" diffuseColor="0.0117647 0.0117647 0.0117647 1" specularColor="0.4 1 0.560784">
+    </Material>
+    <Material name="lampMat" materialId="15" diffuseColor="1 0.905882 0.752941 1" specularColor="0.6 1 0">
+    </Material>
+    <Material name="larchMat" materialId="16" specularColor="0.0784314 1 0">
+      <Texture fileId="22"/>
+      <Normalmap fileId="23"/>
+    </Material>
+    <Material name="linerMat" materialId="17" specularColor="0.14902 1 0">
+      <Texture fileId="24"/>
+    </Material>
+    <Material name="oakMat" materialId="18" specularColor="0.14902 1 0">
+      <Texture fileId="26"/>
+    </Material>
+    <Material name="paleMat" materialId="19" diffuseColor="0.694118 0.709804 0.65098 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="paperMat" materialId="20" diffuseColor="0.768628 0.752941 0.678431 1" specularColor="0.2 1 0">
+    </Material>
+    <Material name="roofingMat" materialId="21" diffuseColor="0.0509804 0.054902 0.054902 1" specularColor="0.301961 1 0">
+    </Material>
+    <Material name="s_officeMat" materialId="22" specularColor="0.14902 1 0">
+      <Texture fileId="31"/>
+    </Material>
+    <Material name="steelgMat" materialId="23" diffuseColor="0.117647 0.129412 0.133333 1" specularColor="0.54902 1 0.701961">
+    </Material>
+    <Material name="tyreMat" materialId="24" diffuseColor="0.00392157 0.00392157 0.00392157 1" specularColor="0.14902 1 0">
+    </Material>
+    <Material name="whiteMat" materialId="25" specularColor="0.2 1 0">
+      <Texture fileId="24"/>
+    </Material>
+    <Material name="woodMat" materialId="26" specularColor="0.2 1 0">
+      <Texture fileId="35"/>
+      <Normalmap fileId="23"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="satelliteModern.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="satelliteModern" nodeId="89">
+      <TransformGroup name="visual" clipDistance="400" nodeId="90">
+        <Shape name="anth" shapeId="1" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="binGreen" shapeId="2" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="3"/>
+        <Shape name="binGrey" shapeId="3" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="binLid" shapeId="4" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="brick" shapeId="5" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="concrete" shapeId="6" nodeId="96" castsShadows="true" receiveShadows="true" materialIds="8"/>
+        <Shape name="dark" shapeId="7" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="9"/>
+        <Shape name="floorw" shapeId="8" nodeId="98" castsShadows="true" receiveShadows="true" materialIds="10"/>
+        <Shape name="frame" shapeId="9" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        <Shape name="galv" shapeId="10" nodeId="100" castsShadows="true" receiveShadows="true" materialIds="12"/>
+        <Shape name="green" shapeId="11" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="13"/>
+        <Shape name="lamp" shapeId="12" nodeId="102" castsShadows="true" receiveShadows="true" materialIds="15"/>
+        <Shape name="larch" shapeId="13" nodeId="103" castsShadows="true" receiveShadows="true" materialIds="16"/>
+        <Shape name="liner" shapeId="14" nodeId="104" castsShadows="true" receiveShadows="true" materialIds="17"/>
+        <Shape name="oak" shapeId="15" nodeId="105" castsShadows="true" receiveShadows="true" materialIds="18"/>
+        <Shape name="pale" shapeId="16" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="19"/>
+        <Shape name="paper" shapeId="17" nodeId="107" castsShadows="true" receiveShadows="true" materialIds="20"/>
+        <Shape name="roofing" shapeId="18" nodeId="108" castsShadows="true" receiveShadows="true" materialIds="21"/>
+        <Shape name="s_office" shapeId="19" nodeId="109" castsShadows="true" receiveShadows="true" materialIds="22"/>
+        <Shape name="steelg" shapeId="20" nodeId="110" castsShadows="true" receiveShadows="true" materialIds="23"/>
+        <Shape name="tyre" shapeId="21" nodeId="111" castsShadows="true" receiveShadows="true" materialIds="24"/>
+        <Shape name="wallw" shapeId="22" nodeId="112" castsShadows="true" receiveShadows="true" materialIds="17"/>
+        <Shape name="white" shapeId="23" nodeId="113" castsShadows="true" receiveShadows="true" materialIds="25"/>
+        <Shape name="wood" shapeId="24" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="26"/>
+        <Shape name="glass" shapeId="25" nodeId="115" castsShadows="false" receiveShadows="true" materialIds="27"/>
+      </TransformGroup>
+      <Shape name="collision" shapeId="26" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="116" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="pickCollision" shapeId="27" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="117" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="tipCollision" shapeId="28" static="true" collisionFilterGroup="0x8" collisionFilterMask="0x1" nodeId="118" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <TransformGroup name="doorFront1" translation="-0.88 0 3.38" nodeId="119">
+        <Shape name="doorFront1_green" shapeId="29" nodeId="120" castsShadows="true" receiveShadows="true" materialIds="13"/>
+        <Shape name="doorFront1_iron" shapeId="30" nodeId="121" castsShadows="true" receiveShadows="true" materialIds="14"/>
+        <Shape name="doorFront1_glass" shapeId="31" nodeId="122" castsShadows="false" receiveShadows="true" materialIds="27"/>
+        <Shape name="doorFront1Collision" shapeId="32" kinematic="true" collisionFilterGroup="0x100000" collisionFilterMask="0x100000" nodeId="123" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="doorKitchen" translation="2.36 0 2.74" nodeId="124">
+        <Shape name="doorKitchen_frame" shapeId="33" nodeId="125" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        <Shape name="doorKitchen_galv" shapeId="34" nodeId="126" castsShadows="true" receiveShadows="true" materialIds="12"/>
+        <Shape name="doorKitchen_glass" shapeId="35" nodeId="127" castsShadows="false" receiveShadows="true" materialIds="27"/>
+        <Shape name="doorKitchenCollision" shapeId="36" kinematic="true" collisionFilterGroup="0x100000" collisionFilterMask="0x100000" nodeId="128" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="doorLockers" translation="2.36 0 -0.56" nodeId="129">
+        <Shape name="doorLockers_frame" shapeId="37" nodeId="130" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        <Shape name="doorLockers_galv" shapeId="38" nodeId="131" castsShadows="true" receiveShadows="true" materialIds="12"/>
+        <Shape name="doorLockers_glass" shapeId="39" nodeId="132" castsShadows="false" receiveShadows="true" materialIds="27"/>
+        <Shape name="doorLockersCollision" shapeId="36" kinematic="true" collisionFilterGroup="0x100000" collisionFilterMask="0x100000" nodeId="133" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="doorToilet" translation="3.96 0 -0.56" nodeId="134">
+        <Shape name="doorToilet_chrome" shapeId="40" nodeId="135" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <Shape name="doorToilet_oak" shapeId="41" nodeId="136" castsShadows="true" receiveShadows="true" materialIds="18"/>
+        <Shape name="doorToiletCollision" shapeId="42" kinematic="true" collisionFilterGroup="0x100000" collisionFilterMask="0x100000" nodeId="137" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <Shape name="doorFront1Trigger" translation="-0.35 1 3.405" shapeId="43" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="138" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="doorKitchenTrigger" translation="2.36 1 2.34" shapeId="44" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="139" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="doorLockersTrigger" translation="2.36 1 -0.96" shapeId="44" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="140" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="doorToiletTrigger" translation="3.96 1 -0.91" shapeId="45" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="141" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="lights1" translation="0.72 1 3.2" shapeId="46" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="142" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="lights2" translation="2.42 1 1.3" shapeId="46" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="143" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <TransformGroup name="levelStart" translation="-7 0 -4.8" nodeId="144">
+        <TransformGroup name="levelWidth" translation="14 0 0" nodeId="145"/>
+        <TransformGroup name="levelHeight" translation="0 0 11" nodeId="146"/>
+      </TransformGroup>
+      <TransformGroup name="clearStart" translation="-7 0 -4.8" nodeId="147">
+        <TransformGroup name="clearWidth" translation="14 0 0" nodeId="148"/>
+        <TransformGroup name="clearHeight" translation="0 0 11" nodeId="149"/>
+      </TransformGroup>
+      <TransformGroup name="indoorStart" translation="-5.7 0 -3.2" nodeId="150">
+        <TransformGroup name="indoorWidth" translation="11.4 0 0" nodeId="151"/>
+        <TransformGroup name="indoorHeight" translation="0 0 6.4" nodeId="152"/>
+      </TransformGroup>
+      <TransformGroup name="testHouseStart" translation="-6.1 0 -3.6" nodeId="153">
+        <TransformGroup name="testHouseEnd" translation="12.2 5 7.2" nodeId="154"/>
+      </TransformGroup>
+      <TransformGroup name="updateStart" translation="-7 0 -4.8" nodeId="155">
+        <TransformGroup name="updateEnd" translation="14 0 11" nodeId="156"/>
+      </TransformGroup>
+      <TransformGroup name="lights" nodeId="157">
+        <Light name="light1" translation="-3.8 2.45 -1.2" rotation="-90 0 0" clipDistance="45" nodeId="158" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light2" translation="-0.6 2.45 -1.2" rotation="-90 0 0" clipDistance="45" nodeId="159" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light3" translation="-3.8 2.45 1.5" rotation="-90 0 0" clipDistance="45" nodeId="160" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light4" translation="0 2.45 1.5" rotation="-90 0 0" clipDistance="45" nodeId="161" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light5" translation="4.1 2.45 1.6" rotation="-90 0 0" clipDistance="45" nodeId="162" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light6" translation="-3.8 2.5 3.72" rotation="-90 0 0" clipDistance="70" nodeId="163" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8" coneAngle="140" dropOff="3"/>
+        <Light name="light7" translation="3.96 2.5 3.72" rotation="-90 0 0" clipDistance="70" nodeId="164" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8" coneAngle="140" dropOff="3"/>
+        <Light name="light8" translation="-0.35 2.28 4.2" rotation="-90 0 0" clipDistance="70" nodeId="165" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8" coneAngle="140" dropOff="3"/>
+        <Light name="light9" translation="3.1 2.45 -1.6" rotation="-90 0 0" clipDistance="45" nodeId="166" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="light10" translation="4.9 2.45 -1.6" rotation="-90 0 0" clipDistance="45" nodeId="167" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="6.7" coneAngle="140" dropOff="3"/>
+        <Light name="lowLight1" translation="-3.8 2.45 -1.2" rotation="-90 0 0" clipDistance="45" nodeId="168" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8.2" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight2" translation="-3.8 2.45 1.5" rotation="-90 0 0" clipDistance="45" nodeId="169" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8.2" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight3" translation="4.1 2.45 1.6" rotation="-90 0 0" clipDistance="45" nodeId="170" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8.2" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight4" translation="-3.8 2.5 3.72" rotation="-90 0 0" clipDistance="70" nodeId="171" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="9.5" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight5" translation="-0.35 2.28 4.2" rotation="-90 0 0" clipDistance="70" nodeId="172" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="9.5" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight6" translation="3.1 2.45 -1.6" rotation="-90 0 0" clipDistance="45" nodeId="173" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8.2" coneAngle="150" dropOff="3"/>
+        <Light name="lowLight7" translation="4.9 2.45 -1.6" rotation="-90 0 0" clipDistance="45" nodeId="174" type="spot" color="1 0.92 0.8" emitDiffuse="true" emitSpecular="true" range="8.2" coneAngle="150" dropOff="3"/>
+      </TransformGroup>
+      <TransformGroup name="glows" nodeId="175">
+        <Shape name="glow1" shapeId="47" nodeId="176" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glow2" shapeId="48" nodeId="177" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glow3" shapeId="49" nodeId="178" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glow4" shapeId="50" nodeId="179" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glow5" shapeId="51" nodeId="180" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glowLow1" shapeId="47" nodeId="181" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glowLow2" shapeId="48" nodeId="182" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glowLow3" shapeId="49" nodeId="183" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glowLow4" shapeId="50" nodeId="184" castsShadows="false" receiveShadows="false" materialIds="28"/>
+        <Shape name="glowLow5" shapeId="51" nodeId="185" castsShadows="false" receiveShadows="false" materialIds="28"/>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

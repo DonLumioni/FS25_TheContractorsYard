@@ -7,6 +7,9 @@ W.consumers = setmetatable({}, {__mode="k"})
 W.TICK_MS = 250
 W.SPRAY_FRAME_MS = 46
 W.STATE = {IDLE=0, WASHING=1, DRY=2}
+W.RAYS_PER_FRAME = 8 -- how many nozzles look for a vehicle each frame
+-- The room round a driver's eyes that stays dry, in metres: to each side, up, down, forwards and back.
+W.CAB = {side=0.8, up=0.6, down=1.6, front=1.3, back=0.9}
 local function clamp(n, a, b) return math.max(a, math.min(b, n)) end
 local function valid(n) return type(n) == "number" and n == n and n >= 0 and n < math.huge end
 function W.newSource(rate, now)
@@ -33,6 +36,24 @@ function W.draw(buffer, rate, ms)
     local delivered = math.min(buffer, requested)
     return buffer - delivered, delivered, requested > 0 and delivered / requested or 0
 end
+-- Where a line from x,y,z to x2,y2,z2 meets a box, as a share of its length (0 to 1); nil when it misses.
+-- The box is a table with the lowest and highest x, y and z.
+function W.meetsBox(x,y,z,x2,y2,z2,box)
+    local first,last=0,1
+    for i,a in ipairs({x,y,z}) do
+        local d=({x2,y2,z2})[i]-a
+        local low,high=box[i],box[i+3]
+        if math.abs(d)<1e-6 then
+            if a<low or a>high then return nil end
+        else
+            local t1,t2=(low-a)/d,(high-a)/d
+            if t1>t2 then t1,t2=t2,t1 end
+            first,last=math.max(first,t1),math.min(last,t2)
+            if first>last then return nil end
+        end
+    end
+    return first
+end
 function W.findSource(sources, farmId, x, z)
     local best, dist
     for _, source in pairs(sources) do
@@ -51,6 +72,7 @@ function W.registerXMLPaths(schema,basePath)
     for _, field in ipairs({"rate","radius","capacity","tariff","halfWidth","halfLength","clearHeight","cleanSeconds"}) do
         schema:register(XMLValueType.FLOAT,key.."#"..field,"Yard water "..field)
     end
+    schema:register(XMLValueType.STRING,key.."#valve","saveId of the animated object that is the water valve; no water while it is shut")
     schema:register(XMLValueType.BOOL,key.."#ownPump","The wash bay has its own pump: water never runs out")
     for _, field in ipairs({"origin","spray","dryLamp","activeLamp"}) do
         schema:register(XMLValueType.NODE_INDEX,key.."#"..field,"Yard water "..field)
@@ -151,9 +173,10 @@ local function loadWater(self,s,xml,key)
         return false
     end
     local effects,jets,mists={},0,0
-    local function load(node,what)
+    s.nozzles,s.mists={},{}
+    local function load(node,what,list)
         for _,effect in ipairs(g_effectManager:loadEffect(xml,key.."."..what,{{node=node}},self,nil)) do
-            effects[#effects+1]=effect
+            list[#list+1]=effect
         end
     end
     local parent=getParent(s.spray)
@@ -166,15 +189,21 @@ local function loadWater(self,s,xml,key)
         local x,y,z=numbers(xml:getValue(k.."#direction"))
         if math.abs(y)>0.9 then setDirection(nozzle,x,y,z,0,0,1) else setDirection(nozzle,x,y,z,0,1,0) end
         -- more than one strand on a nozzle, each rolled a bit further, makes a fuller jet
+        local reach=xml:getValue(k.."#reach",1.6)
+        local spot={node=nozzle,reach=reach,share=1,clear=1,jets={}}
+        s.nozzles[#s.nozzles+1]=spot
         for strand=1,strands do
-            local node,isFromTip=putOnNozzle(jet,forward,nozzle,xml:getValue(k.."#reach",1.6),(strand-1)*math.pi/strands)
+            local node,isFromTip=putOnNozzle(jet,forward,nozzle,reach,(strand-1)*math.pi/strands)
+            local px,py,pz=getTranslation(node)
+            local size=getScale(node)
+            spot.jets[strand]={node=node,x=px,y=py,z=pz,size=size}
             fromTip=isFromTip
             setVisibility(node,false) -- the effect shows it when it starts
-            load(node,"jet")
+            load(node,"jet",effects)
         end
         jets=jets+1
         if xml:getValue(k.."#mist",false) then
-            load(putOnNozzle(mist,forward,nozzle),"mist")
+            load(putOnNozzle(mist,forward,nozzle),"mist",s.mists)
             mists=mists+1
         end
     end)
@@ -182,9 +211,76 @@ local function loadWater(self,s,xml,key)
     delete(lance)
     if #effects==0 then return false end
     g_effectManager:setEffectTypeInfo(effects,FillType.WATER)
+    if #s.mists>0 then g_effectManager:setEffectTypeInfo(s.mists,FillType.WATER) end
     s.water=effects
     Logging.info("TheContractorsYard: wash bay water from the game's pressure washer, %d jets (%.2f m in the game, drawn from its %s) and %d mists",jets,radius*2,fromTip and "tip" or "middle",mists)
     return true
+end
+-- Makes the jets of a nozzle shorter, from its tip, so that they end where the water lands.
+local function setShare(spot,share)
+    if math.abs(share-spot.share)<0.004 then return end
+    spot.share=share
+    for _,jet in ipairs(spot.jets) do
+        setTranslation(jet.node,jet.x*share,jet.y*share,jet.z*share)
+        setScale(jet.node,jet.size*share,jet.size*share,jet.size*share)
+    end
+end
+-- The driver's own eyes: the vehicle the player sits in, and its camera, when the view is from inside.
+local function cabView()
+    local player=g_localPlayer
+    local vehicle=player~=nil and player.getCurrentVehicle~=nil and player:getCurrentVehicle() or nil
+    if vehicle==nil or vehicle.rootNode==nil or vehicle.getActiveCamera==nil then return nil end
+    local camera=vehicle:getActiveCamera()
+    if camera==nil or not camera.isInside or camera.cameraNode==nil then return nil end
+    return vehicle.rootNode,camera.cameraNode
+end
+function W:yardWaterRaycastCallback(nodeId,_,_,_,distance)
+    if nodeId~=nil and nodeId~=0 then self.yardWater.hit=distance end
+    return false
+end
+-- Runs while the bay washes. Each nozzle looks along its jet, a few of them every frame, and its jets end at
+-- the first vehicle they meet: on the paint, the roof or a window. From the driver's seat the jets
+-- also end outside the cab, because not every vehicle is solid round its windows, and the mist stops.
+local function aimWater(self,s,dt)
+    local root,eyes=cabView()
+    local box,near
+    if root~=nil then
+        local ex,ey,ez=getWorldTranslation(eyes)
+        local lx,_,lz=worldToLocal(s.origin,ex,ey,ez)
+        near=math.abs(lx)<s.halfWidth+2 and math.abs(lz)<s.halfLength+4
+        if near then
+            local x,y,z=worldToLocal(root,ex,ey,ez)
+            local c=W.CAB
+            box={x-c.side,y-c.down,z-c.back,x+c.side,y+c.up,z+c.front}
+        end
+    end
+    local calm=near==true
+    if calm~=(s.mistStopped==true) and #s.mists>0 then
+        s.mistStopped=calm
+        if calm then g_effectManager:stopEffects(s.mists) else g_effectManager:startEffects(s.mists) end
+    end
+    local count=#s.nozzles
+    for _=1,math.min(W.RAYS_PER_FRAME,count) do
+        s.nextRay=(s.nextRay or 0)%count+1
+        local spot=s.nozzles[s.nextRay]
+        local x,y,z=getWorldTranslation(spot.node)
+        local dx,dy,dz=localDirectionToWorld(spot.node,0,0,1)
+        s.hit=nil
+        raycastClosest(x,y,z,dx,dy,dz,spot.reach,"yardWaterRaycastCallback",self,CollisionFlag.VEHICLE)
+        spot.clear=s.hit~=nil and clamp(s.hit/spot.reach,0.03,1) or 1
+    end
+    for _,spot in ipairs(s.nozzles) do
+        local share=spot.clear
+        if box~=nil then
+            local x,y,z=localToLocal(spot.node,root,0,0,0)
+            local x2,y2,z2=localToLocal(spot.node,root,0,0,spot.reach)
+            local t=W.meetsBox(x,y,z,x2,y2,z2,box)
+            if t~=nil then share=math.min(share,math.max(t,0.03)) end
+        end
+        -- shorter at once, longer again over a third of a second
+        if share>spot.share then share=math.min(share,spot.share+dt/300) end
+        setShare(spot,share)
+    end
 end
 -- Client-only animated alpha-sprite spray; no new nodes are generated during play.
 -- Only used when the game's own water could not be loaded.
@@ -202,10 +298,18 @@ local function applyVisuals(self)
         show(s.spray,washing and s.water==nil)
         if s.water~=nil and washing~=(s.waterRuns==true) then
             s.waterRuns=washing
-            if washing then g_effectManager:startEffects(s.water) else g_effectManager:stopEffects(s.water) end
+            if washing then
+                g_effectManager:startEffects(s.water)
+                if #s.mists>0 then g_effectManager:startEffects(s.mists) end
+                s.mistStopped=false
+            else
+                g_effectManager:stopEffects(s.water)
+                if #s.mists>0 then g_effectManager:stopEffects(s.mists) end
+            end
         end
         show(s.activeLamp,washing)
         show(s.dryLamp,s.state==W.STATE.DRY)
+        if washing and s.water~=nil and s.ready then self:raiseActive() end
         if washing and s.water==nil then
             if s.frame==nil or s.frame==0 then s.frameMs=0;setFrame(s,1) end
             if s.ready then self:raiseActive() end
@@ -224,8 +328,12 @@ local function applyVisuals(self)
     end
 end
 local function updateVisuals(self,s,dt)
-    if not self.isClient or s.kind~="wash" or s.state~=W.STATE.WASHING or s.water~=nil then return end
+    if not self.isClient or s.kind~="wash" or s.state~=W.STATE.WASHING then return end
     self:raiseActive()
+    if s.water~=nil then
+        aimWater(self,s,dt)
+        return
+    end
     if s.phases and #s.phases>0 then
         s.frameMs=(s.frameMs or 0)+math.max(0,dt)
         local steps=math.floor(s.frameMs/W.SPRAY_FRAME_MS)
@@ -235,6 +343,17 @@ local function updateVisuals(self,s,dt)
             setFrame(s,(frame-1+steps)%#s.phases+1)
         end
     end
+end
+-- A bay with a valve has water only while the valve is open. It is an animated object of the game, which
+-- keeps its position in the savegame and sends it to the other players.
+local function valveOpen(self,s)
+    if s.valveId==nil then return true end
+    if s.valve==nil and self.getAnimatedObjectBySaveId~=nil then s.valve=self:getAnimatedObjectBySaveId(s.valveId) end
+    if s.valve==nil or s.valve.animation==nil then return true end
+    return (s.valve.animation.time or 0)>=0.5
+end
+function W.registerFunctions(t)
+    SpecializationUtil.registerFunction(t,"yardWaterRaycastCallback",W.yardWaterRaycastCallback)
 end
 function W.registerOverwrittenFunctions(t)
     SpecializationUtil.registerOverwrittenFunction(t,"updateInfo",W.updateInfo)
@@ -249,7 +368,7 @@ function W:updateInfo(superFunc,infoTable)
     elseif s.ownPump then
         table.insert(infoTable,{title="Water supply",text=string.format("Own pump, %.0f L/min",s.rate)})
         table.insert(infoTable,{title="Water used",text=string.format("%.0f L",s.meter)})
-        table.insert(infoTable,{title="Wash bay",text=s.state==W.STATE.WASHING and "Washing" or "Ready / idle"})
+        table.insert(infoTable,{title="Wash bay",text=not valveOpen(self,s) and "Water is turned off at the pump" or s.state==W.STATE.WASHING and "Washing" or "Ready / idle"})
     else
         table.insert(infoTable,{title="Wash water",text=string.format("%.0f / %.0f L",s.buffer,s.capacity)})
         table.insert(infoTable,{title="Wash bay",text=({"Ready / idle","Washing","No water"})[s.state+1]})
@@ -272,6 +391,7 @@ function W:onLoad(savegame)
         halfLength=num("halfLength",2),clearHeight=num("clearHeight",5.5),cleanSeconds=math.max(1,num("cleanSeconds",6)),
         origin=node("origin"),spray=node("spray"),dryLamp=node("dryLamp"),activeLamp=node("activeLamp"),
         buffer=0,meter=0,lastSentMeter=0,ownPump=kind=="wash" and xml:getValue(key.."#ownPump",false)==true,state=W.STATE.IDLE,elapsed=0,ready=false,flag=self:getNextDirtyFlag(),lastSentBuffer=0}
+    s.valveId=xml:getValue(key.."#valve")
     self.yardWater=s
     if s.origin==nil or s.origin==0 or (kind~="wash" and kind~="mains") then
         Logging.xmlError(xml,"Missing or invalid yardWater configuration")
@@ -345,6 +465,7 @@ function W:onDelete()
         s.ready=false
         if s.water~=nil then
             g_effectManager:deleteEffects(s.water)
+            if s.mists~=nil and #s.mists>0 then g_effectManager:deleteEffects(s.mists) end
             s.water=nil
         end
         if s.lanceRequestId~=nil then
@@ -439,13 +560,14 @@ function W:onUpdate(dt)
     local previous=s.state
     s.state=W.STATE.IDLE
     if #targets>0 then
-        local delivered,share
-        s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms)
+        local delivered,share=0,0
+        if valveOpen(self,s) then s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms) end
         s.state=delivered>0 and W.STATE.WASHING or W.STATE.DRY
         if s.ownPump then s.meter=s.meter+delivered end
         if delivered>0 then
             for _,v in ipairs(targets) do
                 v:addDirtAmount(-ms/(s.cleanSeconds*1000)*share)
+                if v.addWetnessAmount~=nil then v:addWetnessAmount(ms/2000*share) end -- wet paint and windows, as in the rain
             end
         end
     end
