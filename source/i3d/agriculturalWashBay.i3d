@@ -8,13 +8,14 @@
   <Files>
     <File fileId="11" filename="../images/yardWater/aluminiumGloss.dds"/>
     <File fileId="10" filename="../images/yardWater/aluminiumTruss.dds"/>
-    <File fileId="9" filename="../images/yardWater/concreteEdge.dds"/>
+    <File fileId="9" filename="../images/yardWater/concrete.dds"/>
     <File fileId="3" filename="../images/yardWater/darkConcrete.dds"/>
-    <File fileId="21" filename="../images/yardWater/droplet.dds"/>
+    <File fileId="22" filename="../images/yardWater/droplet.dds"/>
+    <File fileId="20" filename="../images/yardWater/gauge.dds"/>
     <File fileId="4" filename="../images/yardWater/grate.dds"/>
     <File fileId="15" filename="../images/yardWater/green.dds"/>
     <File fileId="14" filename="../images/yardWater/greenDark.dds"/>
-    <File fileId="22" filename="../images/yardWater/mist.dds"/>
+    <File fileId="23" filename="../images/yardWater/mist.dds"/>
     <File fileId="17" filename="../images/yardWater/nameplate.dds"/>
     <File fileId="16" filename="../images/yardWater/warning.dds"/>
     <File fileId="1" filename="../images/yardWater/washConcrete.dds"/>
@@ -27,14 +28,17 @@
     </Material>
     <Material name="brass" materialId="14" diffuseColor="0.478431 0.360784 0.2 1" specularColor="0.501961 1 0">
     </Material>
-    <Material name="concreteEdge" materialId="3" specularColor="0.0588235 1 0">
+    <Material name="concrete" materialId="1" specularColor="0.0588235 1 0">
       <Texture fileId="9"/>
     </Material>
     <Material name="darkConcrete" materialId="4" specularColor="0.0588235 1 0">
       <Texture fileId="3"/>
     </Material>
     <Material name="droplet" materialId="25" specularColor="0.0588235 1 0" alphaBlending="true">
-      <Texture fileId="21"/>
+      <Texture fileId="22"/>
+    </Material>
+    <Material name="gauge" materialId="24" specularColor="0.0588235 1 0">
+      <Texture fileId="20"/>
     </Material>
     <Material name="grate" materialId="8" specularColor="0.0588235 1 0">
       <Texture fileId="4"/>
@@ -48,7 +52,7 @@
     <Material name="lensDark" materialId="21" diffuseColor="0.14902 0.160784 0.14902 1" specularColor="0.0588235 1 0">
     </Material>
     <Material name="mist" materialId="26" specularColor="0.0588235 1 0" alphaBlending="true">
-      <Texture fileId="22"/>
+      <Texture fileId="23"/>
     </Material>
     <Material name="nameplate" materialId="23" specularColor="0.0588235 1 0">
       <Texture fileId="17"/>
@@ -79,120 +83,128 @@
   </Shapes>
 
   <Scene>
-    <TransformGroup name="agriculturalWashBay" nodeId="80">
-      <TransformGroup name="body" nodeId="81">
-        <Shape name="body_washConcrete" shapeId="1" nodeId="82" castsShadows="true" receiveShadows="true" materialIds="2"/>
-        <Shape name="body_darkConcrete" shapeId="2" nodeId="83" castsShadows="true" receiveShadows="true" materialIds="4"/>
-        <Shape name="body_grate" shapeId="3" nodeId="84" castsShadows="true" receiveShadows="true" materialIds="8"/>
-        <Shape name="body_steelDark" shapeId="4" nodeId="85" castsShadows="true" receiveShadows="true" materialIds="6"/>
-        <Shape name="body_zinc" shapeId="5" nodeId="86" castsShadows="true" receiveShadows="true" materialIds="20"/>
-        <Shape name="body_concreteEdge" shapeId="6" nodeId="87" castsShadows="true" receiveShadows="true" materialIds="3"/>
-        <Shape name="body_steel" shapeId="7" nodeId="88" castsShadows="true" receiveShadows="true" materialIds="5"/>
-        <Shape name="body_brass" shapeId="8" nodeId="89" castsShadows="true" receiveShadows="true" materialIds="14"/>
-        <Shape name="body_rubber" shapeId="9" nodeId="90" castsShadows="true" receiveShadows="true" materialIds="15"/>
-        <Shape name="body_greenDark" shapeId="10" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="12"/>
-        <Shape name="body_green" shapeId="11" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="11"/>
-        <Shape name="body_warning" shapeId="12" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="22"/>
-        <Shape name="body_nameplate" shapeId="13" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="23"/>
-        <Shape name="body_lensDark" shapeId="14" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="21"/>
+    <TransformGroup name="agriculturalWashBay" nodeId="85">
+      <TransformGroup name="body" nodeId="86">
+        <Shape name="body_washConcrete" shapeId="1" nodeId="87" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="body_darkConcrete" shapeId="2" nodeId="88" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="body_grate" shapeId="3" nodeId="89" castsShadows="true" receiveShadows="true" materialIds="8"/>
+        <Shape name="body_steelDark" shapeId="4" nodeId="90" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="body_zinc" shapeId="5" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="20"/>
+        <Shape name="body_concrete" shapeId="6" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="1"/>
+        <Shape name="body_steel" shapeId="7" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="body_brass" shapeId="8" nodeId="94" castsShadows="true" receiveShadows="true" materialIds="14"/>
+        <Shape name="body_rubber" shapeId="9" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="15"/>
+        <Shape name="body_greenDark" shapeId="10" nodeId="96" castsShadows="true" receiveShadows="true" materialIds="12"/>
+        <Shape name="body_green" shapeId="11" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        <Shape name="body_warning" shapeId="12" nodeId="98" castsShadows="true" receiveShadows="true" materialIds="22"/>
+        <Shape name="body_nameplate" shapeId="13" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="23"/>
+        <Shape name="body_lensDark" shapeId="14" nodeId="100" castsShadows="true" receiveShadows="true" materialIds="21"/>
+        <Shape name="body_red" shapeId="15" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="16"/>
+        <Shape name="body_gauge" shapeId="16" nodeId="102" castsShadows="true" receiveShadows="true" materialIds="24"/>
       </TransformGroup>
-      <TransformGroup name="ink" nodeId="96">
-        <Shape name="ink_steelDark" shapeId="15" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="6"/>
+      <TransformGroup name="ink" nodeId="103">
+        <Shape name="ink_steelDark" shapeId="17" nodeId="104" castsShadows="true" receiveShadows="true" materialIds="6"/>
       </TransformGroup>
-      <TransformGroup name="activeLamp" visibility="false" nodeId="98">
-        <Shape name="activeLamp_amber" shapeId="16" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="17"/>
+      <TransformGroup name="activeLamp" visibility="false" nodeId="105">
+        <Shape name="activeLamp_amber" shapeId="18" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="17"/>
       </TransformGroup>
-      <TransformGroup name="dryLamp" visibility="false" nodeId="100">
-        <Shape name="dryLamp_red" shapeId="17" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="16"/>
+      <TransformGroup name="dryLamp" visibility="false" nodeId="107">
+        <Shape name="dryLamp_red" shapeId="19" nodeId="108" castsShadows="true" receiveShadows="true" materialIds="16"/>
       </TransformGroup>
-      <TransformGroup name="spray" visibility="false" nodeId="102">
-        <TransformGroup name="sprayPhase1" visibility="false" nodeId="103">
-          <Shape name="sprayPhase1_droplet" shapeId="18" nodeId="104" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase1_mist" shapeId="19" nodeId="105" castsShadows="false" receiveShadows="false" materialIds="26"/>
+      <TransformGroup name="spray" visibility="false" nodeId="109">
+        <TransformGroup name="sprayPhase1" visibility="false" nodeId="110">
+          <Shape name="sprayPhase1_droplet" shapeId="20" nodeId="111" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase1_mist" shapeId="21" nodeId="112" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase2" visibility="false" nodeId="106">
-          <Shape name="sprayPhase2_droplet" shapeId="20" nodeId="107" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase2_mist" shapeId="21" nodeId="108" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase2" visibility="false" nodeId="113">
+          <Shape name="sprayPhase2_droplet" shapeId="22" nodeId="114" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase2_mist" shapeId="23" nodeId="115" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase3" visibility="false" nodeId="109">
-          <Shape name="sprayPhase3_droplet" shapeId="22" nodeId="110" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase3_mist" shapeId="23" nodeId="111" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase3" visibility="false" nodeId="116">
+          <Shape name="sprayPhase3_droplet" shapeId="24" nodeId="117" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase3_mist" shapeId="25" nodeId="118" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase4" visibility="false" nodeId="112">
-          <Shape name="sprayPhase4_droplet" shapeId="24" nodeId="113" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase4_mist" shapeId="25" nodeId="114" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase4" visibility="false" nodeId="119">
+          <Shape name="sprayPhase4_droplet" shapeId="26" nodeId="120" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase4_mist" shapeId="27" nodeId="121" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase5" visibility="false" nodeId="115">
-          <Shape name="sprayPhase5_droplet" shapeId="26" nodeId="116" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase5_mist" shapeId="27" nodeId="117" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase5" visibility="false" nodeId="122">
+          <Shape name="sprayPhase5_droplet" shapeId="28" nodeId="123" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase5_mist" shapeId="29" nodeId="124" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase6" visibility="false" nodeId="118">
-          <Shape name="sprayPhase6_droplet" shapeId="28" nodeId="119" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase6_mist" shapeId="29" nodeId="120" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase6" visibility="false" nodeId="125">
+          <Shape name="sprayPhase6_droplet" shapeId="30" nodeId="126" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase6_mist" shapeId="31" nodeId="127" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase7" visibility="false" nodeId="121">
-          <Shape name="sprayPhase7_droplet" shapeId="30" nodeId="122" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase7_mist" shapeId="31" nodeId="123" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase7" visibility="false" nodeId="128">
+          <Shape name="sprayPhase7_droplet" shapeId="32" nodeId="129" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase7_mist" shapeId="33" nodeId="130" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
-        <TransformGroup name="sprayPhase8" visibility="false" nodeId="124">
-          <Shape name="sprayPhase8_droplet" shapeId="32" nodeId="125" castsShadows="false" receiveShadows="false" materialIds="25"/>
-          <Shape name="sprayPhase8_mist" shapeId="33" nodeId="126" castsShadows="false" receiveShadows="false" materialIds="26"/>
+        <TransformGroup name="sprayPhase8" visibility="false" nodeId="131">
+          <Shape name="sprayPhase8_droplet" shapeId="34" nodeId="132" castsShadows="false" receiveShadows="false" materialIds="25"/>
+          <Shape name="sprayPhase8_mist" shapeId="35" nodeId="133" castsShadows="false" receiveShadows="false" materialIds="26"/>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="collision" nodeId="127">
-        <Shape name="slab" shapeId="34" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="128" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="slab" shapeId="35" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="129" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="slab" shapeId="36" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="130" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="slab" shapeId="37" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="131" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="slab" shapeId="38" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="132" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="slab" shapeId="39" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="133" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="splashKerb" shapeId="40" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="134" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="splashKerb" shapeId="41" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="135" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="42" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="136" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="43" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="137" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="beamCollision" shapeId="44" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="138" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="45" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="139" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="46" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="140" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="beamCollision" shapeId="47" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="141" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="48" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="142" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="columnCollision" shapeId="49" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="143" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="beamCollision" shapeId="50" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="144" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="plinth" shapeId="51" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="145" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pumpHousing" shapeId="52" static="true" collision="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="146" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="34" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="147" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="35" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="148" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="36" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="149" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="37" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="150" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="38" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="151" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="39" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="152" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="40" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="153" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="41" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="154" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="42" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="155" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="43" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="156" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="44" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="157" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="45" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="158" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="46" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="159" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="47" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="160" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="48" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="161" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="49" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="162" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="50" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="163" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="51" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="164" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
-        <Shape name="pickCollision" shapeId="52" static="true" collision="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="165" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+      <TransformGroup name="collision" nodeId="134">
+        <Shape name="slab" shapeId="36" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="135" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="slab" shapeId="37" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="136" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="slab" shapeId="38" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="137" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="slab" shapeId="39" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="138" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="slab" shapeId="40" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="139" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="slab" shapeId="41" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="140" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="sideWall" shapeId="42" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="141" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="sideWall" shapeId="43" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="142" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="44" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="143" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="45" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="144" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="beamCollision" shapeId="46" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="145" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="47" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="146" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="48" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="147" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="beamCollision" shapeId="49" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="148" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="50" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="149" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="columnCollision" shapeId="51" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="150" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="beamCollision" shapeId="52" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="151" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="plinth" shapeId="53" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="152" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pumpHousing" shapeId="54" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="153" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="36" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="154" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="37" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="155" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="38" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="156" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="39" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="157" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="40" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="158" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="41" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="159" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="42" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="160" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="43" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="161" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="44" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="162" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="45" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="163" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="46" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="164" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="47" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="165" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="48" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="166" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="49" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="167" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="50" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="168" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="51" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="169" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="52" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="170" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="53" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="171" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="54" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="172" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="mainsHousing" shapeId="55" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="173" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="55" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="174" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="mainsPipe" shapeId="56" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="175" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="56" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="176" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="joiningPipe" shapeId="57" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="177" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
+        <Shape name="pickCollision" shapeId="57" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="178" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="6"/>
       </TransformGroup>
-      <TransformGroup name="pumpSound" translation="3.94 0.7 0.1" nodeId="166"/>
-      <TransformGroup name="spraySound" translation="0 1.5 0" nodeId="167"/>
-      <TransformGroup name="testStart" translation="-4.35 0 -6.1" nodeId="168">
-        <TransformGroup name="testEnd" translation="8.7 6.15 12.2" nodeId="169"/>
+      <TransformGroup name="pumpSound" translation="5.4 0.8 0.1" nodeId="179"/>
+      <TransformGroup name="spraySound" translation="0 1.5 0" nodeId="180"/>
+      <TransformGroup name="testStart" translation="-4.35 0 -6.1" nodeId="181">
+        <TransformGroup name="testEnd" translation="11.25 6.15 12.2" nodeId="182"/>
       </TransformGroup>
-      <TransformGroup name="levelStart" translation="-4.35 0 -6.1" nodeId="170"/>
-      <TransformGroup name="levelWidth" translation="4.35 0 -6.1" nodeId="171"/>
-      <TransformGroup name="levelHeight" translation="-4.35 0 6.1" nodeId="172"/>
-      <TransformGroup name="updateStart" translation="-4.35 0 -6.1" nodeId="173"/>
-      <TransformGroup name="updateEnd" translation="4.35 0 6.1" nodeId="174"/>
-      <TransformGroup name="clearStart" translation="-4.35 0 -6.1" nodeId="175"/>
-      <TransformGroup name="clearWidth" translation="4.35 0 -6.1" nodeId="176"/>
-      <TransformGroup name="clearHeight" translation="-4.35 0 6.1" nodeId="177"/>
-      <TransformGroup name="origin" translation="0 0.07 0" nodeId="178"/>
+      <TransformGroup name="levelStart" translation="-4.35 0 -6.1" nodeId="183"/>
+      <TransformGroup name="levelWidth" translation="6.9 0 -6.1" nodeId="184"/>
+      <TransformGroup name="levelHeight" translation="-4.35 0 6.1" nodeId="185"/>
+      <TransformGroup name="updateStart" translation="-4.35 0 -6.1" nodeId="186"/>
+      <TransformGroup name="updateEnd" translation="6.9 0 6.1" nodeId="187"/>
+      <TransformGroup name="clearStart" translation="-4.35 0 -6.1" nodeId="188"/>
+      <TransformGroup name="clearWidth" translation="6.9 0 -6.1" nodeId="189"/>
+      <TransformGroup name="clearHeight" translation="-4.35 0 6.1" nodeId="190"/>
+      <TransformGroup name="origin" translation="0 0.07 0" nodeId="191"/>
     </TransformGroup>
   </Scene>
 

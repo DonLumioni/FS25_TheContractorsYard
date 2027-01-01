@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <placeable type="yardWaterFacility">
   <storeData>
-    <name>Agricultural drive-through wash bay with pump</name>
+    <name>Drive-through wash bay with water pump</name>
     <image>images/agriculturalWashBay.dds</image>
     <price>27500</price>
     <dailyUpkeep>15</dailyUpkeep>
@@ -13,7 +13,7 @@
     <canBeSold>true</canBeSold>
     <showInStore>true</showInStore>
     <functions>
-      <function>Automatic drive-through wash gantry with its own metered water pump; no separate connection or tank required.</function>
+      <function>Drive in and the wash starts by itself. Comes with its own water pump, so no tank or water connection is needed. Concrete walls on both sides.</function>
     </functions>
     <brush>
       <type>placeable</type>
@@ -46,7 +46,7 @@
       <updateArea startNode="updateStart" endNode="updateEnd" />
     </updateAreas>
   </ai>
-  <yardWater kind="wash" selfSupply="true" rate="120" capacity="0" tariff="2.5" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
+  <yardWater kind="wash" ownPump="true" rate="120" capacity="2000" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
     <sounds>
       <pump file="sounds/yardWater/pump.ogg" linkNode="pumpSound" volumeScale="0.65" innerRadius="3" outerRadius="25" fadeIn=".12" fadeOut=".15" />
       <water file="sounds/yardWater/water.ogg" linkNode="spraySound" volumeScale="0.8" innerRadius="4" outerRadius="30" fadeIn=".08" fadeOut=".15" />
@@ -117,9 +117,11 @@
       </mist>
     </water>
   </yardWater>
-  <yardAward root="itemRoot" translation="3.94 0.932 0.572" rotation="0 0 0">
+  <yardAward root="itemRoot" translation="4.22 0.932 0.572" rotation="0 0 0">
     <line text="{firm}" height="0" size=".043" width=".32" materialNode="signInk" />
     <line text="AWB-120" height="-.053" size=".033" width=".32" materialNode="signInk" />
+    <line text="{firm}" translation="5.475 1.112 0.573" height="0" size=".057" width=".57" materialNode="signInk" />
+    <line text="MWC-250" translation="5.475 1.112 0.573" height="-.052" size=".038" width=".51" materialNode="signInk" />
   </yardAward>
   <i3dMappings>
     <i3dMapping id="itemRoot" node="0&gt;" />

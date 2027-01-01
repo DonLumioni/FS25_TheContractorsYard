@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DonLumioni</author>
-    <version>0.3.19.0</version>
+    <version>0.3.20.0</version>
     <title><en>The Contractors Yard</en></title>
-    <description><en>Buildings for a contractor's yard: two main offices, two satellite offices, two engineers' workshops, two supplies warehouses, two buildings with both under one roof, and a chill-out building. New machines can be delivered straight to a workshop, and shelves take in the supplies of Advanced Damage System. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name. Includes a drive-through wash bay with integrated metered water pump; legacy MWC-250 connections remain compatible with existing saves.</en></description>
+    <description><en>Buildings for a contractor's yard: two main offices, two satellite offices, two engineers' workshops, two supplies warehouses, two buildings with both under one roof, and a chill-out building. New machines can be delivered straight to a workshop, and shelves take in the supplies of Advanced Damage System. Needs The Contractors Furniture, so the buildings can come furnished. With The Contractor by Ozz they show your own logo and company name. Also a drive-through wash bay that comes with its own water pump.</en></description>
     <iconFilename>icon.dds</iconFilename>
     <multiplayer supported="true"/>
     <storeItems>
