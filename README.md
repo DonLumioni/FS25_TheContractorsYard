@@ -1,6 +1,6 @@
 # The Contractors Yard (FS25)
 
-> **Development status — 1 January 2027:** newest test package **0.3.21.0** (196 files; SHA-256 `3f4d9933af0e59af8bd50b9f8d64f8a7952fd1aefdda7c3266770fec19794cbc`). [Authoritative branch `develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop), commit `f2da127b9230`. All new Yard work must start here; earlier review/feature branches are historical rollback references. Static checks passed; game acceptance pending. Default-branch sources and release history below are historical, not the current development build.
+> **Development status — 1 January 2027:** newest test package **0.3.22.0** (196 files; SHA-256 `e0804d8b1a276a8ccee424adbce8b5915d9eaa6025f8f1d99141158d0b935dff`). [Authoritative branch `develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop), commit `2e02603248c3`. All new Yard work must start here; earlier review/feature branches are historical rollback references. Static checks passed; game acceptance pending. Default-branch sources and release history below are historical, not the current development build.
 
 > [Collection development register](docs/development-baseline-2027-01-01.md) — current review versions and source status.
 
