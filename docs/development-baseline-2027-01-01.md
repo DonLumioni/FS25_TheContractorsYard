@@ -9,7 +9,7 @@
 | Equipment (private) | 0.0.28.0 (test) | 0.0.12.0 | [review/equipment-0.0.28.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.28.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
 | Fleet | 0.0.3.1 (test) | 0.0.3.0 | [review/fleet-0.0.3.1](https://github.com/DonLumioni/FS25_TheContractorsFleet/tree/review/fleet-0.0.3.1) | `0e80a5757f2f` | Not released |
-| Wardrobe | 0.1.5.1 (icon candidate; installed 0.1.5.0) | not installed | [develop](https://github.com/DonLumioni/FS25_TheContractorsWardrobe/tree/develop) | `b0ab8b7ba7c4` | 0.1.4.3 (recorded release; not newly published) |
+| Wardrobe | 0.1.5.1 (test installed) | not installed | [develop](https://github.com/DonLumioni/FS25_TheContractorsWardrobe/tree/develop) | `b0ab8b7ba7c4` | 0.1.4.3 (recorded release; not newly published) |
 | Workshop Shortcut (private) | 0.5.0.0 (last recorded) | Not verified | review/workshop-shortcut-0.5.0.0 | See private repository | On hold by owner |
 | Mod Switcher | 1.1 (last recorded) | Not a game mod | No repository identified | — | Utility; unchanged |
 
