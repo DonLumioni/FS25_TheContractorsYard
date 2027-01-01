@@ -4,7 +4,7 @@
 
 | Mod | Current development version | Normal play version | GitHub review | Review commit | Release status |
 |---|---|---|---|---|---|
-| Yard | 0.3.20.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `fb55fc4bcd76` | 0.3.5.0 (recorded release; not newly published) |
+| Yard | 0.3.21.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `f2da127b9230` | 0.3.5.0 (recorded release; not newly published) |
 | Furniture | 0.1.31.0 (test) | 0.1.28.2 | [review/furniture-0.1.31.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.31.0) | `ed78b063d709` | 0.1.22.0 (recorded release; not newly published) |
 | Equipment (private) | 0.0.26.0 (test) | 0.0.12.0 | [review/equipment-0.0.26.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.26.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
@@ -17,7 +17,7 @@ Each installed package was fully read and SHA-256 hashed; Wardrobe 0.1.5.0 is no
 
 ## Yard development control
 
-**Sole active development branch: [`develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop).** The newest test ZIP is 0.3.20.0, SHA-256 `8eba76840ccfd39f72f0143ea3cda1d780d38b1e58364585a09aef6d5e0ab74d`. The owner chose it on 1 January 2027 as the one version to build on. It replaces both 0.3.19.0 builds. The wash bay has its own pump and free water. The 0.3.15.0 and 0.3.17.1 review and feature branches remain historical. No further independent Yard line: coordinate changes one after another from `develop`. See [the review record](https://github.com/DonLumioni/FS25_TheContractorsYard/blob/develop/docs/review-0.3.20.0.md).
+**Sole active development branch: [`develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop).** The newest test ZIP is 0.3.21.0, SHA-256 `3f4d9933af0e59af8bd50b9f8d64f8a7952fd1aefdda7c3266770fec19794cbc`. It is built on 0.3.20.0, which the owner chose on 1 January 2027 as the one version to build on. That version replaced both 0.3.19.0 builds. The wash bay has its own pump, with a water valve since 0.3.21.0, and free water. The 0.3.15.0 and 0.3.17.1 review and feature branches remain historical. No further independent Yard line: coordinate changes one after another from `develop`. See [the review record](https://github.com/DonLumioni/FS25_TheContractorsYard/blob/develop/docs/review-0.3.21.0.md).
 
 ## Next gates
 
