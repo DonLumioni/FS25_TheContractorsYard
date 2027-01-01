@@ -4,9 +4,9 @@
 
 | Mod | Current development version | Normal play version | GitHub review | Review commit | Release status |
 |---|---|---|---|---|---|
-| Yard | 0.3.19.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `f6898e487305` | 0.3.5.0 (recorded release; not newly published) |
-| Furniture | 0.1.30.0 (test) | 0.1.28.2 | [review/furniture-0.1.30.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.30.0) | `dc1122a222ff` | 0.1.22.0 (recorded release; not newly published) |
-| Equipment (private) | 0.0.23.0 (test) | 0.0.12.0 | [review/equipment-0.0.23.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.23.0) | See private repository | Not released; private |
+| Yard | 0.3.20.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `fb55fc4bcd76` | 0.3.5.0 (recorded release; not newly published) |
+| Furniture | 0.1.31.0 (test) | 0.1.28.2 | [review/furniture-0.1.31.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.31.0) | `ed78b063d709` | 0.1.22.0 (recorded release; not newly published) |
+| Equipment (private) | 0.0.26.0 (test) | 0.0.12.0 | [review/equipment-0.0.26.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.26.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
 | Fleet | 0.0.3.1 (test) | 0.0.3.0 | [review/fleet-0.0.3.1](https://github.com/DonLumioni/FS25_TheContractorsFleet/tree/review/fleet-0.0.3.1) | `0e80a5757f2f` | Not released |
 | Wardrobe | 0.1.5.0 (test) | not installed | [develop](https://github.com/DonLumioni/FS25_TheContractorsWardrobe/tree/develop) | `18e6092842ea` | 0.1.4.3 (recorded release; not newly published) |
@@ -17,7 +17,7 @@ Each installed package was fully read and SHA-256 hashed; Wardrobe 0.1.5.0 is no
 
 ## Yard development control
 
-**Sole active development branch: [`develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop).** The owner test ZIP has been replaced by 0.3.19.0, based on 0.3.18.0. SHA-256 `3f086f3ddf1ecbc525ee447f4870a4dcd2f699bae8ef2110324fe2aee387673e`. This combines the native pressure washer with an integrated metered pump and restored explicit physical and pick collision flags. 0.3.18.0 is backed up with its original hash, and the 0.3.15.0/0.3.17.1 review/feature branches remain historical. No further independent Yard line: coordinate Lucy/Ludwig changes sequentially from `develop`. See [reconciliation and game acceptance gates](https://github.com/DonLumioni/FS25_TheContractorsYard/blob/develop/docs/review-0.3.19.0.md).
+**Sole active development branch: [`develop`](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop).** The newest test ZIP is 0.3.20.0, SHA-256 `8eba76840ccfd39f72f0143ea3cda1d780d38b1e58364585a09aef6d5e0ab74d`. The owner chose it on 1 January 2027 as the one version to build on. It replaces both 0.3.19.0 builds. The wash bay has its own pump and free water. The 0.3.15.0 and 0.3.17.1 review and feature branches remain historical. No further independent Yard line: coordinate changes one after another from `develop`. See [the review record](https://github.com/DonLumioni/FS25_TheContractorsYard/blob/develop/docs/review-0.3.20.0.md).
 
 ## Next gates
 
