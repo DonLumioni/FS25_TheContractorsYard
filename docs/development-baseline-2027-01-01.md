@@ -4,7 +4,7 @@
 
 | Mod | Current development version | Normal play version | GitHub review | Review commit | Release status |
 |---|---|---|---|---|---|
-| Yard | 0.3.30.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `222995ff74b9` | 0.3.5.0 (recorded release; not newly published) |
+| Yard | 0.3.31.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `f240d9529ba0` | 0.3.5.0 (recorded release; not newly published) |
 | Furniture | 0.1.31.0 (test) | 0.1.28.2 | [review/furniture-0.1.31.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.31.0) | `ed78b063d709` | 0.1.22.0 (recorded release; not newly published) |
 | Equipment (private) | 0.0.35.0 (2 January 2027, not tried in the game; 0.0.34.0 is the locked base) | 0.0.12.0 | [review/equipment-0.0.35.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.35.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
