@@ -48,6 +48,7 @@
     </updateAreas>
   </ai>
   <yardWater kind="wash" ownPump="true" valve="washWaterValve" rate="120" capacity="2000" halfWidth="3" halfLength="2" clearHeight="5.5" cleanSeconds="6" origin="origin" spray="spray" dryLamp="dryLamp" activeLamp="activeLamp">
+    <cabinet door="washPumpDoor" needle="gaugeNeedle" signOpen="signOpen" signClose="signClose" signOn="signOn" signOff="signOff" doorTrigger="pumpDoorTrigger" valveTrigger="waterValveTrigger" />
     <sounds>
       <pump file="sounds/yardWater/pump.ogg" linkNode="pumpSound" volumeScale="0.65" innerRadius="3" outerRadius="25" fadeIn=".12" fadeOut=".15" />
       <water file="sounds/yardWater/water.ogg" linkNode="spraySound" volumeScale="0.8" innerRadius="4" outerRadius="30" fadeIn=".08" fadeOut=".15" />
@@ -129,10 +130,10 @@
       <controls triggerNode="pumpDoorTrigger" posAction="ACTIVATE_HANDTOOL" posText="Open pump cabinet" negText="Close pump cabinet" />
     </animatedObject>
     <animatedObject saveId="washWaterValve">
-      <animation duration="1.6">
+      <animation duration="2.8">
         <part node="waterValve">
           <keyFrame time="0" rotation="0 0 0" />
-          <keyFrame time="1.6" rotation="0 0 420" />
+          <keyFrame time="2.8" rotation="0 0 540" />
         </part>
       </animation>
       <controls triggerNode="waterValveTrigger" posAction="ACTIVATE_HANDTOOL" posText="Turn water on" negText="Turn water off" />
@@ -172,5 +173,10 @@
     <i3dMapping id="waterValve" node="0&gt;19" />
     <i3dMapping id="pumpDoorTrigger" node="0&gt;20" />
     <i3dMapping id="waterValveTrigger" node="0&gt;21" />
+    <i3dMapping id="gaugeNeedle" node="0&gt;22" />
+    <i3dMapping id="signOpen" node="0&gt;23" />
+    <i3dMapping id="signClose" node="0&gt;24" />
+    <i3dMapping id="signOn" node="0&gt;25" />
+    <i3dMapping id="signOff" node="0&gt;26" />
   </i3dMappings>
 </placeable>

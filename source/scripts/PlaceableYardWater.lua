@@ -77,7 +77,20 @@ function W.registerXMLPaths(schema,basePath)
     for _, field in ipairs({"origin","spray","dryLamp","activeLamp"}) do
         schema:register(XMLValueType.NODE_INDEX,key.."#"..field,"Yard water "..field)
     end
+    for _, field in ipairs({"needle","signOpen","signClose","signOn","signOff","doorTrigger","valveTrigger"}) do
+        schema:register(XMLValueType.NODE_INDEX,key..".cabinet#"..field,"Pump cabinet "..field)
+    end
+    schema:register(XMLValueType.STRING,key..".cabinet#door","saveId of the animated object that is the cabinet's door")
+    for _, field in ipairs({"origin","puff","lumps","floor"}) do
+        schema:register(XMLValueType.NODE_INDEX,key..".foam#"..field,"Foam "..field)
+    end
+    schema:register(XMLValueType.FLOAT,key..".foam#soakSeconds","How long a vehicle stands in the foam until it is covered")
+    schema:register(XMLValueType.FLOAT,key..".foam#withoutFoam","How fast water alone cleans, as a share of water after foam")
+    schema:register(XMLValueType.STRING,key..".foam.nozzle(?)#position","x y z in metres, from the foam arch's own middle")
+    schema:register(XMLValueType.STRING,key..".foam.nozzle(?)#direction","Where it sprays, x y z")
+    schema:register(XMLValueType.FLOAT,key..".foam.nozzle(?)#reach","How far the foam flies in metres")
     if SoundManager ~= nil and SoundManager.registerSampleXMLPaths ~= nil then
+        SoundManager.registerSampleXMLPaths(schema,key..".sounds","foam")
         SoundManager.registerSampleXMLPaths(schema,key..".sounds","pump")
         SoundManager.registerSampleXMLPaths(schema,key..".sounds","water")
     end
@@ -307,8 +320,9 @@ local function applyVisuals(self)
                 if #s.mists>0 then g_effectManager:stopEffects(s.mists) end
             end
         end
-        show(s.activeLamp,washing)
-        show(s.dryLamp,s.state==W.STATE.DRY)
+        local foaming=s.foam~=nil and s.foam.state==W.STATE.WASHING
+        show(s.activeLamp,washing or foaming)
+        show(s.dryLamp,s.state==W.STATE.DRY or (s.foam~=nil and s.foam.state==W.STATE.DRY))
         if washing and s.water~=nil and s.ready then self:raiseActive() end
         if washing and s.water==nil then
             if s.frame==nil or s.frame==0 then s.frameMs=0;setFrame(s,1) end
@@ -317,12 +331,17 @@ local function applyVisuals(self)
             setFrame(s,0)
         end
         if s.samples and g_soundManager then
-            if washing and s.ready and not s.soundPlaying then
-                g_soundManager:playSamples(s.samples)
-                s.soundPlaying=true
-            elseif not washing and s.soundPlaying then
-                g_soundManager:stopSamples(s.samples)
-                s.soundPlaying=false
+            -- the pump runs for either arch, the water and the foam each for its own
+            s.playing=s.playing or {}
+            for name,runs in pairs({pump=washing or foaming,water=washing,foam=foaming}) do
+                local sample=s.samples[name]
+                if sample~=nil and runs and s.ready and not s.playing[name] then
+                    g_soundManager:playSample(sample)
+                    s.playing[name]=true
+                elseif sample~=nil and not runs and s.playing[name] then
+                    g_soundManager:stopSample(sample)
+                    s.playing[name]=false
+                end
             end
         end
     end
@@ -346,11 +365,29 @@ local function updateVisuals(self,s,dt)
 end
 -- A bay with a valve has water only while the valve is open. It is an animated object of the game, which
 -- keeps its position in the savegame and sends it to the other players.
-local function valveOpen(self,s)
-    if s.valveId==nil then return true end
+local function valveTime(self,s)
+    if s.valveId==nil then return 1 end
     if s.valve==nil and self.getAnimatedObjectBySaveId~=nil then s.valve=self:getAnimatedObjectBySaveId(s.valveId) end
-    if s.valve==nil or s.valve.animation==nil then return true end
-    return (s.valve.animation.time or 0)>=0.5
+    if s.valve==nil or s.valve.animation==nil then return 1 end
+    return s.valve.animation.time or 0
+end
+local function valveOpen(self,s) return valveTime(self,s)>=0.5 end
+local function doorTime(self,s)
+    if s.door==nil and s.doorId~=nil and self.getAnimatedObjectBySaveId~=nil then s.door=self:getAnimatedObjectBySaveId(s.doorId) end
+    if s.door==nil or s.door.animation==nil then return 0 end
+    return s.door.animation.time or 0
+end
+-- The signs, the gauge and the foam: on each player's own computer, every frame.
+local function startShow(self,s)
+    if not self.isClient or s.show~=nil or (s.cabinetParts==nil and s.foamParts==nil) or g_currentMission.addUpdateable==nil then return end
+    local spraying=function() return s.state==W.STATE.WASHING or (s.foam~=nil and s.foam.state==W.STATE.WASHING) end
+    local cabinet=s.cabinetParts~=nil and YardPumpCabinet.new(s.cabinetParts,function() return doorTime(self,s) end,function() return valveTime(self,s) end,spraying) or nil
+    local foam=s.foamParts~=nil and YardFoam.new(s.foamParts,s.foamNozzles,s.halfWidth,s.halfLength,W.CAB) or nil
+    s.show={cabinet=cabinet,foam=foam,update=function(_,dt)
+        if cabinet~=nil then cabinet:update(dt) end
+        if foam~=nil then foam:update(dt,s.foam.state==W.STATE.WASHING,s.state==W.STATE.WASHING) end
+    end}
+    g_currentMission:addUpdateable(s.show)
 end
 function W.registerFunctions(t)
     SpecializationUtil.registerFunction(t,"yardWaterRaycastCallback",W.yardWaterRaycastCallback)
@@ -368,7 +405,7 @@ function W:updateInfo(superFunc,infoTable)
     elseif s.ownPump then
         table.insert(infoTable,{title="Water supply",text=string.format("Own pump, %.0f L/min",s.rate)})
         table.insert(infoTable,{title="Water used",text=string.format("%.0f L",s.meter)})
-        table.insert(infoTable,{title="Wash bay",text=not valveOpen(self,s) and "Water is turned off at the pump" or s.state==W.STATE.WASHING and "Washing" or "Ready / idle"})
+        table.insert(infoTable,{title="Wash bay",text=not valveOpen(self,s) and "Water is turned off at the pump" or s.foam~=nil and s.foam.state==W.STATE.WASHING and (s.state==W.STATE.WASHING and "Foam and rinse" or "Foam") or s.state==W.STATE.WASHING and (s.foam~=nil and "Rinse" or "Washing") or "Ready / idle"})
     else
         table.insert(infoTable,{title="Wash water",text=string.format("%.0f / %.0f L",s.buffer,s.capacity)})
         table.insert(infoTable,{title="Wash bay",text=({"Ready / idle","Washing","No water"})[s.state+1]})
@@ -377,13 +414,13 @@ end
 function W:onLoad(savegame)
     local key="placeable.yardWater"
     local xml=self.xmlFile
-    local function num(field, default)
-        local value=xml:getValue(key.."#"..field,default)
+    local function num(field, default, part)
+        local value=xml:getValue(key..(part or "").."#"..field,default)
         if not valid(value) then return default end
         return value
     end
-    local function node(field)
-        return xml:getValue(key.."#"..field,nil,self.components,self.i3dMappings)
+    local function node(field, part)
+        return xml:getValue(key..(part or "").."#"..field,nil,self.components,self.i3dMappings)
     end
     local kind=xml:getValue(key.."#kind","wash")
     local s={kind=kind,rate=num("rate",kind=="mains" and 250 or 120),radius=num("radius",25),
@@ -392,6 +429,28 @@ function W:onLoad(savegame)
         origin=node("origin"),spray=node("spray"),dryLamp=node("dryLamp"),activeLamp=node("activeLamp"),
         buffer=0,meter=0,lastSentMeter=0,ownPump=kind=="wash" and xml:getValue(key.."#ownPump",false)==true,state=W.STATE.IDLE,elapsed=0,ready=false,flag=self:getNextDirtyFlag(),lastSentBuffer=0}
     s.valveId=xml:getValue(key.."#valve")
+    if xml:hasProperty(key..".cabinet") then
+        s.doorId=xml:getValue(key..".cabinet#door")
+        local parts={needle=node("needle",".cabinet"),open=node("signOpen",".cabinet"),close=node("signClose",".cabinet"),on=node("signOn",".cabinet"),off=node("signOff",".cabinet"),
+            doorTrigger=node("doorTrigger",".cabinet"),valveTrigger=node("valveTrigger",".cabinet")}
+        if self.isClient then s.cabinetParts=parts end
+    end
+    if kind=="wash" and xml:hasProperty(key..".foam") then
+        local parts={origin=node("origin",".foam"),puff=node("puff",".foam"),lumps=node("lumps",".foam"),floor=node("floor",".foam"),rinse=s.origin}
+        if parts.origin~=nil and parts.origin~=0 then
+            s.foam={origin=parts.origin,state=W.STATE.IDLE,soakSeconds=math.max(0.5,num("soakSeconds",3,".foam")),withoutFoam=clamp(num("withoutFoam",0.35,".foam"),0,1),coats=setmetatable({},{__mode="k"})}
+            if self.isClient and parts.puff~=nil and parts.lumps~=nil then
+                s.foamParts=parts
+                s.foamNozzles={}
+                xml:iterate(key..".foam.nozzle",function(_,k)
+                    local ox,oy,oz=getTranslation(parts.origin)
+                    local x,y,z=numbers(xml:getValue(k.."#position"))
+                    local dx,dy,dz=numbers(xml:getValue(k.."#direction"))
+                    s.foamNozzles[#s.foamNozzles+1]={x=x+ox,y=y+oy,z=z+oz,dx=dx,dy=dy,dz=dz,reach=xml:getValue(k.."#reach",2.5)}
+                end)
+            end
+        end
+    end
     self.yardWater=s
     if s.origin==nil or s.origin==0 or (kind~="wash" and kind~="mains") then
         Logging.xmlError(xml,"Missing or invalid yardWater configuration")
@@ -412,6 +471,7 @@ function W:onLoad(savegame)
             s.samples={}
             s.samples.pump=g_soundManager:loadSampleFromXML(xml,key..".sounds","pump",self.baseDirectory,self.components,0,AudioGroup.ENVIRONMENT,self.i3dMappings,nil)
             s.samples.water=g_soundManager:loadSampleFromXML(xml,key..".sounds","water",self.baseDirectory,self.components,0,AudioGroup.ENVIRONMENT,self.i3dMappings,nil)
+            if s.foam~=nil then s.samples.foam=g_soundManager:loadSampleFromXML(xml,key..".sounds","foam",self.baseDirectory,self.components,0,AudioGroup.ENVIRONMENT,self.i3dMappings,nil) end
         end
     end
     applyVisuals(self)
@@ -437,6 +497,7 @@ function W:onFinalizePlacement(savegame)
     end
     s.ready=true
     applyVisuals(self)
+    startShow(self,s)
     self:raiseActive()
 end
 -- Placeable save/load dispatch supplies the exact specialization key.
@@ -463,6 +524,11 @@ function W:onDelete()
     if self.yardWater~=nil then
         local s=self.yardWater
         s.ready=false
+        if s.show~=nil then
+            g_currentMission:removeUpdateable(s.show)
+            if s.show.foam~=nil then s.show.foam:delete() end
+            s.show=nil
+        end
         if s.water~=nil then
             g_effectManager:deleteEffects(s.water)
             if s.mists~=nil and #s.mists>0 then g_effectManager:deleteEffects(s.mists) end
@@ -503,20 +569,20 @@ local function buyWater(source, requested, farmId)
     end
     return litres
 end
-local function vehicleInside(v, s)
+local function vehicleInside(v, s, origin)
     if v.rootNode==nil or v.rootNode==0 then return false end
     local x,y,z=getWorldTranslation(v.rootNode)
-    local lx,ly,lz=worldToLocal(s.origin,x,y,z)
+    local lx,ly,lz=worldToLocal(origin,x,y,z)
     return W.inZone(lx,ly,lz,s.halfWidth,s.halfLength,s.clearHeight)
 end
-local function collect(s,farmId)
+local function collect(s,farmId,origin)
     local result={}
     local vs=g_currentMission.vehicleSystem
     for _,v in ipairs(vs and vs.vehicles or {}) do
         -- The vehicle system includes attached vehicles individually. Never
         -- wash the entire road train just because the tractor reached a jet.
         if not v.isDeleted and v.getOwnerFarmId~=nil and v:getOwnerFarmId()==farmId and
-            v.addDirtAmount~=nil and v.getDirtAmount~=nil and vehicleInside(v,s) then
+            v.addDirtAmount~=nil and v.getDirtAmount~=nil and vehicleInside(v,s,origin) then
             result[#result+1]=v
         end
     end
@@ -556,17 +622,39 @@ function W:onUpdate(dt)
         local limit=source.spec.rate*ms/60000/math.max(1,count)
         s.buffer=s.buffer+buyWater(source,math.min(s.capacity-s.buffer,limit),farm)
     end
-    local targets=collect(s,farm)
+    local open=valveOpen(self,s)
+    if s.foam~=nil then
+        -- first the foam: it takes no dirt off, but after it the water cleans at full speed
+        local foam=s.foam
+        local before=foam.state
+        local covered=collect(s,farm,foam.origin)
+        foam.state=#covered==0 and W.STATE.IDLE or open and W.STATE.WASHING or W.STATE.DRY
+        if foam.state==W.STATE.WASHING then
+            for _,v in ipairs(covered) do foam.coats[v]=math.min(1,(foam.coats[v] or 0)+ms/(foam.soakSeconds*1000)) end
+        end
+        if before~=foam.state then
+            self:raiseDirtyFlags(s.flag)
+            applyVisuals(self)
+        end
+    end
+    local targets=collect(s,farm,s.origin)
     local previous=s.state
     s.state=W.STATE.IDLE
     if #targets>0 then
         local delivered,share=0,0
-        if valveOpen(self,s) then s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms) end
+        if open then s.buffer,delivered,share=W.draw(s.buffer,s.rate,ms) end
         s.state=delivered>0 and W.STATE.WASHING or W.STATE.DRY
         if s.ownPump then s.meter=s.meter+delivered end
         if delivered>0 then
             for _,v in ipairs(targets) do
-                v:addDirtAmount(-ms/(s.cleanSeconds*1000)*share)
+                local speed=1
+                if s.foam~=nil then
+                    local coat=s.foam.coats[v] or 0
+                    if coat<=0 then speed=s.foam.withoutFoam end
+                    -- a full coat of foam lasts for one and a half times a whole wash
+                    s.foam.coats[v]=coat>0 and coat-ms/(s.cleanSeconds*1500) or nil
+                end
+                v:addDirtAmount(-ms/(s.cleanSeconds*1000)*share*speed)
                 if v.addWetnessAmount~=nil then v:addWetnessAmount(ms/2000*share) end -- wet paint and windows, as in the rain
             end
         end
@@ -579,11 +667,14 @@ function W:onUpdate(dt)
     if previous~=s.state then applyVisuals(self) end
 end
 local function writeState(s,id)
-    streamWriteUIntN(id,s.state,2); streamWriteFloat32(id,s.buffer); streamWriteFloat32(id,s.meter)
+    streamWriteUIntN(id,s.state,2); streamWriteUIntN(id,s.foam~=nil and s.foam.state or 0,2); streamWriteFloat32(id,s.buffer); streamWriteFloat32(id,s.meter)
 end
 local function readState(self,id)
     local s=self.yardWater
-    s.state=streamReadUIntN(id,2); s.buffer=streamReadFloat32(id); s.meter=streamReadFloat32(id)
+    s.state=streamReadUIntN(id,2)
+    local foamState=streamReadUIntN(id,2)
+    if s.foam~=nil then s.foam.state=foamState end
+    s.buffer=streamReadFloat32(id); s.meter=streamReadFloat32(id)
     applyVisuals(self)
 end
 function W:onWriteStream(id,connection)
