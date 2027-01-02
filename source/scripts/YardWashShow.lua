@@ -99,29 +99,38 @@ end
 -- ---------------------------------------------------------------------------------------------------------------
 YardFoam = {}
 local Foam_mt = {__index=YardFoam}
-YardFoam.PUFFS = 5 -- in the air for each nozzle
-YardFoam.FLIGHT = 620 -- milliseconds from the nozzle to the vehicle
+YardFoam.STREAMS = 3 -- lengths of spray that follow each other out of each nozzle
+YardFoam.LONG = 0.8 -- how long each is, as a share of the way to the vehicle
+YardFoam.FLIGHT = 520 -- milliseconds from leaving the nozzle until all of it has landed
+YardFoam.NARROW = 0.05 -- metres wide at the nozzle
+YardFoam.WIDE = 0.85 -- and at the end of a side jet, 3.2 m on
+YardFoam.LANDS = 75 -- lumps a second that may stick to the vehicle, all nozzles together
 YardFoam.MAX_LUMPS = 170 -- on one vehicle
-YardFoam.STICKS = 0.4 -- of the puffs that land
 YardFoam.KEEP_MS = 240000 -- foam that nobody rinses off is gone after four minutes
-YardFoam.SPREAD = 0.42 -- how far a puff may leave the straight line, as a share of the way
--- parts: puff, lumps (the group of shapes), floor, origin (foam arch), rinse (water arch)
+YardFoam.SPREAD = 0.3 -- how far a lump may land from the middle of its jet, as a share of the way
+-- parts: stream, lumps (the group of shapes), floor, origin (foam arch), rinse (water arch)
+-- nozzles: of PlaceableYardWater, which looks where each jet ends: node (z is the way it sprays), reach, share
 function YardFoam.new(parts,nozzles,halfWidth,halfLength,cab)
     local self=setmetatable({},Foam_mt)
     self.parts,self.nozzles,self.halfWidth,self.halfLength,self.cab=parts,nozzles,halfWidth,halfLength,cab
     self.coats={} -- the foam on each vehicle
     self.yardFoamRaycastCallback=YardFoam.yardFoamRaycastCallback
-    self.puffs={}
     self.level=0
-    self.air=createTransformGroup("yardFoamAir")
-    link(getParent(parts.origin),self.air)
+    self.streams={}
+    self.casts=0
+    self.sprayed=0
     for n,nozzle in ipairs(nozzles) do
-        for i=1,YardFoam.PUFFS do
-            local node=clone(parts.puff,false,false,false)
-            link(self.air,node)
+        -- turns about the jet so that the spray is always seen flat on, never edge on
+        local roll=createTransformGroup("yardFoamSpray")
+        link(nozzle.node,roll)
+        local stream={nozzle=nozzle,node=roll,at=(n*0.381966)%1,parts={}}
+        for i=1,YardFoam.STREAMS do
+            local node=clone(parts.stream,false,false,false)
+            link(roll,node)
             setVisibility(node,false)
-            self.puffs[#self.puffs+1]={node=node,nozzle=nozzle,t=-((i-1)/YardFoam.PUFFS+(n*0.37)%1/YardFoam.PUFFS)*YardFoam.FLIGHT,flies=false,shown=false}
+            stream.parts[i]={node=node,flies=false,shown=false,t=0,wide=0.85+((n*7+i*5)%11)*0.03}
         end
+        self.streams[n]=stream
     end
     if usable(parts.floor) then setVisibility(parts.floor,false) end
     return self
@@ -131,9 +140,10 @@ function YardFoam:delete()
         if entityExists(coat.node) then delete(coat.node) end
     end
     self.coats={}
-    if usable(self.air) and entityExists(self.air) then delete(self.air) end
-    self.air=nil
-    self.puffs={}
+    for _,stream in ipairs(self.streams) do
+        if entityExists(stream.node) then delete(stream.node) end
+    end
+    self.streams={}
 end
 local function vehicleOf(node)
     local object
@@ -158,38 +168,27 @@ function YardFoam:yardFoamRaycastCallback(node,x,y,z,distance,nx,ny,nz)
     if usable(node) then self.hit={node=node,x=x,y=y,z=z,distance=distance,nx=nx or 0,ny=ny or 1,nz=nz or 0} end
     return false
 end
--- A new puff leaves its nozzle: which way, how far, and where it will land.
-function YardFoam:launch(puff)
-    local nozzle=puff.nozzle
+-- Looks where a bit of foam from this nozzle lands, a little beside the middle of the jet, and leaves a lump there.
+function YardFoam:land(nozzle)
     local spread=YardFoam.SPREAD
-    local dx,dy,dz=nozzle.dx+(math.random()-0.5)*2*spread,nozzle.dy+(math.random()-0.5)*2*spread,nozzle.dz+(math.random()-0.5)*2*spread
-    local length=math.sqrt(dx*dx+dy*dy+dz*dz)
-    dx,dy,dz=dx/length,dy/length,dz/length
-    puff.dx,puff.dy,puff.dz,puff.far,puff.land=dx,dy,dz,nozzle.reach,nil
-    puff.size=0.42+math.random()*0.3
-    puff.flies=true
-    local x,y,z=localToWorld(self.air,nozzle.x,nozzle.y,nozzle.z)
-    local wx,wy,wz=localDirectionToWorld(self.air,dx,dy,dz)
+    local dx,dy,dz=(math.random()-0.5)*2*spread,(math.random()-0.5)*2*spread,1
+    local length=math.sqrt(dx*dx+dy*dy+1)
+    local x,y,z=getWorldTranslation(nozzle.node)
+    local wx,wy,wz=localDirectionToWorld(nozzle.node,dx/length,dy/length,dz/length)
     self.hit=nil
     raycastClosest(x,y,z,wx,wy,wz,nozzle.reach,"yardFoamRaycastCallback",self,CollisionFlag.VEHICLE)
     local hit=self.hit
     if hit==nil then return end
-    puff.far=math.max(0.15,hit.distance)
     local vehicle=vehicleOf(hit.node)
     if vehicle==nil then return end
     local lx,ly,lz=worldToLocal(vehicle.rootNode,hit.x,hit.y,hit.z)
     local box=self:cabOf(vehicle)
-    if box~=nil and lx>box[1] and ly>box[2] and lz>box[3] and lx<box[4] and ly<box[5] and lz<box[6] then
-        -- through an open window: the puff ends at the cab
-        local ax,ay,az=worldToLocal(vehicle.rootNode,x,y,z)
-        local share=PlaceableYardWater.meetsBox(ax,ay,az,lx,ly,lz,box)
-        puff.far=math.max(0.15,puff.far*(share or 1))
-        return
-    end
+    -- not through an open window
+    if box~=nil and lx>box[1] and ly>box[2] and lz>box[3] and lx<box[4] and ly<box[5] and lz<box[6] then return end
     local nx,ny,nz=worldDirectionToLocal(vehicle.rootNode,hit.nx,hit.ny,hit.nz)
-    puff.land={vehicle=vehicle,x=lx,y=ly,z=lz,nx=nx,ny=ny,nz=nz}
+    self:stick({vehicle=vehicle,x=lx,y=ly,z=lz,nx=nx,ny=ny,nz=nz})
 end
--- The puff has landed: a lump of foam that stays on that spot of the vehicle.
+-- A lump of foam that stays on that spot of the vehicle.
 function YardFoam:stick(land)
     local vehicle=land.vehicle
     if vehicle.isDeleted or not entityExists(vehicle.rootNode) then return end
@@ -258,7 +257,7 @@ function YardFoam:updateCoats(dt,rinsing)
                         table.remove(coat.lumps,i)
                     elseif size~=lump.size then
                         lump.size=size
-                        setScale(lump.node,size,size,size)
+                        setScale(lump.node,size,size,size*0.6) -- a layer, not a heap
                         coat.busy=true
                     end
                 end
@@ -270,30 +269,55 @@ function YardFoam:updateCoats(dt,rinsing)
         end
     end
 end
-function YardFoam:updatePuffs(dt,spraying)
+-- The spray: lengths of foam that leave each nozzle one after the other, get wider on the way, and end where
+-- the jet ends.
+function YardFoam:updateStreams(dt,spraying)
+    if spraying then self.sprayed=self.sprayed+dt else self.sprayed=0 end
     if not spraying and not self.flying then return end
     self.flying=false
-    for _,puff in ipairs(self.puffs) do
-        puff.t=puff.t+dt
-        if puff.t>=YardFoam.FLIGHT then
-            if puff.flies and puff.land~=nil and math.random()<YardFoam.STICKS then self:stick(puff.land) end
-            puff.land=nil
-            puff.flies=false
-            puff.t=puff.t%YardFoam.FLIGHT
+    local camera=g_cameraManager~=nil and g_cameraManager:getActiveCamera() or nil
+    local cx,cy,cz
+    if usable(camera) then cx,cy,cz=getWorldTranslation(camera) end
+    for _,stream in ipairs(self.streams) do
+        local nozzle=stream.nozzle
+        local before=stream.at
+        stream.at=(before+dt/YardFoam.FLIGHT)%1
+        local far=nozzle.reach*nozzle.share
+        local any=false
+        for i,part in ipairs(stream.parts) do
+            local t=(stream.at+i/YardFoam.STREAMS)%1
+            -- a length that has landed leaves again only while the foam is on
+            if t<part.t or not part.flies then part.flies=spraying and t<part.t end
+            part.t=t
+            local long=YardFoam.LONG*far
+            local head=t*(far+long)
+            local tail=math.max(0,head-long)
+            head=math.min(far,head)
+            local shows=part.flies and head-tail>0.02
+            if shows then
+                local wide=(YardFoam.NARROW+(YardFoam.WIDE-YardFoam.NARROW)*(head+tail)/6.4)*part.wide
+                setTranslation(part.node,0,0,tail)
+                setScale(part.node,wide,wide,head-tail)
+            end
+            if shows~=part.shown then
+                part.shown=shows
+                setVisibility(part.node,shows)
+            end
+            any=any or part.flies
         end
-        if not puff.flies and puff.t>=0 and spraying then self:launch(puff) end
-        if puff.flies then
+        if any then
             self.flying=true
-            local share=puff.t/YardFoam.FLIGHT
-            local way=puff.far*share
-            local nozzle=puff.nozzle
-            setTranslation(puff.node,nozzle.x+puff.dx*way,nozzle.y+puff.dy*way-0.3*share*share,nozzle.z+puff.dz*way)
-            local size=puff.size*(0.22+1.1*share)
-            setScale(puff.node,size,size,size)
+            if cx~=nil then
+                local x,y=worldToLocal(nozzle.node,cx,cy,cz)
+                if x*x+y*y>0.0001 then setRotation(stream.node,0,0,math.atan2(-x,y)) end
+            end
         end
-        if puff.flies~=puff.shown then
-            puff.shown=puff.flies
-            setVisibility(puff.node,puff.flies)
+    end
+    if spraying and self.sprayed>YardFoam.FLIGHT*0.5 and #self.streams>0 then
+        self.casts=math.min(6,self.casts+dt*YardFoam.LANDS/1000)
+        while self.casts>=1 do
+            self.casts=self.casts-1
+            self:land(self.nozzles[math.random(1,#self.nozzles)])
         end
     end
 end
@@ -306,9 +330,8 @@ function YardFoam:updateFloor(dt,spraying)
     setScale(self.parts.floor,0.55+0.45*level,math.max(0.02,level),0.55+0.45*level)
 end
 function YardFoam:update(dt,spraying,rinsing)
-    if self.air==nil then return end
     dt=math.min(dt,100)
-    self:updatePuffs(dt,spraying)
+    self:updateStreams(dt,spraying)
     self:updateCoats(dt,rinsing)
     self:updateFloor(dt,spraying)
 end
