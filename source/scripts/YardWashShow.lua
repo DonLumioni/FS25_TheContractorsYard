@@ -113,6 +113,13 @@ YardFoam.RINSE_MS = 4500 -- under the water until it is off again
 YardFoam.DRAIN_MS = 15000 -- foam that the water missed, or that has dried, runs off this fast
 YardFoam.KEEP_MS = 240000 -- foam that nobody rinses off starts to go after four minutes
 YardFoam.STEP_MS = 60 -- how often the coating changes
+-- No foam in a cab. The room round the driver's eyes, in metres: to each side, up, down, forwards and back, and how
+-- big a part may be (radius). INSIDE: parts that never get foam. NEAR: bigger ones round it, such as a door with its
+-- handle, which are clean only while the player looks out from that driver's seat.
+YardFoam.INSIDE = {side=0.85, up=0.6, down=1.7, front=1.3, back=1.0, radius=0.7}
+YardFoam.NEAR = {side=1.15, up=0.9, down=1.5, front=1.3, back=1.2, radius=1.3}
+YardFoam.CAB_GROUPS = {"pedal", "steeringwheel", "steeringcolumn", "joystick", "armrest", "dashboard"} -- in the name of a part or of a group round it
+YardFoam.CAB_PARTS = {"interior", "indoor", "seat"} -- in the name of the part itself
 YardFoam.coats = {} -- the foam on each vehicle, for all bays together
 -- parts: stream, floor, origin (foam arch), rinse (water arch)
 -- nozzles: of PlaceableYardWater, which looks where each jet ends: node (z is the way it sprays), reach, share
@@ -152,28 +159,78 @@ function YardFoam:delete()
     end
     self.streams={}
 end
--- The painted parts of a vehicle, as the game keeps them for its dirt.
+local function fits(room,x,y,z,radius)
+    return radius<room.radius and math.abs(x)<room.side and y<room.up and y>-room.down and z<room.front and z>-room.back
+end
+local function named(node,words)
+    local name=string.lower(getName(node) or "")
+    for _,word in ipairs(words) do
+        if string.find(name,word,1,true)~=nil then return true end
+    end
+    return false
+end
+-- Where a part is: "inside" a cab, "near" it, or nil for the outside of the vehicle.
+function YardFoam.placeOf(vehicle,node,eyes)
+    if named(node,YardFoam.CAB_PARTS) then return "inside" end
+    local group=node
+    while group~=nil and group~=0 and group~=vehicle.rootNode do
+        if named(group,YardFoam.CAB_GROUPS) then return "inside" end
+        group=getParent(group)
+    end
+    if #eyes==0 or not getHasClassId(node,ClassIds.SHAPE) then return nil end
+    local cx,cy,cz,radius=getShapeBoundingSphere(node)
+    local x,y,z=localToLocal(node,vehicle.rootNode,cx,cy,cz)
+    local x2,y2,z2=localToLocal(node,vehicle.rootNode,cx,cy+radius,cz)
+    radius=math.sqrt((x2-x)^2+(y2-y)^2+(z2-z)^2)
+    local place
+    for _,eye in ipairs(eyes) do
+        if fits(YardFoam.INSIDE,x-eye[1],y-eye[2],z-eye[3],radius) then return "inside" end
+        if fits(YardFoam.NEAR,x-eye[1],y-eye[2],z-eye[3],radius) then place="near" end
+    end
+    return place
+end
+-- Does the player look out from a seat in this vehicle?
+local function seenFromSeat(vehicle)
+    local player=g_localPlayer
+    if player==nil or player.getCurrentVehicle==nil or player:getCurrentVehicle()~=vehicle or vehicle.getActiveCamera==nil then return false end
+    local camera=vehicle:getActiveCamera()
+    return camera~=nil and camera.isInside==true
+end
+-- The painted parts of a vehicle, as the game keeps them for its dirt. The value of each is false where the vehicle
+-- itself says that the part never gets wet, which is how the newer ones mark their cab.
 function YardFoam.newCoat(vehicle,owner)
     local coat={nodes={},amount=0,age=0,rinsed=false,owner=owner}
+    local eyes={}
+    for _,camera in ipairs(vehicle.spec_enterable~=nil and vehicle.spec_enterable.cameras or {}) do
+        if camera.isInside and usable(camera.cameraNode) then eyes[#eyes+1]={localToLocal(camera.cameraNode,vehicle.rootNode,0,0,0)} end
+    end
     local spec=vehicle.spec_washable
     for _,data in ipairs(spec~=nil and spec.washableNodes or {}) do
-        for node in pairs(data.nodes or {}) do
+        for node,getsWet in pairs(data.nodes or {}) do
+            local place=getsWet==false and "inside" or nil
             if entityExists(node) and getHasShaderParameter(node,YardFoam.LAYER) then
+                place=place or YardFoam.placeOf(vehicle,node,eyes)
+            else
+                place="inside"
+            end
+            if place~="inside" then
                 local _,_,snow=getShaderParameter(node,YardFoam.LAYER)
-                coat.nodes[#coat.nodes+1]={node=node,snow=snow or 0}
+                coat.nodes[#coat.nodes+1]={node=node,snow=snow or 0,near=place=="near"}
             end
         end
     end
     return coat
 end
 function YardFoam.show(vehicle,coat)
-    if coat.shown==coat.amount or vehicle.isDeleted or vehicle.rootNode==nil or not entityExists(vehicle.rootNode) then return end
-    coat.shown=coat.amount
+    if vehicle.isDeleted or vehicle.rootNode==nil or not entityExists(vehicle.rootNode) then return end
+    local fromSeat=seenFromSeat(vehicle)
+    if coat.shown==coat.amount and coat.fromSeat==fromSeat then return end
+    coat.shown,coat.fromSeat=coat.amount,fromSeat
     for _,part in ipairs(coat.nodes) do
         if entityExists(part.node) then
             -- the other three are the game's: scratches, dirt and wetness stay as they are
             local scratches,dirt,_,wetness=getShaderParameter(part.node,YardFoam.LAYER)
-            setShaderParameter(part.node,YardFoam.LAYER,scratches,dirt,math.max(part.snow,YardFoam.FULL*coat.amount),wetness,false)
+            setShaderParameter(part.node,YardFoam.LAYER,scratches,dirt,math.max(part.snow,part.near and fromSeat and 0 or YardFoam.FULL*coat.amount),wetness,false)
         end
     end
 end

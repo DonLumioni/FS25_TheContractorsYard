@@ -1,6 +1,6 @@
 # The Contractors Yard (FS25)
 
-> **Authoritative development: 0.3.27.0**. Develop from this branch only. [Review record](docs/review-0.3.27.0.md). Checked outside the game; owner game acceptance pending. The remainder of this README describes historical releases and does not identify the current development version.
+> **Authoritative development: 0.3.28.0**. Develop from this branch only. [Review record](docs/review-0.3.28.0.md). Checked outside the game; owner game acceptance pending. The remainder of this README describes historical releases and does not identify the current development version.
 
 Buildings for a contracting business in Farming Simulator 25 (PC), with your own company name at the entrance. Publisher: DonLumioni.
 
