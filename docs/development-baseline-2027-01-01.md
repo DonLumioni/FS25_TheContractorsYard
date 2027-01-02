@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | Yard | 0.3.26.0 (test) | 0.3.15.0 | [develop](https://github.com/DonLumioni/FS25_TheContractorsYard/tree/develop) | `3d1bb45b2ff4` | 0.3.5.0 (recorded release; not newly published) |
 | Furniture | 0.1.31.0 (test) | 0.1.28.2 | [review/furniture-0.1.31.0](https://github.com/DonLumioni/FS25_TheContractorsFurniture/tree/review/furniture-0.1.31.0) | `ed78b063d709` | 0.1.22.0 (recorded release; not newly published) |
-| Equipment (private) | 0.0.33.0 (test) | 0.0.12.0 | [review/equipment-0.0.33.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.33.0) | See private repository | Not released; private |
+| Equipment (private) | 0.0.34.0 (test) | 0.0.12.0 | [review/equipment-0.0.34.0](https://github.com/DonLumioni/FS25_TheContractorsEquipment/tree/review/equipment-0.0.34.0) | See private repository | Not released; private |
 | ControlCentre (private) | 0.1.10.1 (test) | 0.1.10.0 | [review/control-centre-0.1.10.1](https://github.com/DonLumioni/FS25_TheContractorsControlCentre/tree/review/control-centre-0.1.10.1) | See private repository | Not released; private |
 | Fleet | 0.0.3.1 (test) | 0.0.3.0 | [review/fleet-0.0.3.1](https://github.com/DonLumioni/FS25_TheContractorsFleet/tree/review/fleet-0.0.3.1) | `0e80a5757f2f` | Not released |
 | Wardrobe | 0.1.6.1 (test installed) | not installed | [develop](https://github.com/DonLumioni/FS25_TheContractorsWardrobe/tree/develop) | `c12137c19a38` | 0.1.4.3 (recorded release; not newly published) |
