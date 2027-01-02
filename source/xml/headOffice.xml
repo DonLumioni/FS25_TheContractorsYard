@@ -2,7 +2,7 @@
 <placeable type="yardFurnished">
     <storeData>
         <name>Modern head office</name>
-        <functions><function>A modern head office, 24 x 12 m: reception, operations office, boardroom, manager's office, staff canteen, boot room and two toilets. Customise: with its furniture or empty, and the colours of the cladding, base and entrance.</function></functions>
+        <functions><function>A modern head office, 24 x 12 m, with a tall glazed entrance: reception open to the timber roof, operations office, boardroom, manager's office, staff canteen, boot room and two toilets. Customise: with its furniture or empty, and the colours of the cladding, base and entrance.</function></functions>
         <image>images/headOffice.dds</image>
         <price>175000</price>
         <dailyUpkeep>28</dailyUpkeep>
@@ -39,6 +39,7 @@
         <face node="bootYardDoorPaint" kind="yardCladding" hasNormal="false" pictures="yardCladding_1 yardCladding_2 yardCladding_3"/>
         <face node="base" kind="yardBase" hasNormal="true" pictures="yardWalls_1 yardWalls_2 yardWalls_7"/>
         <face node="timber" kind="yardTimber" hasNormal="true" pictures="yardWalls_3 yardWalls_4"/>
+        <face node="recess" kind="yardCladding" hasNormal="false" pictures="yardEntrance_1 yardEntrance_2 yardEntrance_3"/>
     </yardColour>
     <base>
         <filename>i3d/headOffice.i3d</filename>
@@ -93,6 +94,8 @@
                 <light node="light14" groupIndex="5"/>
                 <light node="light15" groupIndex="5"/>
                 <light node="light16" groupIndex="5"/>
+                <light node="light17" groupIndex="5"/>
+                <light node="light20" groupIndex="1"/>
                 <light node="glow1" groupIndex="1"/>
                 <light node="glow2" groupIndex="2"/>
                 <light node="glow3" groupIndex="3"/>
@@ -157,14 +160,14 @@
     </animatedObjects>
     <yardPrompts lights="reception lights|office lights|boardroom and manager's office lights|canteen and boot room lights"/>
     <yardAutoLights>
-        <room from="-6.05 -0.2 -6" to="-3 2.8 -1.62"><high node="light17"/><low node="lowLight9"/><high node="glow6"/><low node="glowLow6"/></room>
-        <room from="-3 -0.2 -6" to="0.05 2.8 -1.62"><high node="light18"/><low node="lowLight10"/><high node="glow7"/><low node="glowLow7"/></room>
+        <room from="-6.05 -0.2 -6" to="-3 2.8 -1.62"><high node="light18"/><low node="lowLight9"/><high node="glow6"/><low node="glowLow6"/></room>
+        <room from="-3 -0.2 -6" to="0.05 2.8 -1.62"><high node="light19"/><low node="lowLight10"/><high node="glow7"/><low node="glowLow7"/></room>
     </yardAutoLights>
     <yardLogo root="itemRoot">
-        <face shape="generic" show="generic" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
-        <face shape="logo" show="player" translation="-3 4.06 8.415" rotation="0 0 0" scale="0.74 0.74 1"/>
+        <face shape="generic" show="generic" translation="-5.72 3.3 8.486" rotation="0 0 0" scale="0.5 0.5 1"/>
+        <face shape="logo" show="player" translation="-5.72 3.3 8.486" rotation="0 0 0" scale="0.5 0.5 1"/>
     </yardLogo>
-    <yardAward root="itemRoot" translation="-3 3.355 8.433" rotation="0 0 0">
+    <yardAward root="itemRoot" translation="-2.9 3.3 8.483" rotation="0 0 0">
         <line text="{firm}" height="0.018" size="0.3400" width="4.6" materialNode="signWhite"/>
     </yardAward>
     <yardFurniture>
@@ -308,7 +311,7 @@
     </yardFurniture>
     <i3dMappings>
         <i3dMapping id="itemRoot" node="0>"/>
-        <i3dMapping id="signWhite" node="0>0|12"/>
+        <i3dMapping id="signWhite" node="0>0|13"/>
         <i3dMapping id="frontLeft" node="0>4"/>
         <i3dMapping id="frontRight" node="0>5"/>
         <i3dMapping id="yardDoor" node="0>6"/>
@@ -353,8 +356,9 @@
         <i3dMapping id="indoorWidth" node="0>37|0"/>
         <i3dMapping id="indoorHeight" node="0>37|1"/>
         <i3dMapping id="clad" node="0>0|1"/>
+        <i3dMapping id="recess" node="0>0|9"/>
         <i3dMapping id="base" node="0>0|0"/>
-        <i3dMapping id="timber" node="0>0|11"/>
+        <i3dMapping id="timber" node="0>0|12"/>
         <i3dMapping id="yardDoorPaint" node="0>6|0"/>
         <i3dMapping id="bootYardDoorPaint" node="0>7|0"/>
         <i3dMapping id="testHouseEnd" node="0>38|0"/>
@@ -378,16 +382,18 @@
         <i3dMapping id="light16" node="0>41|15"/>
         <i3dMapping id="light17" node="0>41|16"/>
         <i3dMapping id="light18" node="0>41|17"/>
-        <i3dMapping id="lowLight1" node="0>41|18"/>
-        <i3dMapping id="lowLight2" node="0>41|19"/>
-        <i3dMapping id="lowLight3" node="0>41|20"/>
-        <i3dMapping id="lowLight4" node="0>41|21"/>
-        <i3dMapping id="lowLight5" node="0>41|22"/>
-        <i3dMapping id="lowLight6" node="0>41|23"/>
-        <i3dMapping id="lowLight7" node="0>41|24"/>
-        <i3dMapping id="lowLight8" node="0>41|25"/>
-        <i3dMapping id="lowLight9" node="0>41|26"/>
-        <i3dMapping id="lowLight10" node="0>41|27"/>
+        <i3dMapping id="light19" node="0>41|18"/>
+        <i3dMapping id="lowLight1" node="0>41|19"/>
+        <i3dMapping id="lowLight2" node="0>41|20"/>
+        <i3dMapping id="lowLight3" node="0>41|21"/>
+        <i3dMapping id="lowLight4" node="0>41|22"/>
+        <i3dMapping id="lowLight5" node="0>41|23"/>
+        <i3dMapping id="lowLight6" node="0>41|24"/>
+        <i3dMapping id="lowLight7" node="0>41|25"/>
+        <i3dMapping id="lowLight8" node="0>41|26"/>
+        <i3dMapping id="lowLight9" node="0>41|27"/>
+        <i3dMapping id="lowLight10" node="0>41|28"/>
+        <i3dMapping id="light20" node="0>41|29"/>
         <i3dMapping id="glow1" node="0>42|0"/>
         <i3dMapping id="glow2" node="0>42|1"/>
         <i3dMapping id="glow3" node="0>42|2"/>
