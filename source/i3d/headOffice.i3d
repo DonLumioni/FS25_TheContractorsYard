@@ -70,7 +70,7 @@
     </Material>
     <Material name="whiteMat" materialId="17" diffuseColor="0.87451 0.866667 0.827451 1" specularColor="0.501961 1 0">
     </Material>
-    <Material name="frostedGlassMat" materialId="20" specularColor="0.35 1 0">
+    <Material name="frostedGlassMat" materialId="20" specularColor="0.35 1 0" alphaBlending="true">
       <Texture fileId="34"/>
     </Material>
   </Materials>
@@ -97,7 +97,14 @@
         <Shape name="timber" shapeId="13" nodeId="145" castsShadows="true" receiveShadows="true" materialIds="16"/>
         <Shape name="white" shapeId="14" nodeId="146" castsShadows="true" receiveShadows="true" materialIds="17"/>
         <Shape name="glass" shapeId="15" nodeId="147" castsShadows="false" receiveShadows="true" materialIds="18"/>
-        <Shape name="frostedGlass" shapeId="76" nodeId="304" castsShadows="false" receiveShadows="true" materialIds="20"/>
+        <Shape name="frostedGlass" shapeId="76" nodeId="304" castsShadows="false" receiveShadows="true" materialIds="20">
+          <TransformGroup name="daylight1" translation="-4.500 1.925 -5.776" rotation="0 180 0" nodeId="305" minuteOfDayStart="450" minuteOfDayEnd="1080">
+            <Light name="daylightSpot1" rotation="-15 0 0" clipDistance="25" nodeId="306" type="spot" color="0.62 0.72 0.8" emitDiffuse="true" emitSpecular="false" range="4.5" coneAngle="150" dropOff="2"/>
+          </TransformGroup>
+          <TransformGroup name="daylight2" translation="-1.500 1.925 -5.776" rotation="0 180 0" nodeId="307" minuteOfDayStart="450" minuteOfDayEnd="1080">
+            <Light name="daylightSpot2" rotation="-15 0 0" clipDistance="25" nodeId="308" type="spot" color="0.62 0.72 0.8" emitDiffuse="true" emitSpecular="false" range="4.5" coneAngle="150" dropOff="2"/>
+          </TransformGroup>
+        </Shape>
       </TransformGroup>
       <Shape name="collision" shapeId="16" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="148" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
       <Shape name="pickCollision" shapeId="17" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="149" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
