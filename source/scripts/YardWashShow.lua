@@ -101,24 +101,28 @@ YardFoam = {}
 local Foam_mt = {__index=YardFoam}
 YardFoam.STREAMS = 3 -- lengths of spray that follow each other out of each nozzle
 YardFoam.LONG = 0.8 -- how long each is, as a share of the way to the vehicle
-YardFoam.FLIGHT = 520 -- milliseconds from leaving the nozzle until all of it has landed
-YardFoam.NARROW = 0.05 -- metres wide at the nozzle
-YardFoam.WIDE = 0.85 -- and at the end of a side jet, 3.2 m on
-YardFoam.LANDS = 75 -- lumps a second that may stick to the vehicle, all nozzles together
-YardFoam.MAX_LUMPS = 170 -- on one vehicle
-YardFoam.KEEP_MS = 240000 -- foam that nobody rinses off is gone after four minutes
-YardFoam.SPREAD = 0.3 -- how far a lump may land from the middle of its jet, as a share of the way
--- parts: stream, lumps (the group of shapes), floor, origin (foam arch), rinse (water arch)
+YardFoam.FLIGHT = 640 -- milliseconds from leaving the nozzle until all of it has landed
+YardFoam.NARROW = 0.04 -- metres wide at the nozzle
+YardFoam.WIDE = 1.15 -- and at the end of a side jet, 3.2 m on
+-- The coating on a vehicle is the game's own layer of snow, which its shader lays over the paint: thin and broken
+-- at first, out of the corners and edges, and almost closed in the end. Nothing of it is saved or sent.
+YardFoam.LAYER = "scratches_dirt_snow_wetness" -- the third number is the snow
+YardFoam.FULL = 1.2 -- of that layer with all the foam on; above 1 it also closes over smooth panels
+YardFoam.COAT_MS = 7000 -- under the foam until a vehicle is covered
+YardFoam.RINSE_MS = 4500 -- under the water until it is off again
+YardFoam.DRAIN_MS = 15000 -- foam that the water missed, or that has dried, runs off this fast
+YardFoam.KEEP_MS = 240000 -- foam that nobody rinses off starts to go after four minutes
+YardFoam.STEP_MS = 60 -- how often the coating changes
+YardFoam.coats = {} -- the foam on each vehicle, for all bays together
+-- parts: stream, floor, origin (foam arch), rinse (water arch)
 -- nozzles: of PlaceableYardWater, which looks where each jet ends: node (z is the way it sprays), reach, share
-function YardFoam.new(parts,nozzles,halfWidth,halfLength,cab)
+-- getVehicles: the vehicles under an arch, by its node
+function YardFoam.new(parts,nozzles,getVehicles)
     local self=setmetatable({},Foam_mt)
-    self.parts,self.nozzles,self.halfWidth,self.halfLength,self.cab=parts,nozzles,halfWidth,halfLength,cab
-    self.coats={} -- the foam on each vehicle
-    self.yardFoamRaycastCallback=YardFoam.yardFoamRaycastCallback
+    self.parts,self.nozzles,self.getVehicles=parts,nozzles,getVehicles
+    self.wait=0
     self.level=0
     self.streams={}
-    self.casts=0
-    self.sprayed=0
     for n,nozzle in ipairs(nozzles) do
         -- turns about the jet so that the spray is always seen flat on, never edge on
         local roll=createTransformGroup("yardFoamSpray")
@@ -136,143 +140,82 @@ function YardFoam.new(parts,nozzles,halfWidth,halfLength,cab)
     return self
 end
 function YardFoam:delete()
-    for _,coat in pairs(self.coats) do
-        if entityExists(coat.node) then delete(coat.node) end
+    for vehicle,coat in pairs(YardFoam.coats) do
+        if coat.owner==self then
+            coat.amount=0
+            YardFoam.show(vehicle,coat)
+            YardFoam.coats[vehicle]=nil
+        end
     end
-    self.coats={}
     for _,stream in ipairs(self.streams) do
         if entityExists(stream.node) then delete(stream.node) end
     end
     self.streams={}
 end
-local function vehicleOf(node)
-    local object
-    if g_currentMission.getNodeObject~=nil then object=g_currentMission:getNodeObject(node)
-    elseif g_currentMission.nodeToObject~=nil then object=g_currentMission.nodeToObject[node] end
-    if object==nil or not usable(object.rootNode) or object.getDirtAmount==nil then return nil end
-    return object
-end
--- The room round the driver's eyes, in the vehicle's own metres: no foam in there.
-function YardFoam:cabOf(vehicle)
-    local spec=vehicle.spec_enterable
-    for _,camera in ipairs(spec~=nil and spec.cameras or {}) do
-        if camera.isInside and usable(camera.cameraNode) then
-            local x,y,z=localToLocal(camera.cameraNode,vehicle.rootNode,0,0,0)
-            local c=self.cab
-            return {x-c.side,y-c.down,z-c.back,x+c.side,y+c.up,z+c.front}
+-- The painted parts of a vehicle, as the game keeps them for its dirt.
+function YardFoam.newCoat(vehicle,owner)
+    local coat={nodes={},amount=0,age=0,rinsed=false,owner=owner}
+    local spec=vehicle.spec_washable
+    for _,data in ipairs(spec~=nil and spec.washableNodes or {}) do
+        for node in pairs(data.nodes or {}) do
+            if entityExists(node) and getHasShaderParameter(node,YardFoam.LAYER) then
+                local _,_,snow=getShaderParameter(node,YardFoam.LAYER)
+                coat.nodes[#coat.nodes+1]={node=node,snow=snow or 0}
+            end
         end
     end
-    return nil
+    return coat
 end
-function YardFoam:yardFoamRaycastCallback(node,x,y,z,distance,nx,ny,nz)
-    if usable(node) then self.hit={node=node,x=x,y=y,z=z,distance=distance,nx=nx or 0,ny=ny or 1,nz=nz or 0} end
-    return false
-end
--- Looks where a bit of foam from this nozzle lands, a little beside the middle of the jet, and leaves a lump there.
-function YardFoam:land(nozzle)
-    local spread=YardFoam.SPREAD
-    local dx,dy,dz=(math.random()-0.5)*2*spread,(math.random()-0.5)*2*spread,1
-    local length=math.sqrt(dx*dx+dy*dy+1)
-    local x,y,z=getWorldTranslation(nozzle.node)
-    local wx,wy,wz=localDirectionToWorld(nozzle.node,dx/length,dy/length,dz/length)
-    self.hit=nil
-    raycastClosest(x,y,z,wx,wy,wz,nozzle.reach,"yardFoamRaycastCallback",self,CollisionFlag.VEHICLE)
-    local hit=self.hit
-    if hit==nil then return end
-    local vehicle=vehicleOf(hit.node)
-    if vehicle==nil then return end
-    local lx,ly,lz=worldToLocal(vehicle.rootNode,hit.x,hit.y,hit.z)
-    local box=self:cabOf(vehicle)
-    -- not through an open window
-    if box~=nil and lx>box[1] and ly>box[2] and lz>box[3] and lx<box[4] and ly<box[5] and lz<box[6] then return end
-    local nx,ny,nz=worldDirectionToLocal(vehicle.rootNode,hit.nx,hit.ny,hit.nz)
-    self:stick({vehicle=vehicle,x=lx,y=ly,z=lz,nx=nx,ny=ny,nz=nz})
-end
--- A lump of foam that stays on that spot of the vehicle.
-function YardFoam:stick(land)
-    local vehicle=land.vehicle
-    if vehicle.isDeleted or not entityExists(vehicle.rootNode) then return end
-    local coat=self.coats[vehicle]
-    if coat==nil then
-        coat={node=createTransformGroup("yardFoam"),lumps={},age=0}
-        link(getRootNode(),coat.node)
-        self.coats[vehicle]=coat
-        self:follow(vehicle,coat)
+function YardFoam.show(vehicle,coat)
+    if coat.shown==coat.amount or vehicle.isDeleted or vehicle.rootNode==nil or not entityExists(vehicle.rootNode) then return end
+    coat.shown=coat.amount
+    for _,part in ipairs(coat.nodes) do
+        if entityExists(part.node) then
+            -- the other three are the game's: scratches, dirt and wetness stay as they are
+            local scratches,dirt,_,wetness=getShaderParameter(part.node,YardFoam.LAYER)
+            setShaderParameter(part.node,YardFoam.LAYER,scratches,dirt,math.max(part.snow,YardFoam.FULL*coat.amount),wetness,false)
+        end
     end
-    coat.age=0
-    if #coat.lumps>=YardFoam.MAX_LUMPS then return end
-    local nx,ny,nz=land.nx,land.ny,land.nz
-    -- on a side that is upright, one in four is a long run of foam that hangs down
-    local upright=math.abs(ny)<0.5
-    local count=getNumOfChildren(self.parts.lumps)
-    local index=upright and math.random()<0.25 and count-1 or math.random(0,math.max(0,count-2))
-    local node=clone(getChildAt(self.parts.lumps,index),false,false,false)
-    link(coat.node,node)
-    setTranslation(node,land.x,land.y,land.z)
-    local ux,uy,uz=0,1,0
-    if not upright then
-        local a=math.random()*2*math.pi
-        ux,uy,uz=math.cos(a),0,math.sin(a)
+end
+function YardFoam:updateCoats(dt,spraying,rinsing)
+    self.wait=self.wait+dt
+    if self.wait<YardFoam.STEP_MS then return end
+    local ms=self.wait
+    self.wait=0
+    local coats=YardFoam.coats
+    if spraying then
+        for _,vehicle in ipairs(self.getVehicles(self.parts.origin)) do
+            local coat=coats[vehicle]
+            if coat==nil then
+                coat=YardFoam.newCoat(vehicle,self)
+                coats[vehicle]=coat
+            end
+            coat.owner,coat.age,coat.rinsed=self,0,false
+            coat.amount=math.min(1,coat.amount+ms/YardFoam.COAT_MS)
+        end
     end
-    setDirection(node,nx,ny,nz,ux,uy,uz)
-    setScale(node,0.02,0.02,0.02)
-    coat.lumps[#coat.lumps+1]={node=node,x=land.x,y=land.y,z=land.z,size=0.02,full=1.1+math.random()*0.8,goes=false}
-    coat.busy=true
-end
-function YardFoam:follow(vehicle,coat)
-    setWorldTranslation(coat.node,getWorldTranslation(vehicle.rootNode))
-    setWorldRotation(coat.node,getWorldRotation(vehicle.rootNode))
-end
-function YardFoam:updateCoats(dt,rinsing)
-    for vehicle,coat in pairs(self.coats) do
-        if vehicle.isDeleted or not entityExists(vehicle.rootNode) then
-            delete(coat.node)
-            self.coats[vehicle]=nil
-        else
-            self:follow(vehicle,coat)
-            coat.age=coat.age+dt
-            local isOld=coat.age>YardFoam.KEEP_MS
-            if rinsing or isOld then
-                -- the water takes what is under its arch, a little at a time
-                for _,lump in ipairs(coat.lumps) do
-                    if not lump.goes and math.random()<dt/450 then
-                        local x,_,z=localToLocal(coat.node,self.parts.rinse,lump.x,lump.y,lump.z)
-                        if isOld or (math.abs(z)<self.halfLength+0.3 and math.abs(x)<self.halfWidth+0.5) then
-                            lump.goes=true
-                            -- what the water misses runs off by itself a few seconds later
-                            coat.age=math.max(coat.age,YardFoam.KEEP_MS-9000)
-                            coat.busy=true
-                        end
-                    end
-                end
+    if rinsing then
+        for _,vehicle in ipairs(self.getVehicles(self.parts.rinse)) do
+            local coat=coats[vehicle]
+            if coat~=nil then
+                coat.rinsed=true
+                coat.amount=coat.amount-ms/YardFoam.RINSE_MS
             end
-            if coat.busy then
-                coat.busy=false
-                for i=#coat.lumps,1,-1 do
-                    local lump=coat.lumps[i]
-                    local size=lump.size
-                    if lump.goes then size=size-dt/500 else size=math.min(lump.full,size+dt/700) end
-                    if size<=0.02 and lump.goes then
-                        delete(lump.node)
-                        table.remove(coat.lumps,i)
-                    elseif size~=lump.size then
-                        lump.size=size
-                        setScale(lump.node,size,size,size*0.6) -- a layer, not a heap
-                        coat.busy=true
-                    end
-                end
-            end
-            if #coat.lumps==0 then
-                delete(coat.node)
-                self.coats[vehicle]=nil
-            end
+        end
+    end
+    for vehicle,coat in pairs(coats) do
+        if coat.owner==self then
+            coat.age=coat.age+ms
+            if coat.rinsed or coat.age>YardFoam.KEEP_MS then coat.amount=coat.amount-ms/YardFoam.DRAIN_MS end
+            coat.amount=math.max(0,coat.amount)
+            YardFoam.show(vehicle,coat)
+            if coat.amount==0 or vehicle.isDeleted then coats[vehicle]=nil end
         end
     end
 end
 -- The spray: lengths of foam that leave each nozzle one after the other, get wider on the way, and end where
 -- the jet ends.
 function YardFoam:updateStreams(dt,spraying)
-    if spraying then self.sprayed=self.sprayed+dt else self.sprayed=0 end
     if not spraying and not self.flying then return end
     self.flying=false
     local camera=g_cameraManager~=nil and g_cameraManager:getActiveCamera() or nil
@@ -313,13 +256,6 @@ function YardFoam:updateStreams(dt,spraying)
             end
         end
     end
-    if spraying and self.sprayed>YardFoam.FLIGHT*0.5 and #self.streams>0 then
-        self.casts=math.min(6,self.casts+dt*YardFoam.LANDS/1000)
-        while self.casts>=1 do
-            self.casts=self.casts-1
-            self:land(self.nozzles[math.random(1,#self.nozzles)])
-        end
-    end
 end
 -- Foam gathers on the floor under the arch, and drains away in half a minute.
 function YardFoam:updateFloor(dt,spraying)
@@ -332,6 +268,6 @@ end
 function YardFoam:update(dt,spraying,rinsing)
     dt=math.min(dt,100)
     self:updateStreams(dt,spraying)
-    self:updateCoats(dt,rinsing)
+    self:updateCoats(dt,spraying,rinsing)
     self:updateFloor(dt,spraying)
 end

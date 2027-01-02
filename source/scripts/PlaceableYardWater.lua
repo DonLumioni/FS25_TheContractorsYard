@@ -81,7 +81,7 @@ function W.registerXMLPaths(schema,basePath)
         schema:register(XMLValueType.NODE_INDEX,key..".cabinet#"..field,"Pump cabinet "..field)
     end
     schema:register(XMLValueType.STRING,key..".cabinet#door","saveId of the animated object that is the cabinet's door")
-    for _, field in ipairs({"origin","stream","lumps","floor"}) do
+    for _, field in ipairs({"origin","stream","floor"}) do
         schema:register(XMLValueType.NODE_INDEX,key..".foam#"..field,"Foam "..field)
     end
     schema:register(XMLValueType.FLOAT,key..".foam#soakSeconds","How long a vehicle stands in the foam until it is covered")
@@ -182,7 +182,7 @@ local function makeNozzles(xml,key,parent,x0,y0,z0)
     return spots
 end
 -- The water of the game's own pressure washer. Returns false when the lance is not as expected.
--- s: the arch that gets it, for the foam with its own nozzles (spots) and number of strands.
+-- s: the arch that gets it, for the foam with its own nozzles (spots) and number of strands; 0 is mist only.
 local function loadWater(self,s,xml,key,spots,foamStrands)
     if g_effectManager==nil or not xml:hasProperty(key) then return false end
     local filename=xml:getValue(key.."#filename")
@@ -223,7 +223,7 @@ local function loadWater(self,s,xml,key,spots,foamStrands)
             setVisibility(node,false) -- the effect shows it when it starts
             load(node,"jet",effects)
         end
-        jets=jets+1
+        if strands>0 then jets=jets+1 end
         if spot.mist then
             load(putOnNozzle(mist,forward,nozzle),"mist",s.mists)
             mists=mists+1
@@ -231,8 +231,8 @@ local function loadWater(self,s,xml,key,spots,foamStrands)
     end
     local _,_,_,radius=getShapeBoundingSphere(jet)
     delete(lance)
-    if #effects==0 then return false end
-    g_effectManager:setEffectTypeInfo(effects,FillType.WATER)
+    if #effects==0 and strands>0 then return false end
+    if #effects>0 then g_effectManager:setEffectTypeInfo(effects,FillType.WATER) end
     if #s.mists>0 then g_effectManager:setEffectTypeInfo(s.mists,FillType.WATER) end
     s.water=effects
     Logging.info("TheContractorsYard: wash bay %s from the game's pressure washer, %d jets (%.2f m in the game, drawn from its %s) and %d mists",spots~=nil and "foam" or "water",jets,radius*2,fromTip and "tip" or "middle",mists)
@@ -318,11 +318,11 @@ local function runWater(s,runs)
     if s.water==nil or runs==(s.waterRuns==true) then return end
     s.waterRuns=runs
     if runs then
-        g_effectManager:startEffects(s.water)
+        if #s.water>0 then g_effectManager:startEffects(s.water) end
         if #s.mists>0 then g_effectManager:startEffects(s.mists) end
         s.mistStopped=false
     else
-        g_effectManager:stopEffects(s.water)
+        if #s.water>0 then g_effectManager:stopEffects(s.water) end
         if #s.mists>0 then g_effectManager:stopEffects(s.mists) end
     end
 end
@@ -396,12 +396,31 @@ local function doorTime(self,s)
     if s.door==nil or s.door.animation==nil then return 0 end
     return s.door.animation.time or 0
 end
+local function vehicleInside(v, s, origin)
+    if v.rootNode==nil or v.rootNode==0 then return false end
+    local x,y,z=getWorldTranslation(v.rootNode)
+    local lx,ly,lz=worldToLocal(origin,x,y,z)
+    return W.inZone(lx,ly,lz,s.halfWidth,s.halfLength,s.clearHeight)
+end
+local function collect(s,farmId,origin)
+    local result={}
+    local vs=g_currentMission.vehicleSystem
+    for _,v in ipairs(vs and vs.vehicles or {}) do
+        -- The vehicle system includes attached vehicles individually. Never
+        -- wash the entire road train just because the tractor reached a jet.
+        if not v.isDeleted and v.getOwnerFarmId~=nil and v:getOwnerFarmId()==farmId and
+            v.addDirtAmount~=nil and v.getDirtAmount~=nil and vehicleInside(v,s,origin) then
+            result[#result+1]=v
+        end
+    end
+    return result
+end
 -- The signs, the gauge and the foam: on each player's own computer, every frame.
 local function startShow(self,s)
     if not self.isClient or s.show~=nil or (s.cabinetParts==nil and s.foamParts==nil) or g_currentMission.addUpdateable==nil then return end
     local spraying=function() return s.state==W.STATE.WASHING or (s.foam~=nil and s.foam.state==W.STATE.WASHING) end
     local cabinet=s.cabinetParts~=nil and YardPumpCabinet.new(s.cabinetParts,function() return doorTime(self,s) end,function() return valveTime(self,s) end,spraying) or nil
-    local foam=s.foamParts~=nil and YardFoam.new(s.foamParts,s.foam.nozzles,s.halfWidth,s.halfLength,W.CAB) or nil
+    local foam=s.foamParts~=nil and YardFoam.new(s.foamParts,s.foam.nozzles,function(origin) return collect(s,self:getOwnerFarmId(),origin) end) or nil
     s.show={cabinet=cabinet,foam=foam,update=function(_,dt)
         if cabinet~=nil then cabinet:update(dt) end
         if foam~=nil then foam:update(dt,s.foam.state==W.STATE.WASHING,s.state==W.STATE.WASHING) end
@@ -455,10 +474,10 @@ function W:onLoad(savegame)
         if self.isClient then s.cabinetParts=parts end
     end
     if kind=="wash" and xml:hasProperty(key..".foam") then
-        local parts={origin=node("origin",".foam"),stream=node("stream",".foam"),lumps=node("lumps",".foam"),floor=node("floor",".foam"),rinse=s.origin}
+        local parts={origin=node("origin",".foam"),stream=node("stream",".foam"),floor=node("floor",".foam"),rinse=s.origin}
         if parts.origin~=nil and parts.origin~=0 then
             s.foam={origin=parts.origin,state=W.STATE.IDLE,soakSeconds=math.max(0.5,num("soakSeconds",3,".foam")),withoutFoam=clamp(num("withoutFoam",0.35,".foam"),0,1),coats=setmetatable({},{__mode="k"})}
-            if self.isClient and parts.stream~=nil and parts.lumps~=nil then
+            if self.isClient and parts.stream~=nil then
                 s.foamParts=parts
                 s.foam.mists={}
                 s.foam.nozzles=makeNozzles(xml,key..".foam",getParent(parts.origin),getTranslation(parts.origin))
@@ -481,8 +500,8 @@ function W:onLoad(savegame)
             end
         end
         loadWater(self,s,xml,key..".water")
-        -- the foam comes out as the same jets and the same mist, with the foam of YardFoam in them
-        if s.foam~=nil and s.foam.nozzles~=nil then loadWater(self,s.foam,xml,key..".water",s.foam.nozzles,1) end
+        -- the foam is finer: a little of the same mist and no hard jets, YardFoam draws the rest
+        if s.foam~=nil and s.foam.nozzles~=nil then loadWater(self,s.foam,xml,key..".water",s.foam.nozzles,0) end
         if g_soundManager~=nil and AudioGroup~=nil then
             s.samples={}
             s.samples.pump=g_soundManager:loadSampleFromXML(xml,key..".sounds","pump",self.baseDirectory,self.components,0,AudioGroup.ENVIRONMENT,self.i3dMappings,nil)
@@ -547,7 +566,7 @@ function W:onDelete()
         end
         for _,arch in pairs({water=s,foam=s.foam}) do
             if arch.water~=nil then
-                g_effectManager:deleteEffects(arch.water)
+                if #arch.water>0 then g_effectManager:deleteEffects(arch.water) end
                 if arch.mists~=nil and #arch.mists>0 then g_effectManager:deleteEffects(arch.mists) end
                 arch.water=nil
             end
@@ -586,25 +605,6 @@ local function buyWater(source, requested, farmId)
         source.placeable:raiseDirtyFlags(s.flag)
     end
     return litres
-end
-local function vehicleInside(v, s, origin)
-    if v.rootNode==nil or v.rootNode==0 then return false end
-    local x,y,z=getWorldTranslation(v.rootNode)
-    local lx,ly,lz=worldToLocal(origin,x,y,z)
-    return W.inZone(lx,ly,lz,s.halfWidth,s.halfLength,s.clearHeight)
-end
-local function collect(s,farmId,origin)
-    local result={}
-    local vs=g_currentMission.vehicleSystem
-    for _,v in ipairs(vs and vs.vehicles or {}) do
-        -- The vehicle system includes attached vehicles individually. Never
-        -- wash the entire road train just because the tractor reached a jet.
-        if not v.isDeleted and v.getOwnerFarmId~=nil and v:getOwnerFarmId()==farmId and
-            v.addDirtAmount~=nil and v.getDirtAmount~=nil and vehicleInside(v,s,origin) then
-            result[#result+1]=v
-        end
-    end
-    return result
 end
 function W:onUpdate(dt)
     local s=self.yardWater
