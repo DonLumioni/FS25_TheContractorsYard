@@ -15,6 +15,7 @@
     <File fileId="2" filename="../images/colour/yardWalls_1_normal.dds"/>
     <File fileId="21" filename="../images/colour/yardWalls_3.dds"/>
     <File fileId="22" filename="../images/colour/yardWalls_3_normal.dds"/>
+    <File fileId="31" filename="../images/art/frostedGlass.dds"/>
   </Files>
 
 
@@ -63,6 +64,9 @@
     </Material>
     <Material name="whiteMat" materialId="15" diffuseColor="0.87451 0.866667 0.827451 1" specularColor="0.501961 1 0">
     </Material>
+    <Material name="frostedGlassMat" materialId="18" specularColor="0.35 1 0">
+      <Texture fileId="31"/>
+    </Material>
   </Materials>
 
 
@@ -86,6 +90,7 @@
         <Shape name="timber" shapeId="12" nodeId="141" castsShadows="true" receiveShadows="true" materialIds="14"/>
         <Shape name="white" shapeId="13" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="15"/>
         <Shape name="glass" shapeId="14" nodeId="143" castsShadows="false" receiveShadows="true" materialIds="16"/>
+        <Shape name="frostedGlass" shapeId="75" nodeId="298" castsShadows="false" receiveShadows="true" materialIds="18"/>
       </TransformGroup>
       <Shape name="collision" shapeId="15" static="true" collisionFilterGroup="0x1024" collisionFilterMask="0xfffffbff" nodeId="144" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
       <Shape name="pickCollision" shapeId="16" static="true" collisionFilterGroup="0x2000" collisionFilterMask="0x0" density="0.0001" nodeId="145" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
