@@ -99,14 +99,10 @@ end
 -- ---------------------------------------------------------------------------------------------------------------
 YardFoam = {}
 local Foam_mt = {__index=YardFoam}
-YardFoam.CLOUDS = 6 -- soft clouds of fine drops in the air for each nozzle
-YardFoam.FLIGHT = 950 -- milliseconds from leaving the nozzle until a cloud is gone
-YardFoam.SMALL = 0.16 -- metres across at the nozzle
-YardFoam.BIG = 1.45 -- and at the end, 3.2 m on
-YardFoam.BIG_FROM_SEAT = 0.8 -- the same while the player sits in the vehicle, so that none reaches into the cab
-YardFoam.NEAREST_FROM_SEAT = 1.5 -- and none nearer to the eyes than this
-YardFoam.SPREAD = 0.42 -- how far a cloud may leave the straight line, as a share of the way
-YardFoam.SINK = 0.35 -- metres that it sinks on the way
+YardFoam.LENGTHS = 5 -- lengths of spray that follow each other out of each nozzle
+YardFoam.FLIGHT = 700 -- milliseconds from leaving the nozzle until all of it has landed
+YardFoam.WIDE = 1 -- 1 is a cone of 0.7 m for each metre of its way
+YardFoam.WIDE_FROM_SEAT = 0.6 -- the same while the player sits in the vehicle, so that none reaches into the cab
 -- The coating on a vehicle is the game's own layer of snow, which its shader lays over the paint: thin and broken
 -- at first, out of the corners and edges, and almost closed in the end. Nothing of it is saved or sent.
 YardFoam.LAYER = "scratches_dirt_snow_wetness" -- the third number is the snow
@@ -124,7 +120,7 @@ YardFoam.NEAR = {side=1.15, up=0.9, down=1.5, front=1.3, back=1.2, radius=1.3}
 YardFoam.CAB_GROUPS = {"pedal", "steeringwheel", "steeringcolumn", "joystick", "armrest", "dashboard"} -- in the name of a part or of a group round it
 YardFoam.CAB_PARTS = {"interior", "indoor", "seat"} -- in the name of the part itself
 YardFoam.coats = {} -- the foam on each vehicle, for all bays together
--- parts: stream (the clouds: four different ones, each from thick to almost gone), floor, origin (foam arch), rinse (water arch)
+-- parts: stream (the spray: two different lengths of a cone, each from thick to almost gone), floor, origin (foam arch), rinse (water arch)
 -- nozzles: of PlaceableYardWater, which looks where each jet ends: node (z is the way it sprays), reach, share
 -- getVehicles: the vehicles under an arch, by its node
 function YardFoam.new(parts,nozzles,getVehicles)
@@ -138,10 +134,10 @@ function YardFoam.new(parts,nozzles,getVehicles)
         link(nozzle.node,group)
         local stream={nozzle=nozzle,node=group,at=(n*0.381966)%1,parts={}}
         local kinds=getNumOfChildren(parts.stream)
-        for i=1,YardFoam.CLOUDS do
-            local node=clone(getChildAt(parts.stream,(n*3+i)%kinds),false,false,false)
+        for i=1,YardFoam.LENGTHS do
+            local node=clone(getChildAt(parts.stream,(n+i)%kinds),false,false,false)
             link(group,node)
-            local part={node=node,steps={},flies=false,step=0,t=0,x=0,y=0,size=1}
+            local part={node=node,steps={},flies=false,step=0,t=0,wide=1}
             for k=1,getNumOfChildren(node) do
                 part.steps[k]=getChildAt(node,k-1)
                 setVisibility(part.steps[k],false)
@@ -277,14 +273,14 @@ function YardFoam:updateCoats(dt,spraying,rinsing)
         end
     end
 end
--- How thick a cloud is on its way: thin as it leaves the nozzle, thick, then thinner and thinner. 1 is the thickest
--- picture, 4 the thinnest.
+-- How thick a length of spray is on its way: thin as it leaves the nozzle, thick, and thin again where it lands.
+-- 1 is the thickest picture, 4 the thinnest.
 function YardFoam.stepOf(t)
-    if t<0.06 then return 3 elseif t<0.14 then return 2 elseif t<0.42 then return 1 elseif t<0.62 then return 2 elseif t<0.82 then return 3 end
+    if t<0.05 then return 4 elseif t<0.1 then return 3 elseif t<0.17 then return 2 elseif t<0.68 then return 1 elseif t<0.8 then return 2 elseif t<0.91 then return 3 end
     return 4
 end
--- The spray: clouds of fine drops that leave each nozzle one after the other, each a little to one side, slow down,
--- grow, thin out and sink. They end where PlaceableYardWater finds a vehicle, and always face the camera.
+-- The spray: lengths of a cone of drops that grow out of each nozzle one after the other, turned to the camera. They
+-- end where PlaceableYardWater finds a vehicle.
 function YardFoam:updateStreams(dt,spraying)
     if not spraying and not self.flying then return end
     self.flying=false
@@ -293,56 +289,37 @@ function YardFoam:updateStreams(dt,spraying)
     local cx,cy,cz=getWorldTranslation(camera)
     local player=g_localPlayer
     local vehicle=player~=nil and player.getCurrentVehicle~=nil and player:getCurrentVehicle() or nil
-    local fromSeat=vehicle~=nil and seenFromSeat(vehicle)
-    local big=fromSeat and YardFoam.BIG_FROM_SEAT or YardFoam.BIG
-    local nearest=fromSeat and YardFoam.NEAREST_FROM_SEAT or 0.3
+    local wide=vehicle~=nil and seenFromSeat(vehicle) and YardFoam.WIDE_FROM_SEAT or YardFoam.WIDE
     for _,stream in ipairs(self.streams) do
         local nozzle=stream.nozzle
         stream.at=(stream.at+dt/YardFoam.FLIGHT)%1
         local far=nozzle.reach*nozzle.share
-        local ex,ey,ez,ux,uy,uz
+        local any=false
         for i,part in ipairs(stream.parts) do
-            local t=(stream.at+i/YardFoam.CLOUDS)%1
+            local t=(stream.at+i/YardFoam.LENGTHS)%1
             if t<part.t then
-                -- the last one is gone; the next leaves only while the foam is on
+                -- the last one has landed; the next leaves only while the foam is on
                 part.flies=spraying
-                local angle=math.random()*2*math.pi
-                local aside=YardFoam.SPREAD*math.sqrt(math.random())
-                part.x,part.y,part.size=math.cos(angle)*aside,math.sin(angle)*aside,0.8+math.random()*0.4
+                part.wide=0.85+math.random()*0.3
             end
             part.t=t
             local step=0
             if part.flies then
-                self.flying=true
-                if ex==nil then
-                    ex,ey,ez=worldToLocal(nozzle.node,cx,cy,cz)
-                    ux,uy,uz=worldDirectionToLocal(nozzle.node,0,1,0)
-                end
-                local way=math.max(0.1,far-0.14*nozzle.reach)*(1-(1-t)*(1-t)) -- a little short of the paint
-                local sink=YardFoam.SINK*t*t
-                local x,y,z=part.x*way-ux*sink,part.y*way-uy*sink,way-uz*sink
-                local dx,dy,dz=ex-x,ey-y,ez-z
-                local length=math.sqrt(dx*dx+dy*dy+dz*dz)
-                if length>nearest then
-                    step=YardFoam.stepOf(t)
-                    dx,dy,dz=dx/length,dy/length,dz/length
-                    setTranslation(part.node,x,y,z)
-                    if math.abs(dx*ux+dy*uy+dz*uz)<0.98 then
-                        setDirection(part.node,dx,dy,dz,ux,uy,uz)
-                    elseif math.abs(dz)<0.9 then
-                        setDirection(part.node,dx,dy,dz,0,0,1)
-                    else
-                        setDirection(part.node,dx,dy,dz,1,0,0)
-                    end
-                    local size=(YardFoam.SMALL+(big-YardFoam.SMALL)*math.min(1,way/3.2))*part.size
-                    setScale(part.node,size,size,size)
-                end
+                any=true
+                step=YardFoam.stepOf(t)
+                local size=math.max(0.03,far*(0.05+0.95*t))
+                setScale(part.node,size*wide*part.wide,size*wide*part.wide,size)
             end
             if step~=part.step then
                 if part.step>0 then setVisibility(part.steps[part.step],false) end
                 if step>0 then setVisibility(part.steps[step],true) end
                 part.step=step
             end
+        end
+        if any then
+            self.flying=true
+            local x,y=worldToLocal(nozzle.node,cx,cy,cz)
+            if x*x+y*y>0.0001 then setRotation(stream.node,0,0,math.atan2(-x,y)) end
         end
     end
 end

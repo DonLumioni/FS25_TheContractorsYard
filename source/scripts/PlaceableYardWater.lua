@@ -500,7 +500,7 @@ function W:onLoad(savegame)
             end
         end
         loadWater(self,s,xml,key..".water")
-        -- the foam is finer: a little of the same mist and no hard jets, YardFoam draws the rest
+        -- the foam has neither these jets nor the mist, unless its nozzles ask for mist: YardFoam draws its spray
         if s.foam~=nil and s.foam.nozzles~=nil then loadWater(self,s.foam,xml,key..".water",s.foam.nozzles,0) end
         if g_soundManager~=nil and AudioGroup~=nil then
             s.samples={}

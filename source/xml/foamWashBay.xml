@@ -55,31 +55,31 @@
       <foam file="sounds/yardWater/water.ogg" linkNode="foamSound" volumeScale="0.5" pitchScale="0.72" innerRadius="4" outerRadius="26" fadeIn=".12" fadeOut=".25" />
     </sounds>
     <foam origin="foamOrigin" stream="foamSpray" floor="foamFloor" soakSeconds="3" withoutFoam="0.35">
-      <nozzle position="2.945 0.4 0" direction="-1 0 0" reach="3.2" mist="true" />
+      <nozzle position="2.945 0.4 0" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 1 -1.5" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 1 1.5" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 1.75 0" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 2.55 -1.5" direction="-1 0 0" reach="3.2" />
-      <nozzle position="2.945 2.55 1.5" direction="-1 0 0" reach="3.2" mist="true" />
+      <nozzle position="2.945 2.55 1.5" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 3.4 0" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 4.2 -1.5" direction="-1 0 0" reach="3.2" />
       <nozzle position="2.945 4.2 1.5" direction="-1 0 0" reach="3.2" />
-      <nozzle position="-2.55 5.405 0" direction="0 -1 0" reach="4.4" mist="true" />
+      <nozzle position="-2.55 5.405 0" direction="0 -1 0" reach="4.4" />
       <nozzle position="-1.7 5.405 -1.5" direction="0 -1 0" reach="4.4" />
       <nozzle position="-1.7 5.405 1.5" direction="0 -1 0" reach="4.4" />
       <nozzle position="-0.85 5.405 0" direction="0 -1 0" reach="4.4" />
       <nozzle position="0 5.405 -1.5" direction="0 -1 0" reach="4.4" />
-      <nozzle position="0 5.405 1.5" direction="0 -1 0" reach="4.4" mist="true" />
+      <nozzle position="0 5.405 1.5" direction="0 -1 0" reach="4.4" />
       <nozzle position="0.85 5.405 0" direction="0 -1 0" reach="4.4" />
       <nozzle position="1.7 5.405 -1.5" direction="0 -1 0" reach="4.4" />
       <nozzle position="1.7 5.405 1.5" direction="0 -1 0" reach="4.4" />
-      <nozzle position="2.55 5.405 0" direction="0 -1 0" reach="4.4" mist="true" />
-      <nozzle position="-2.945 0.4 0" direction="1 0 0" reach="3.2" mist="true" />
+      <nozzle position="2.55 5.405 0" direction="0 -1 0" reach="4.4" />
+      <nozzle position="-2.945 0.4 0" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 1 -1.5" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 1 1.5" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 1.75 0" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 2.55 -1.5" direction="1 0 0" reach="3.2" />
-      <nozzle position="-2.945 2.55 1.5" direction="1 0 0" reach="3.2" mist="true" />
+      <nozzle position="-2.945 2.55 1.5" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 3.4 0" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 4.2 -1.5" direction="1 0 0" reach="3.2" />
       <nozzle position="-2.945 4.2 1.5" direction="1 0 0" reach="3.2" />
