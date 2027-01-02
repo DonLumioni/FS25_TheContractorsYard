@@ -13,7 +13,7 @@
     <canBeSold>true</canBeSold>
     <showInStore>true</showInStore>
     <functions>
-      <function>Longer drive-through wash bay with two arches: foam first, then water. Comes with its own Sluicewell P-250 booster pump and a drum of wash foam, so nothing else is needed. Open the pump cabinet and turn on the water valve, then drive in under the FOAM sign and stop a few seconds under each arch. Water after foam cleans about three times as fast as water alone.</function>
+      <function>Longer drive-through wash bay with two arches: foam first, then water. Comes with its own Sluicewell P-250 booster pump and a drum of wash foam, so nothing else is needed. Open the pump cabinet and turn on the water valve, then drive in at the ENTRY signs, under the FOAM sign, and stop a few seconds under each arch. Water after foam cleans about three times as fast as water alone.</function>
     </functions>
     <brush>
       <type>placeable</type>
