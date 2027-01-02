@@ -52,6 +52,12 @@ function PlaceableYardFurnished.registerXMLPaths(schema, basePath)
         schema:register(XMLValueType.FLOAT, key .. "#turn", "Turn in degrees")
         schema:register(XMLValueType.BOOL, key .. "#forShow", "A wardrobe that is only for show: no prompt and no marker")
     end
+    -- "moved" is a piece whose old place is needed for something else now
+    local moved = basePath .. ".yardFurniture.moved(?)"
+    schema:register(XMLValueType.STRING, moved .. "#filename", "XML file of the piece, in the Furniture mod")
+    schema:register(XMLValueType.STRING, moved .. "#from", "x y z where it stood until now")
+    schema:register(XMLValueType.STRING, moved .. "#to", "x y z where it stands now")
+    schema:register(XMLValueType.FLOAT, moved .. "#turn", "Turn in degrees at its new place")
 end
 
 function PlaceableYardFurnished.registerSavegameXMLPaths(schema, basePath)
@@ -168,6 +174,15 @@ function PlaceableYardFurnished:onLoad(savegame)
     end
     local places = getPlaces("placeable.yardFurniture.item")
     self.yardEarlierPlaces = getPlaces("placeable.yardFurniture.earlier.item")
+    self.yardMoves = {}
+    self.xmlFile:iterate("placeable.yardFurniture.moved", function(_, key)
+        table.insert(self.yardMoves, {
+            name = self.xmlFile:getValue(key .. "#filename"),
+            from = self.xmlFile:getValue(key .. "#from"),
+            to = self.xmlFile:getValue(key .. "#to"),
+            degrees = self.xmlFile:getValue(key .. "#turn") or 0
+        })
+    end)
     self.yardStoreys = self.xmlFile:getValue("placeable.yardFurniture#storeys") or 1
     self.yardFurniture = PlaceableYardFurnished.getPieces(places, directory)
 end
@@ -179,6 +194,9 @@ end
 -- Only a new office gets its furniture. One from a savegame has its pieces in that savegame.
 function PlaceableYardFurnished:onFinalizePlacement()
     PlaceableYardFurnished.watchForShow(self, PlaceableYardFurnished.TRIES)
+    if self.isServer and self.isLoadedFromSavegame then
+        PlaceableYardFurnished.movePieces(self, PlaceableYardFurnished.TRIES)
+    end
     if not self.isServer or self.isLoadedFromSavegame or self.isPreplaced or self.yardFurniture == nil then
         return
     end
@@ -345,6 +363,71 @@ function PlaceableYardFurnished.watchForShow(building, tries)
         end
         PlaceableYardFurnished.watchForShow(building, tries - 1)
     end)
+end
+
+-- In a saved game a piece may still stand where this version has something else, such as stairs.
+-- The same piece is put at its new place and the old one goes. One that the player has moved or
+-- sold is not found at its old place, and then nothing happens.
+function PlaceableYardFurnished.movePieces(building, tries)
+    local waiting = {}
+    for index, piece in ipairs(building.yardFurniture or {}) do
+        for _, move in ipairs(building.yardMoves or {}) do
+            if move.from ~= nil and move.to ~= nil and piece.place.name == move.name and piece.place.translation == move.from then
+                table.insert(waiting, { index = index, piece = piece, move = move })
+            end
+        end
+    end
+    if #waiting == 0 or tries <= 0 then
+        return
+    end
+    Timer.createOneshot(PlaceableYardFurnished.WAIT, function()
+        if building.yardFurniture == nil or building.rootNode == nil then
+            return
+        end
+        local farmId = building:getOwnerFarmId()
+        local stands = building:getOfficeFurniture()
+        for _, entry in ipairs(waiting) do
+            local old = not entry.piece.isMoving and PlaceableYardFurnished.findPiece(stands[entry.index], farmId) or nil
+            if old ~= nil then
+                PlaceableYardFurnished.movePiece(building, entry, old, farmId)
+            end
+        end
+        PlaceableYardFurnished.movePieces(building, tries - 1)
+    end)
+end
+
+-- First the new one, then the old one goes, so that nothing is lost if it cannot be loaded.
+function PlaceableYardFurnished.movePiece(building, entry, old, farmId)
+    local storeItem = g_storeManager:getItemByXMLFilename(entry.piece.filename)
+    local place = { name = entry.move.name, translation = entry.move.to, degrees = entry.move.degrees, forShow = entry.piece.forShow }
+    local new = PlaceableYardFurnished.getPieces({ place }, PlaceableYardFurnished.getFurnitureDirectory())[1]
+    entry.piece.isMoving = true
+    if storeItem == nil or new == nil then
+        return
+    end
+    local x, y, z = localToWorld(building.rootNode, new.x, new.y, new.z)
+    local dx, _, dz = localDirectionToWorld(building.rootNode, math.sin(new.turn), 0, math.cos(new.turn))
+    local data = PlaceableLoadingData.new()
+    data:setStoreItem(storeItem)
+    data:setPosition(x, y, z)
+    data:setRotation(0, MathUtil.getYRotationFromDirection(dx, dz), 0)
+    data:setOwnerFarmId(farmId)
+    data:load(function(_, placeable, loadingState)
+        if building.yardFurniture == nil or loadingState ~= PlaceableLoadingState.OK or placeable == nil then
+            if placeable ~= nil then
+                placeable:delete()
+            end
+            return
+        end
+        placeable:finalizePlacement()
+        building.yardFurniture[entry.index] = new
+        if building.yardStoreys == 2 then
+            PlaceableYardFurnished.keepToFloor(placeable)
+        end
+        if old.rootNode ~= nil and not old.isDeleted then
+            old:delete()
+        end
+    end, PlaceableYardFurnished)
 end
 
 -- Where each piece belongs in the world.
